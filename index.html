@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StudentOne — Student Success Platform</title>
+<meta name="description" content="Free student app for India: exam and scholarship news, deadline countdowns, focus timer, study planner, flashcards and a scholarship finder. Includes J&K exam links.">
+<meta name="theme-color" content="#123b72">
+<meta property="og:title" content="StudentOne — Student Success Platform">
+<meta property="og:description" content="Free student app for India: exam and scholarship news, deadline countdowns, focus timer, study planner, flashcards and a scholarship finder. Includes J&K exam links.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23123b72'/%3E%3Crect x='96' y='96' width='320' height='320' rx='72' fill='white'/%3E%3Ctext x='256' y='300' text-anchor='middle' font-family='Arial' font-weight='900' font-size='170' fill='%23123b72'%3ES1%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#14213d;--mut:#5b6b82;--line:#e1e7f0;--pri:#1d5fbf;--navy:#123b72;--sky:#e8f1ff;--ok:#0a8a5f;--warn:#b45309;--bad:#c92a2a;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1322;--card:#16213a;--ink:#e8eefc;--mut:#9db0cf;--line:#26344f;--pri:#6aa6ff;--navy:#0a1a36;--sky:#1b2c4d;--ok:#35c28f;--warn:#f0a43c;--bad:#ff7b7b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1322;--card:#16213a;--ink:#e8eefc;--mut:#9db0cf;--line:#26344f;--pri:#6aa6ff;--navy:#0a1a36;--sky:#1b2c4d;--ok:#35c28f;--warn:#f0a43c;--bad:#ff7b7b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:10}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}a{color:var(--pri);font-weight:650;text-decoration:none}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 16px}
+.brand{display:flex;align-items:center;gap:10px}.mark{width:38px;height:38px;border-radius:11px;background:#fff;color:#123b72;display:grid;place-items:center;font-weight:900}.brand b{display:block;font-size:17px;line-height:1.1}.brand small{color:#bcd3f5;font-size:11px}
+.clock{text-align:right;font-variant-numeric:tabular-nums}.clock b{font-size:17px;display:block;line-height:1.1}.clock small{color:#bcd3f5;font-size:11px}
+.live{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;letter-spacing:1px;color:#ff9b9b}.live i{width:7px;height:7px;border-radius:50%;background:#ff5252;animation:pulse 1.4s infinite}@keyframes pulse{50%{opacity:.25}}
+.ticker{background:var(--sky);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;font-size:12.5px;color:var(--ink)}.track{display:inline-block;padding:8px 0;animation:tk 70s linear infinite}.track span{margin:0 22px}.track span::before{content:"●";color:var(--pri);margin-right:8px;font-size:8px;vertical-align:middle}@keyframes tk{to{transform:translateX(-50%)}}
+main{max-width:860px;margin:0 auto;padding:14px 14px 0}
+.hero{background:linear-gradient(135deg,#123b72,#2a72d6);color:#fff;border-radius:20px;padding:20px;position:relative;overflow:hidden}.hero h1{margin:2px 0 4px;font-size:24px;line-height:1.15}.hero p{margin:0;color:#d6e6ff;font-size:13px}
+.cd{display:flex;align-items:center;gap:14px;margin-top:16px;background:#ffffff1f;border:1px solid #ffffff40;border-radius:14px;padding:12px}.cd .n{font-size:40px;font-weight:900;line-height:1;min-width:64px;text-align:center}.cd small{display:block;color:#cfe2ff;font-size:11px}.cd b{font-size:14px;line-height:1.25;display:block}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}.stat b{display:block;font-size:22px;color:var(--pri)}.stat small{color:var(--mut);font-size:11px}
+h2{font-size:19px;margin:20px 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}h2 button{font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:10px}.card h3{margin:6px 0 4px;font-size:15.5px;line-height:1.3}.card p{margin:3px 0;color:var(--mut);font-size:13px}.meta{font-size:11.5px;color:var(--mut)}
+.tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:var(--sky);color:var(--pri);margin-right:5px}.tag.l{background:#ffe3e3;color:#c92a2a}
+.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:650;white-space:nowrap;color:var(--mut)}.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn{border:0;border-radius:11px;background:var(--pri);color:#fff;padding:11px 16px;font-weight:700;font-size:13.5px;min-height:44px}.btn.o{background:transparent;color:var(--pri);border:1px solid var(--pri)}.btn.g{background:var(--ok)}.btn:disabled{opacity:.55}
+.row{display:flex;gap:8px;flex-wrap:wrap}.dl{display:flex;gap:12px;align-items:center}.dl .d{min-width:58px;text-align:center;border-radius:12px;padding:8px 4px;background:var(--sky)}.dl .d b{font-size:22px;display:block;line-height:1}.dl .d small{font-size:10px;color:var(--mut)}.dl .d.u{background:#ffe9d6;color:#9a4a00}.dl .d.x{opacity:.55}.dl .t{flex:1;min-width:0}.star{background:none;border:0;font-size:22px;color:var(--mut)}.star.on{color:#f59f00}
+label{display:block;font-size:12px;font-weight:700;margin:10px 0 5px}input,select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:11px}
+.timer{display:grid;place-items:center;padding:6px 0}.ring{--p:0deg;width:170px;height:170px;border-radius:50%;background:conic-gradient(var(--pri) var(--p),var(--line) 0);display:grid;place-items:center}.ring div{width:142px;height:142px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center}.ring b{font-size:34px;font-variant-numeric:tabular-nums;display:block;line-height:1}.ring small{color:var(--mut);font-weight:700;letter-spacing:1px;font-size:11px}
+.bar{height:9px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s}
+.out{white-space:pre-wrap;font-size:14px;line-height:1.6}.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;margin:6px 0}.opt.ok{border-color:var(--ok);background:#0a8a5f22}.opt.no{border-color:var(--bad);background:#c92a2a22}
+nav.bot{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}.bot button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10.5px;font-weight:700;color:var(--mut);padding:4px 0;min-height:48px}.bot button span{font-size:20px}.bot button.on{color:var(--pri)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:#142b49;color:#fff;padding:10px 15px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:20;max-width:90%}.toast.show{opacity:1;transform:translate(-50%,0)}
+.note{font-size:11.5px;color:var(--mut);margin:6px 0 12px}
+.credit{text-align:center;color:var(--mut);font-size:12.5px;padding:18px 14px 4px}.credit b{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.track,.live i{animation:none}.track{white-space:normal}}
+@media(min-width:700px){.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}}
+</style></head>
+<body>
+<header class="top"><div class="brand"><div class="mark">S1</div><div><b>StudentOne</b><small>Learn · Prepare · Progress</small></div></div><div class="clock"><span class="live"><i></i>LIVE</span><b id="clk">--:--</b><small id="dt"></small></div></header>
+<div class="ticker" aria-label="Headlines"><div class="track" id="trk"></div></div>
+<main>
+<section id="v-home" class="view">
+ <div class="hero"><p id="greet">Welcome</p><h1>Make every study session count.</h1><p>Your exam deadlines, news and study tools in one place.</p>
+  <div class="cd" id="nextCd"></div></div>
+ <div class="grid3"><div class="stat"><b id="sMin">0</b><small>focus min today</small></div><div class="stat"><b id="sStr">0</b><small>day streak 🔥</small></div><div class="stat"><b id="sSav">0</b><small>saved deadlines</small></div></div>
+ <h2>Top stories <button class="btn o" data-tab="news">See all</button></h2><div id="topNews"></div>
+ <h2>Coming up <button class="btn o" data-tab="dead">All deadlines</button></h2><div id="topDead"></div>
+</section>
+<section id="v-news" class="view" hidden>
+ <h2>Education news <button class="btn g" id="liveBtn" hidden>⟳ Live refresh</button></h2>
+ <p class="note" id="newsNote">Snapshot of headlines checked on 19 Dec 2026. Always confirm dates on the official site before acting.</p>
+ <div class="chips" id="chips"></div><div id="newsList"></div>
+</section>
+<section id="v-dead" class="view" hidden>
+ <h2>Deadline tracker</h2><p class="note">Dates are taken from the linked reports and can change. Tap ★ to save one. Verify on the official portal (for example scholarships.gov.in) before applying.</p><div id="deadList"></div>
+</section>
+<section id="v-study" class="view" hidden>
+ <h2>Focus timer</h2>
+ <div class="card"><div class="timer"><div class="ring" id="pmRing"><div><span><b id="pmTime">25:00</b><small id="pmMode">FOCUS</small></span></div></div></div>
+  <div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="pmGo">Start</button><button class="btn o" id="pmReset">Reset</button><button class="btn o" id="pmSkip">Break</button></div>
+  <label>Daily goal: <span id="goalTxt">0 / 100 min</span></label><div class="bar"><i id="goalBar"></i></div></div>
+ <h2>Revision checklist</h2>
+ <div class="card"><label for="exam">Exam or goal</label><select id="exam"><option>JKSSB / JKPSC</option><option>UPSC / SSC</option><option>NEET / JEE</option><option>CUET / CLAT / CAT</option><option>College / University</option><option>General learning</option></select>
+  <label for="topic">Topic or chapter</label><textarea id="topic" rows="2" placeholder="e.g. Fundamental Rights in the Indian Constitution"></textarea>
+  <div class="row" style="margin-top:12px"><button class="btn" id="aiNotes" hidden>✦ AI revision notes</button><button class="btn g" id="aiQuiz" hidden>✦ AI quiz (5 MCQs)</button><button class="btn o" id="tpl">Offline checklist</button></div>
+  <p class="note">A simple template to structure your revision. Check facts against textbooks and official notifications.</p></div>
+ <div class="card out" id="out" hidden></div><div id="quiz"></div>
+</section>
+<section id="v-tools" class="view" hidden>
+ <h2>Student tools</h2>
+ <div class="chips"><button class="chip on" data-sub="ex">Exam countdown</button><button class="chip" data-sub="pl">Planner</button><button class="chip" data-sub="fc">Flashcards</button><button class="chip" data-sub="el">Scholarship finder</button></div>
+ <div class="sub" id="t-ex"><div class="card"><label for="exT">Exam name</label><input id="exT" maxlength="60" placeholder="e.g. JKSSB Constable"><label for="exD">Exam date</label><input id="exD" type="date"><div class="row" style="margin-top:12px"><button class="btn" id="exAdd">Add countdown</button></div></div><div id="exList"></div></div>
+ <div class="sub" id="t-pl" hidden><div class="card"><label for="plT">What will you study?</label><input id="plT" maxlength="80" placeholder="e.g. Polity: Fundamental Rights"><label for="plD">Day</label><select id="plD"><option value="0">Monday</option><option value="1">Tuesday</option><option value="2">Wednesday</option><option value="3">Thursday</option><option value="4">Friday</option><option value="5">Saturday</option><option value="6">Sunday</option></select><div class="row" style="margin-top:12px"><button class="btn" id="plAdd">Add task</button></div><label id="plTxt">0 of 0 done</label><div class="bar"><i id="plBar"></i></div></div><div id="plList"></div></div>
+ <div class="sub" id="t-fc" hidden><div class="card"><span class="tag" id="fcInfo">0 due</span><div id="fcRev" style="margin-top:8px"></div></div><div class="card"><label for="fcF">Front (question or term)</label><input id="fcF" maxlength="200"><label for="fcB">Back (answer)</label><textarea id="fcB" rows="2" maxlength="400"></textarea><div class="row" style="margin-top:12px"><button class="btn" id="fcAdd">Add card</button></div><div class="row" style="margin-top:12px"><button class="btn g" id="fcAi" hidden>✦ Make 6 cards with AI</button></div><p class="note">Cards you get right come back after 1, 3, 7, 14 and 30 days. Cards you miss come back soon.</p></div></div>
+ <div class="sub" id="t-el" hidden><div class="card"><label for="elL">Your level</label><select id="elL"><option value="0">Class 9–10</option><option value="1">Class 11–12</option><option value="2">Undergraduate</option><option value="3">Postgraduate</option></select><label for="elC">Category</label><select id="elC"><option>General</option><option>OBC</option><option>EWS</option><option>SC</option><option>ST</option><option>Minority</option></select><label for="elG">Gender</label><select id="elG"><option value="F">Female</option><option value="M">Male</option><option value="O">Prefer not to say</option></select><div class="dl" style="margin-top:12px"><input id="elJ" type="checkbox" style="width:22px;height:22px"><label for="elJ" style="margin:0">I have J&amp;K domicile</label></div><div class="row" style="margin-top:12px"><button class="btn" id="elGo">Find schemes to check</button></div></div><div id="elOut"></div></div>
+</section>
+<section id="v-more" class="view" hidden>
+ <h2>Official portals &amp; directory</h2><div class="chips" id="dchips"></div><div id="dir"></div>
+</section>
+</main>
+<footer class="credit">Developed by <b>Danish Mehr</b></footer>
+<nav class="bot"><button class="on" data-tab="home"><span>🏠</span>Home</button><button data-tab="news"><span>📰</span>News</button><button data-tab="dead"><span>⏰</span>Deadlines</button><button data-tab="study"><span>🎯</span>Study</button><button data-tab="tools"><span>🧰</span>Tools</button><button data-tab="more"><span>🧭</span>Explore</button></nav>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="studentone-live-v3";let st={saved:[],mins:{},ex:[],tasks:[],cards:[]};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const pad=n=>String(n).padStart(2,"0"),iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const pd=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const left=s=>Math.round((pd(s)-today())/864e5),fmt=s=>pd(s).toLocaleDateString(undefined,{day:"numeric",month:"short"});
+const safe=u=>{try{const x=new URL(u);return x.protocol==="https:"?x.href:""}catch(e){return""}};
+const lnk=(u,t)=>safe(u)?`<a href="${esc(safe(u))}" target="_blank" rel="noopener noreferrer">${t||"Read source ↗"}</a>`:"";
+function toast(t){const x=$("#toast");x.textContent=t;x.classList.add("show");setTimeout(()=>x.classList.remove("show"),2400)}
+
+const NEWS=[
+{d:"2026-12-15",c:"results",t:"IBSAT 2026 Round 2 results declared, ₹2 lakh merit scholarships announced",s:"ICFAI Business School says Round 2 ran on Dec 12–13. Round 3 tests are on Dec 19–20, and the Round 3 application window closed on Dec 15.",src:"Business Standard (ANI)",u:"https://www.business-standard.com/content/press-releases-ani/icfai-business-school-announces-ibsat-round-2-results-and-rs-2-lakh-merit-scholarships-round-3-application-deadline-closes-today-december-15-126121500316_1.html"},
+{d:"2026-12-10",c:"exams",t:"CAT 2026 answer key: objection window closes, result expected next",s:"IIM Indore’s provisional key was open for candidate objections until Dec 10. Results follow once objections are reviewed.",src:"Careers360",u:"https://news.careers360.com/"},
+{d:"2026-12-09",c:"exams",t:"CLAT 2027 answer keys out for UG and PG",s:"Candidates could raise objections to the keys until Dec 11.",src:"Careers360",u:"https://news.careers360.com/"},
+{d:"2026-12-09",c:"exams",t:"UGC NET December 2026: special correction window opened",s:"NTA opened a one-off correction window for Hatti community candidates, with Dec 11 as the last date.",src:"Careers360",u:"https://news.careers360.com/"},
+{d:"2026-12-08",c:"scholarships",t:"Government highlights scholarship schemes for SC students",s:"The report covers SHREYAS, Top Class and NFSC. Check each scheme’s eligibility and window on the official portal.",src:"Careers360",u:"https://news.careers360.com/scholarship-schemes-govt-highlights-sc-obc-ebc-students-including-shreyas-top-class-nfsc-school-higher-education-study-abroad-pg/amp"},
+{d:"2026-11-14",c:"scholarships",t:"Bright Student X scholarship exam: Phase 1 online on Dec 27",s:"A private society’s exam for Classes 4–12 with cash prizes up to ₹1 lakh. Private offer, so verify the organiser before paying or sharing data.",src:"The Tribune",u:"https://www.tribuneindia.com/news/business/all-india-bright-student-award-scholarship-exam-2026-students-from-classes-4-to-12-can-win-cash-prizes-up-to-rs1-lakh/"}
+];
+const DEAD=[
+{id:"d1",d:"2026-12-19",t:"IBSAT Round 3 tests begin (Dec 19–20)",n:"ICFAI Business School MBA/PGPM entrance",u:NEWS[0].u},
+{id:"d2",d:"2026-12-27",t:"Bright Student X: Phase 1 online exam",n:"Private scholarship exam, verify organiser",u:NEWS[5].u},
+{id:"d3",d:"2026-12-31",t:"PM-USP CSSS: fresh applications, last date",n:"Central Sector Scholarship, per Careers360",u:"https://school.careers360.com/articles/pm-usp-scholarship-2026"},
+{id:"d4",d:"2026-12-31",t:"Central scheme scholarships: last date as listed",n:"Confirm on scholarships.gov.in",u:"https://school.careers360.com/articles/central-government-scholarship-india"},
+{id:"d5",d:"2027-01-15",t:"PM-USP institute and defective-application verification",n:"Institute-side verification closes",u:"https://school.careers360.com/articles/pm-usp-scholarship-2026"}
+];
+const DIR=[
+{r:"JK",t:"JKSSB recruitment notices",s:"J&K government jobs",u:"https://jkssb.nic.in/"},
+{r:"JK",t:"JKPSC official site",s:"J&K Public Service Commission",u:"https://jkpsc.nic.in/"},
+{r:"IN",t:"National Scholarship Portal",s:"Central and state scholarships",u:"https://scholarships.gov.in/"},
+{r:"IN",t:"Staff Selection Commission",s:"Central recruitment notices",u:"https://ssc.gov.in/"},
+{r:"IN",t:"NCERT textbooks",s:"Free official textbooks",u:"https://ncert.nic.in/textbook.php"},
+{r:"IN",t:"SWAYAM",s:"Free government online courses",u:"https://swayam.gov.in/"},
+{r:"IN",t:"National Career Service",s:"Government jobs portal",u:"https://www.ncs.gov.in/"},
+{r:"IN",t:"AICTE Internship Portal",s:"Internships; check the host",u:"https://internship.aicte-india.org/"},
+{r:"IN",t:"Constitution of India",s:"Official text for polity prep",u:"https://legislative.gov.in/constitution-of-india/"}
+];
+let cat="all",live=[],dr="all";
+const CATS=[["all","All"],["exams","Exams"],["results","Results"],["scholarships","Scholarships"],["jobs","Jobs"],["jk","J&K"]];
+const items=()=>[...live,...NEWS].filter(x=>cat==="all"||x.c===cat);
+function newsCard(x){return `<div class="card"><span class="tag ${x.live?"l":""}">${x.live?"Live":esc(x.c)}</span><span class="meta">${esc(x.d?fmt(x.d):"")} · ${esc(x.src)}</span><h3>${esc(x.t)}</h3><p>${esc(x.s)}</p>${lnk(x.u)}</div>`}
+function deadCard(x){const n=left(x.d),on=st.saved.includes(x.id),cl=n<0?"x":n<=7?"u":"";return `<div class="card dl"><div class="d ${cl}"><b>${n<0?"✓":n===0?"Today":n}</b><small>${n<0?"closed":n===0?"":n===1?"day left":"days left"}</small></div><div class="t"><h3 style="margin:0">${esc(x.t)}</h3><p>${fmt(x.d)} · ${esc(x.n)}</p>${lnk(x.u,"Open ↗")} · <a href="https://wa.me/?text=${encodeURIComponent(x.t+" — "+fmt(x.d)+" "+safe(x.u))}" target="_blank" rel="noopener noreferrer">Share ↗</a></div><button class="star ${on?"on":""}" data-star="${x.id}" aria-label="Save deadline">${on?"★":"☆"}</button></div>`}
+function render(){
+ $("#chips").innerHTML=CATS.map(c=>`<button class="chip ${cat===c[0]?"on":""}" data-cat="${c[0]}">${c[1]}</button>`).join("");
+ const it=items();$("#newsList").innerHTML=it.map(newsCard).join("")||`<p class="note">No stories in this category yet. Tap Live refresh to search for more.</p>`;
+ $("#topNews").innerHTML=[...live,...NEWS].slice(0,3).map(newsCard).join("");
+ $("#deadList").innerHTML=DEAD.map(deadCard).join("");
+ $("#topDead").innerHTML=DEAD.filter(x=>left(x.d)>=0).slice(0,3).map(deadCard).join("");
+ $("#dchips").innerHTML=[["all","All"],["JK","J&K"],["IN","National"]].map(c=>`<button class="chip ${dr===c[0]?"on":""}" data-dr="${c[0]}">${c[1]}</button>`).join("");
+ $("#dir").innerHTML=DIR.filter(x=>dr==="all"||x.r===dr).map(x=>`<div class="card"><span class="tag">${x.r==="JK"?"J&K":"National"}</span><h3>${esc(x.t)}</h3><p>${esc(x.s)}</p>${lnk(x.u,"Open official site ↗")}</div>`).join("");
+ const tk=[...live,...NEWS].map(x=>`<span>${esc(x.t)}</span>`).join("");$("#trk").innerHTML=tk+tk;
+ const nx=[...DEAD,...st.ex].sort((a,b)=>a.d<b.d?-1:1).find(x=>left(x.d)>=0);
+ $("#nextCd").innerHTML=nx?`<div class="n">${left(nx.d)===0?"Today":left(nx.d)}</div><div><small>NEXT DEADLINE${left(nx.d)>0?" · DAYS TO GO":""}</small><b>${esc(nx.t)}</b></div>`:`<div><b>No upcoming deadlines tracked</b></div>`;
+ stats()}
+function streak(){let n=0,d=today();if(!(st.mins[iso(d)]>0))d.setDate(d.getDate()-1);while(st.mins[iso(d)]>0){n++;d.setDate(d.getDate()-1)}return n}
+function stats(){const m=st.mins[iso(new Date())]||0;$("#sMin").textContent=m;$("#sStr").textContent=streak();$("#sSav").textContent=st.saved.length;$("#goalTxt").textContent=m+" / 100 min";$("#goalBar").style.width=Math.min(100,m)+"%"}
+function tab(id){$$(".view").forEach(v=>v.hidden=v.id!=="v-"+id);$$(".bot button").forEach(b=>b.classList.toggle("on",b.dataset.tab===id));window.scrollTo(0,0)}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(t)tab(t.dataset.tab);
+ const c=e.target.closest("[data-cat]");if(c){cat=c.dataset.cat;render()}
+ const r=e.target.closest("[data-dr]");if(r){dr=r.dataset.dr;render()}
+ const s=e.target.closest("[data-star]");if(s){const i=s.dataset.star,k=st.saved.indexOf(i);k<0?st.saved.push(i):st.saved.splice(k,1);save();render();toast(k<0?"Saved":"Removed")}
+ const o=e.target.closest("[data-qi]");if(o)answer(+o.dataset.qi,+o.dataset.oi,o)});
+function clock(){const n=new Date();$("#clk").textContent=n.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});$("#dt").textContent=n.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"});const h=n.getHours();$("#greet").textContent=h<12?"Good morning ☀️":h<17?"Good afternoon 🌤️":"Good evening 🌙"}
+clock();setInterval(clock,15000);
+
+/* focus timer */
+let pm={mode:"focus",run:false,end:0,rem:1500};const dur=m=>m==="focus"?1500:300;
+function pmDraw(){const r=pm.run?Math.max(0,Math.round((pm.end-Date.now())/1000)):pm.rem;
+ $("#pmTime").textContent=pad(Math.floor(r/60))+":"+pad(r%60);$("#pmMode").textContent=pm.mode==="focus"?"FOCUS":"BREAK";$("#pmGo").textContent=pm.run?"Pause":"Start";
+ $("#pmRing").style.setProperty("--p",(1-r/dur(pm.mode))*360+"deg");if(pm.run&&r<=0)pmDone()}
+function pmDone(){pm.run=false;if(pm.mode==="focus"){const k=iso(new Date());st.mins[k]=(st.mins[k]||0)+25;save();stats();toast("Focus session complete. Take a break!")}else toast("Break over. Ready to focus?");pm.mode=pm.mode==="focus"?"break":"focus";pm.rem=dur(pm.mode);pmDraw()}
+$("#pmGo").onclick=()=>{if(pm.run){pm.rem=Math.max(0,Math.round((pm.end-Date.now())/1000));pm.run=false}else{pm.end=Date.now()+pm.rem*1000;pm.run=true}pmDraw()};
+$("#pmReset").onclick=()=>{pm.run=false;pm.rem=dur(pm.mode);pmDraw()};
+$("#pmSkip").onclick=()=>{pm.run=false;pm.mode=pm.mode==="focus"?"break":"focus";pm.rem=dur(pm.mode);pmDraw()};
+$("#pmSkip").textContent="Switch";setInterval(pmDraw,500);
+
+/* study mentor */
+let S=null,Q=[];
+const topic=()=>{const t=$("#topic").value.trim();if(!t)toast("Enter a topic first");return t};
+async function ask(btn,fn){btn.disabled=true;try{await fn()}catch(e){$("#out").hidden=false;$("#out").textContent=e&&e.code==="not_granted"?"Permission was declined.":e&&e.code==="rate_limited"?"Too many requests. Try again in a minute.":"The AI mentor is unavailable right now."}btn.disabled=false}
+$("#aiNotes").onclick=function(){const t=topic();if(!t)return;$("#quiz").innerHTML="";ask(this,async()=>{const o=$("#out");o.hidden=false;o.textContent="Thinking…";await S(`You are a careful study mentor for ${$("#exam").value} students in India. Write concise revision notes on "${t}": 6-8 key points, important terms, 2 common mistakes, and 1 active-recall question. Plain text, no markdown tables. If you are unsure of a fact, say so.`,{cache:false,onText:({text})=>{o.textContent=text}})})};
+$("#aiQuiz").onclick=function(){const t=topic();if(!t)return;$("#out").hidden=true;ask(this,async()=>{$("#quiz").innerHTML='<p class="note">Writing questions…</p>';
+ const r=await S.json(`Write 5 multiple-choice questions on "${t}" for ${$("#exam").value} preparation. Return ONLY a JSON array: [{"q":string,"o":[4 strings],"a":index 0-3 of the correct option,"e":one-sentence explanation}]. Only include facts you are confident are correct.`,{cache:false});
+ Q=(Array.isArray(r)?r:[]).filter(x=>x&&x.q&&Array.isArray(x.o)&&x.o.length>=2).slice(0,5);if(!Q.length)throw new Error("bad");
+ $("#quiz").innerHTML=Q.map((q,i)=>`<div class="card" id="q${i}"><b>${i+1}. ${esc(q.q)}</b>${q.o.map((v,j)=>`<button class="opt" data-qi="${i}" data-oi="${j}">${esc(v)}</button>`).join("")}<p class="note" id="e${i}"></p></div>`).join("")})};
+function answer(i,j,el){const q=Q[i];if(!q||$("#q"+i).dataset.done)return;$("#q"+i).dataset.done=1;$$(`#q${i} .opt`).forEach((b,k)=>{if(k===q.a)b.classList.add("ok");else if(b===el)b.classList.add("no")});$("#e"+i).textContent=(j===q.a?"✓ Correct. ":"✗ Not quite. ")+(q.e||"")}
+$("#tpl").onclick=()=>{const t=topic();if(!t)return;$("#quiz").innerHTML="";const o=$("#out");o.hidden=false;o.textContent=`Revision checklist: ${t}\n\n1. Define the topic and its scope.\n2. List core principles, provisions or processes.\n3. Note key facts, dates and exceptions from prescribed sources.\n4. Link it to past exam questions.\n5. Write common misconceptions and verify them.\n\nActive recall: explain it aloud in 90 seconds without notes.`};
+
+/* live news via Claude + web search */
+$("#liveBtn").onclick=async function(){const b=this;b.disabled=true;$("#newsNote").textContent="Searching the web for the latest education news…";
+ try{const r=await S.json(`Today is ${new Date().toDateString()}. Search the web for the latest ${cat==="jk"?"Jammu & Kashmir (JKSSB, JKPSC, JKBOSE, J&K government exams and recruitment)":"India education"} news from the past 7 days: exam notifications, results, admit cards, scholarships and recruitment. Return ONLY a JSON array of up to 8 objects: {"title": paraphrased headline max 90 chars, "summary": max 25 words in your own words, "category": "exams"|"results"|"scholarships"|"jobs", "date": "YYYY-MM-DD", "source": publisher name, "url": https link}. No markdown.`,{webSearch:true,cache:false});
+  const ok=["exams","results","scholarships","jobs"];
+  live=(Array.isArray(r)?r:[]).filter(x=>x&&x.title&&safe(x.url)).slice(0,8).map(x=>({live:1,c:cat==="jk"?"jk":ok.includes(x.category)?x.category:"exams",t:String(x.title).slice(0,140),s:String(x.summary||"").slice(0,220),d:/^\d{4}-\d{2}-\d{2}$/.test(x.date)?x.date:"",src:String(x.source||"Web").slice(0,60),u:safe(x.url)}));
+  $("#newsNote").textContent=live.length?"Live results from a web search just now. Always confirm on the official site.":"No new stories found. Showing the saved snapshot.";render()}
+ catch(e){$("#newsNote").textContent=e&&e.code==="not_granted"?"Live refresh needs your permission.":"Live refresh is unavailable right now. Showing the saved snapshot."}
+ b.disabled=false};
+(async()=>{try{S=await claude.use("sample")}catch(e){}if(S){$("#aiNotes").hidden=false;$("#aiQuiz").hidden=false;$("#fcAi").hidden=false;try{if((await S.limits()).webSearch)$("#liveBtn").hidden=false}catch(e){}}})();
+/* tools */
+let sub="ex",fcShow=false;const IV=[0,1,3,7,14,30],DAYN=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],td=()=>iso(new Date());
+const addD=n=>{const d=today();d.setDate(d.getDate()+n);return iso(d)};
+const SCH=[
+{n:"Pre-Matric Scholarship for SC students",l:[0],c:["SC"],u:"https://scholarships.gov.in/"},
+{n:"Post-Matric Scholarship for SC students",l:[1,2,3],c:["SC"],u:"https://scholarships.gov.in/"},
+{n:"Pre-Matric Scholarship for ST students",l:[0],c:["ST"],u:"https://scholarships.gov.in/"},
+{n:"Post-Matric Scholarship for ST students",l:[1,2,3],c:["ST"],u:"https://scholarships.gov.in/"},
+{n:"Pre-Matric Scholarship for Minorities",l:[0],c:["Minority"],u:"https://scholarships.gov.in/"},
+{n:"Post-Matric Scholarship for Minorities",l:[1,2,3],c:["Minority"],u:"https://scholarships.gov.in/"},
+{n:"Merit-cum-Means Scholarship for Minorities (professional courses)",l:[2,3],c:["Minority"],u:"https://scholarships.gov.in/"},
+{n:"PM-USP Central Sector Scholarship (merit-based)",l:[2,3],u:"https://school.careers360.com/articles/pm-usp-scholarship-2026"},
+{n:"AICTE Pragati Scholarship for girls in technical education",l:[2],g:"F",u:"https://www.aicte-india.org/"},
+{n:"PMSSS for J&K and Ladakh students studying outside",l:[2],jk:1,u:"https://www.aicte-india.org/"},
+{n:"National Means-cum-Merit Scholarship (NMMS)",l:[0,1],u:"https://scholarships.gov.in/"},
+{n:"Aditya Birla Capital Scholarship for girls",l:[1,2],g:"F",p:1,u:"https://www.thehansindia.com/hans/young-hans/scholarships-1132752"},
+{n:"Browse every scheme on the National Scholarship Portal",l:[0,1,2,3],u:"https://scholarships.gov.in/"}];
+function tools(){
+ $$("[data-sub]").forEach(b=>b.classList.toggle("on",b.dataset.sub===sub));$$(".sub").forEach(d=>d.hidden=d.id!=="t-"+sub);
+ $("#exList").innerHTML=[...st.ex].sort((a,b)=>a.d<b.d?-1:1).map(e=>{const n=left(e.d);return `<div class="card dl"><div class="d ${n<0?"x":n<=14?"u":""}"><b>${n<0?"✓":n}</b><small>${n<0?"done":"days left"}</small></div><div class="t"><h3 style="margin:0">${esc(e.t)}</h3><p>${fmt(e.d)}</p></div><button class="star" data-delex="${e.id}" aria-label="Delete">✕</button></div>`}).join("")||`<p class="note">Add your exam to see the days left here and on Home.</p>`;
+ const dn=(new Date().getDay()+6)%7,dn2=st.tasks.filter(t=>t.done).length;
+ $("#plBar").style.width=(st.tasks.length?dn2/st.tasks.length*100:0)+"%";$("#plTxt").textContent=dn2+" of "+st.tasks.length+" done";
+ $("#plList").innerHTML=DAYN.map((n,i)=>{const ts=st.tasks.filter(t=>t.day===i);return ts.length?`<div class="card"><b>${n}${i===dn?" · today":""}</b>${ts.map(t=>`<div class="dl" style="margin-top:8px"><input type="checkbox" style="width:22px;height:22px" data-task="${t.id}" ${t.done?"checked":""} aria-label="Done"><div class="t" ${t.done?'style="text-decoration:line-through;opacity:.6"':""}>${esc(t.t)}</div><button class="star" data-deltask="${t.id}" aria-label="Delete">✕</button></div>`).join("")}</div>`:""}).join("")||`<p class="note">No tasks yet. Add what you plan to study each day.</p>`;
+ const due=st.cards.filter(c=>c.due<=td());$("#fcInfo").textContent=due.length+" due · "+st.cards.length+" cards";
+ $("#fcRev").innerHTML=due.length?`<b>${esc(due[0].f)}</b>${fcShow?`<p class="out">${esc(due[0].b)}</p><div class="row"><button class="btn o" data-fcg="0">Again</button><button class="btn g" data-fcg="1">Got it</button></div>`:`<div class="row" style="margin-top:10px"><button class="btn" data-fcshow="1">Show answer</button></div>`}`:`<p class="note">${st.cards.length?"All caught up. Come back tomorrow.":"Add your first card below."}</p>`}
+document.addEventListener("click",e=>{const g=k=>e.target.closest(k);let b;
+ if(b=g("[data-sub]")){sub=b.dataset.sub;tools()}
+ if(b=g("[data-delex]")){st.ex=st.ex.filter(x=>String(x.id)!==b.dataset.delex);save();tools();render()}
+ if(b=g("[data-deltask]")){st.tasks=st.tasks.filter(x=>String(x.id)!==b.dataset.deltask);save();tools()}
+ if(g("[data-fcshow]")){fcShow=true;tools()}
+ if(b=g("[data-fcg]")){const c=st.cards.filter(x=>x.due<=td())[0];if(c){c.box=b.dataset.fcg==="1"?Math.min(c.box+1,5):0;c.due=addD(IV[c.box]);st.cards=st.cards.filter(x=>x!==c);st.cards.push(c)}fcShow=false;save();tools()}});
+document.addEventListener("change",e=>{const c=e.target.closest("[data-task]");if(c){const t=st.tasks.find(x=>String(x.id)===c.dataset.task);if(t){t.done=c.checked;save();tools()}}});
+$("#exAdd").onclick=()=>{const t=$("#exT").value.trim(),d=$("#exD").value;if(!t||!d)return toast("Enter a name and date");st.ex.push({id:Date.now(),t:t.slice(0,60),d});save();$("#exT").value="";tools();render();toast("Countdown added")};
+$("#plAdd").onclick=()=>{const t=$("#plT").value.trim();if(!t)return toast("Enter a task");st.tasks.push({id:Date.now(),day:+$("#plD").value,t:t.slice(0,80),done:false});save();$("#plT").value="";tools()};
+$("#fcAdd").onclick=()=>{const f=$("#fcF").value.trim(),b=$("#fcB").value.trim();if(!f||!b)return toast("Fill both sides");st.cards.push({id:Date.now(),f:f.slice(0,200),b:b.slice(0,400),box:0,due:td()});save();$("#fcF").value=$("#fcB").value="";tools();toast("Card added")};
+$("#fcAi").onclick=async function(){const t=$("#fcT").value.trim();if(!t)return toast("Enter a topic");this.disabled=true;try{const r=await S.json(`Make 6 flashcards on "${t}" for exam revision. Return ONLY JSON: [{"f":question or term,"b":short accurate answer}]. Only include facts you are confident are correct.`,{cache:false});const a=(Array.isArray(r)?r:[]).filter(x=>x&&x.f&&x.b).slice(0,6);a.forEach((x,i)=>st.cards.push({id:Date.now()+i,f:String(x.f).slice(0,200),b:String(x.b).slice(0,400),box:0,due:td()}));save();tools();toast(a.length?a.length+" cards added":"No cards made")}catch(e){toast(e&&e.code==="not_granted"?"Permission declined":"AI is unavailable right now")}this.disabled=false};
+$("#elGo").onclick=()=>{const l=+$("#elL").value,c=$("#elC").value,g=$("#elG").value,jk=$("#elJ").checked;const r=SCH.filter(s=>s.l.includes(l)&&(!s.c||s.c.includes(c))&&(!s.g||s.g===g)&&(!s.jk||jk));$("#elOut").innerHTML=r.map(s=>`<div class="card"><span class="tag">${s.p?"Private":"Government"}</span><h3>${esc(s.n)}</h3>${lnk(s.u,"Official info ↗")}</div>`).join("")+`<p class="note">These are schemes worth checking, not a guarantee. Income, marks, domicile and course limits apply. Confirm on the official portal before applying.</p>`};
+render();pmDraw();tools();
+</script></body></html>
