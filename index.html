@@ -122,21 +122,8 @@ const safe=u=>{try{const x=new URL(u);return x.protocol==="https:"?x.href:""}cat
 const lnk=(u,t)=>safe(u)?`<a href="${esc(safe(u))}" target="_blank" rel="noopener noreferrer">${t||"Read source ↗"}</a>`:"";
 function toast(t){const x=$("#toast");x.textContent=t;x.classList.add("show");setTimeout(()=>x.classList.remove("show"),2400)}
 
-const NEWS=[
-{d:"2026-12-15",c:"results",t:"IBSAT 2026 Round 2 results declared, ₹2 lakh merit scholarships announced",s:"ICFAI Business School says Round 2 ran on Dec 12–13. Round 3 tests are on Dec 19–20, and the Round 3 application window closed on Dec 15.",src:"Business Standard (ANI)",u:"https://www.business-standard.com/content/press-releases-ani/icfai-business-school-announces-ibsat-round-2-results-and-rs-2-lakh-merit-scholarships-round-3-application-deadline-closes-today-december-15-126121500316_1.html"},
-{d:"2026-12-10",c:"exams",t:"CAT 2026 answer key: objection window closes, result expected next",s:"IIM Indore’s provisional key was open for candidate objections until Dec 10. Results follow once objections are reviewed.",src:"Careers360",u:"https://news.careers360.com/"},
-{d:"2026-12-09",c:"exams",t:"CLAT 2027 answer keys out for UG and PG",s:"Candidates could raise objections to the keys until Dec 11.",src:"Careers360",u:"https://news.careers360.com/"},
-{d:"2026-12-09",c:"exams",t:"UGC NET December 2026: special correction window opened",s:"NTA opened a one-off correction window for Hatti community candidates, with Dec 11 as the last date.",src:"Careers360",u:"https://news.careers360.com/"},
-{d:"2026-12-08",c:"scholarships",t:"Government highlights scholarship schemes for SC students",s:"The report covers SHREYAS, Top Class and NFSC. Check each scheme’s eligibility and window on the official portal.",src:"Careers360",u:"https://news.careers360.com/scholarship-schemes-govt-highlights-sc-obc-ebc-students-including-shreyas-top-class-nfsc-school-higher-education-study-abroad-pg/amp"},
-{d:"2026-11-14",c:"scholarships",t:"Bright Student X scholarship exam: Phase 1 online on Dec 27",s:"A private society’s exam for Classes 4–12 with cash prizes up to ₹1 lakh. Private offer, so verify the organiser before paying or sharing data.",src:"The Tribune",u:"https://www.tribuneindia.com/news/business/all-india-bright-student-award-scholarship-exam-2026-students-from-classes-4-to-12-can-win-cash-prizes-up-to-rs1-lakh/"}
-];
-const DEAD=[
-{id:"d1",d:"2026-12-19",t:"IBSAT Round 3 tests begin (Dec 19–20)",n:"ICFAI Business School MBA/PGPM entrance",u:NEWS[0].u},
-{id:"d2",d:"2026-12-27",t:"Bright Student X: Phase 1 online exam",n:"Private scholarship exam, verify organiser",u:NEWS[5].u},
-{id:"d3",d:"2026-12-31",t:"PM-USP CSSS: fresh applications, last date",n:"Central Sector Scholarship, per Careers360",u:"https://school.careers360.com/articles/pm-usp-scholarship-2026"},
-{id:"d4",d:"2026-12-31",t:"Central scheme scholarships: last date as listed",n:"Confirm on scholarships.gov.in",u:"https://school.careers360.com/articles/central-government-scholarship-india"},
-{id:"d5",d:"2027-01-15",t:"PM-USP institute and defective-application verification",n:"Institute-side verification closes",u:"https://school.careers360.com/articles/pm-usp-scholarship-2026"}
-];
+const NEWS=[];
+const DEAD=[];
 const DIR=[
 {r:"JK",t:"JKSSB recruitment notices",s:"J&K government jobs",u:"https://jkssb.nic.in/"},
 {r:"JK",t:"JKPSC official site",s:"J&K Public Service Commission",u:"https://jkpsc.nic.in/"},
@@ -270,6 +257,6 @@ const OFFICIAL_PAPERS=[
 function officialCard(x){return '<div class="card"><span class="tag">'+esc(x.b)+'</span> <span class="verified">OFFICIAL SOURCE</span><h3>'+esc(x.t)+'</h3><p>'+esc(x.s)+'</p><p class="source">'+esc(x.d||"Official repository")+' · '+esc(x.v||"Official archive")+'</p>'+lnk(x.u,"Open source ↗")+'</div>'}
 function paperCard(x){return '<div class="card"><span class="tag">'+esc(x.b)+'</span><span class="verified">OFFICIAL SOURCE</span><h3>'+esc(x.t)+'</h3><p>'+esc(x.s)+'</p>'+lnk(x.u,"Open papers ↗")+'</div>'}
 function renderOfficial(){const q=($("#notifySearch")?.value||"").toLowerCase();$("#notifyList").innerHTML=OFFICIAL_UPDATES.filter(x=>(x.b+" "+x.t+" "+x.s).toLowerCase().includes(q)).map(officialCard).join("")||'<p class="note">No matching notices. Try another search.</p>';const p=($("#paperSearch")?.value||"").toLowerCase();$("#paperList").innerHTML=OFFICIAL_PAPERS.filter(x=>(x.b+" "+x.t+" "+x.s+" "+x.k).toLowerCase().includes(p)).map(paperCard).join("")||'<p class="note">No matching paper repositories. Try another search.</p>'}
-$("#notifySearch").addEventListener("input",renderOfficial);$("#paperSearch").addEventListener("input",renderOfficial);renderOfficial();
+$("#notifySearch").addEventListener("input",renderOfficial);$("#paperSearch").addEventListener("input",renderOfficial);renderOfficial();$("#topNews").innerHTML=OFFICIAL_UPDATES.slice(0,3).map(officialCard).join("");
 
 </script></body></html>
