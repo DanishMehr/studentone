@@ -111,7 +111,7 @@ input:focus,select:focus,textarea:focus{border-color:#7778ee;box-shadow:0 0 0 4p
 
 
 /* StudentOne mobile refinement v8: restrained surfaces, compact navigation. */
-:root[data-theme="dark"]{
+:root:not([data-theme="light"]){
  --bg:#0F111A!important;
  --card:#181B28!important;
  --ink:#EEF0F7!important;
@@ -122,11 +122,11 @@ input:focus,select:focus,textarea:focus{border-color:#7778ee;box-shadow:0 0 0 4p
  --sky:#222638!important;
  color-scheme:dark;
 }
-:root[data-theme="dark"] body,
-:root[data-theme="dark"] body::before{
+:root:not([data-theme="light"]) body,
+:root:not([data-theme="light"]) body::before{
  background:#0F111A!important;
 }
-:root[data-theme="dark"] .top{
+:root:not([data-theme="light"]) .top{
  position:relative!important;
  top:auto!important;
  background:#171A27!important;
@@ -134,41 +134,41 @@ input:focus,select:focus,textarea:focus{border-color:#7778ee;box-shadow:0 0 0 4p
  padding-top:8px!important;
  padding-bottom:8px!important;
 }
-:root[data-theme="dark"] .card,
-:root[data-theme="dark"] .directory-card,
-:root[data-theme="dark"] .stat{
+:root:not([data-theme="light"]) .card,
+:root:not([data-theme="light"]) .directory-card,
+:root:not([data-theme="light"]) .stat{
  background:#181B28!important;
  border:1px solid #303647!important;
  box-shadow:none!important;
 }
-:root[data-theme="dark"] input,
-:root[data-theme="dark"] select,
-:root[data-theme="dark"] textarea{
+:root:not([data-theme="light"]) input,
+:root:not([data-theme="light"]) select,
+:root:not([data-theme="light"]) textarea{
  background:#202536!important;
  color:#EEF0F7!important;
  border:1px solid #3A4358!important;
 }
-:root[data-theme="dark"] .stage-pills{
+:root:not([data-theme="light"]) .stage-pills{
  background:rgba(255,255,255,.08)!important;
  border:1px solid rgba(255,255,255,.12)!important;
  box-shadow:none!important;
  backdrop-filter:blur(12px);
 }
-:root[data-theme="dark"] .stage-pill{
+:root:not([data-theme="light"]) .stage-pill{
  font-size:12px!important;
  padding:9px 11px!important;
 }
-:root[data-theme="dark"] .btn{
+:root:not([data-theme="light"]) .btn{
  background:#6366F1!important;
  box-shadow:none!important;
  color:#fff!important;
 }
-:root[data-theme="dark"] .btn.o{
+:root:not([data-theme="light"]) .btn.o{
  background:transparent!important;
  color:#C5C8FF!important;
  border:1px solid #555B83!important;
 }
-:root[data-theme="dark"] .ticker{
+:root:not([data-theme="light"]) .ticker{
  background:#151927!important;
  border-color:#303647!important;
  color:#C9CEDB!important;
