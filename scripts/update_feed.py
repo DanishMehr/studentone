@@ -118,8 +118,16 @@ def main():
         except Exception as exc:
             print("Source skipped:",page,str(exc)[:180])
     items=sorted(found.values(),key=lambda x:x.get("sortDate") or "",reverse=True)[:70]
-    Path("auto_updates.json").write_text(json.dumps(items,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print("Wrote",len(items),"official updates")
+    if not items:
+        print("No official notices were parsed; preserving the existing feed.")
+        raise SystemExit(1)
+    feed_path = Path("auto_updates.json")
+    existing = json.loads(feed_path.read_text(encoding="utf-8")) if feed_path.exists() else []
+    merged = {item.get("id"): item for item in existing if item.get("id")}
+    merged.update({item.get("id"): item for item in items if item.get("id")})
+    final_items = sorted(merged.values(), key=lambda x: x.get("sortDate") or "", reverse=True)[:100]
+    feed_path.write_text(json.dumps(final_items,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print("Wrote",len(final_items),"official updates")
 
 if __name__=="__main__":
     main()
