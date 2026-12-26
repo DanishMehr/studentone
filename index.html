@@ -48,21 +48,75 @@ nav.bot{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--card);
 /* StudentOne 2027 modules */
 .bot{overflow-x:auto;justify-content:flex-start}.bot button{flex:0 0 64px;min-width:64px}
 .searchbox{margin:8px 0 12px}.source{font-size:11px;color:var(--mut);margin-top:7px}.verified{display:inline-block;border:1px solid var(--ok);color:var(--ok);border-radius:99px;padding:2px 7px;font-size:10px;font-weight:800}
+
+/* StudentOne visual refresh — 26 Dec 2026 */
+:root{--bg:#f4f7fc;--card:#fff;--ink:#14233f;--mut:#65748b;--line:#e5eaf2;--pri:#315ee8;--navy:#101f42;--sky:#edf2ff;--ok:#07845e;--warn:#b96a13}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 90% -10%,#dfe9ff 0,transparent 38%),var(--bg)}
+.top{background:#101f42;padding:12px max(16px,calc((100vw - 1040px)/2));box-shadow:0 8px 30px #10244b24}
+.mark{border-radius:13px;background:linear-gradient(135deg,#fff,#dce7ff);box-shadow:0 5px 18px #0002}
+main{max-width:1040px;padding:18px 16px 28px}
+.hero{border-radius:26px;padding:25px;background:linear-gradient(120deg,#111f43 0%,#1d3e86 55%,#426bf0 100%);box-shadow:0 18px 45px #172c6428}
+.hero h1{font-size:clamp(26px,5vw,38px);letter-spacing:-1.2px;max-width:640px;margin:9px 0}
+.hero p{font-size:14px}
+.hero .eyebrow{font-size:11px;letter-spacing:1.5px;font-weight:850;color:#a9c5ff;text-transform:uppercase}
+.hero .hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.hero .hero-actions button{border:1px solid #ffffff50;border-radius:12px;background:#ffffff17;color:white;padding:10px 14px;font-weight:750}
+.hero .hero-actions button:first-child{background:white;color:#17336d}
+.grid3{gap:10px;margin:14px 0}
+.stat{border-radius:17px;padding:14px;box-shadow:0 5px 20px #172c6408}
+.stat b{font-size:25px}
+h2{font-size:20px;letter-spacing:-.35px;margin:23px 0 12px}
+.card{border-radius:18px;padding:16px;margin-bottom:11px;box-shadow:0 5px 22px #172c6408}
+.card h3{font-size:16px;letter-spacing:-.2px}
+.tag{letter-spacing:.4px}
+.btn{border-radius:12px}
+.chips{scrollbar-width:none}
+.chip{padding:8px 14px;border-radius:12px}
+.bot{background:#fff;box-shadow:0 -8px 28px #14264b10;border-top:1px solid #e8edf5;justify-content:space-around}
+.bot button{flex:1 0 64px;max-width:110px;font-size:10px}
+.bot button span{font-size:19px}
+.update-hero{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.update-count{background:#ffffff18;border:1px solid #ffffff35;border-radius:14px;padding:10px 13px;color:white;min-width:116px}
+.update-count b{font-size:24px;display:block;line-height:1.1}
+.update-card{position:relative;overflow:hidden;border:1px solid var(--line)}
+.update-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--pri)}
+.update-card.urgent:before{background:#e28b28}
+.update-card .update-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.update-card .update-date{font-size:11px;color:var(--mut);font-weight:700}
+.update-card .update-summary{font-size:13px;line-height:1.55;color:var(--mut);margin:7px 0}
+.update-card details{margin-top:10px;border-top:1px solid var(--line);padding-top:9px}
+.update-card summary{font-size:12px;font-weight:800;color:var(--pri);cursor:pointer}
+.update-card .detail-body{font-size:12.5px;line-height:1.6;color:var(--ink);padding-top:8px}
+.update-card .detail-body ul{padding-left:18px;margin:6px 0}
+.update-card .source-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px}
+.source-row a{font-size:12px}
+.pill-open{background:#e3f7ef;color:#08744f}
+.pill-new{background:#e9efff;color:#315ee8}
+.pill-schedule{background:#fff1df;color:#9b5a0a}
+.notice-banner{padding:12px 14px;border-radius:14px;background:var(--sky);color:var(--ink);font-size:12px;line-height:1.5;margin:10px 0}
+.feed-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.feed-tools .chip{flex:0 0 auto}
+.empty-state{padding:24px;text-align:center;color:var(--mut)}
+#v-home .card{margin-bottom:10px}
+@media(min-width:760px){main{padding-top:24px}.home-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:14px;align-items:start}.home-grid>div{min-width:0}}
+
 </style></head>
 <body>
 <header class="top"><div class="brand"><div class="mark">S1</div><div><b>StudentOne</b><small>Learn · Prepare · Progress</small></div></div><div class="clock"><span class="live"><i></i>LIVE</span><b id="clk">--:--</b><small id="dt"></small></div></header>
 <div class="ticker" aria-label="Headlines"><div class="track" id="trk"></div></div>
 <main>
 <section id="v-home" class="view">
- <div class="hero"><p id="greet">Welcome</p><h1>Make every study session count.</h1><p>Your exam deadlines, news and study tools in one place.</p>
-  <div class="cd" id="nextCd"></div></div>
- <div class="grid3"><div class="stat"><b id="sMin">0</b><small>focus min today</small></div><div class="stat"><b id="sStr">0</b><small>day streak 🔥</small></div><div class="stat"><b id="sSav">0</b><small>saved deadlines</small></div></div>
- <h2>Top stories <button class="btn o" data-tab="news">See all</button></h2><div id="topNews"></div>
- <h2>Coming up <button class="btn o" data-tab="dead">All deadlines</button></h2><div id="topDead"></div>
+ <div class="hero">
+  <div class="update-hero"><div><div class="eyebrow">Your student command centre · J&K + India</div><p id="greet">Welcome</p><h1>Everything that matters to your next opportunity.</h1><p>Recruitment notices, examination schedules, results, scholarships and study tools — organised in one place.</p></div><div class="update-count"><b id="homeUpdateCount">06</b><span>verified updates</span></div></div>
+  <div class="hero-actions"><button data-tab="notify">Explore latest updates →</button><button data-tab="papers">Previous-year papers</button></div>
+  <div class="cd" id="nextCd"></div>
+ </div>
+ <div class="grid3"><div class="stat"><b id="sMin">0</b><small>focus min today</small></div><div class="stat"><b id="sStr">0</b><small>day streak</small></div><div class="stat"><b id="sSav">0</b><small>saved deadlines</small></div></div>
+ <div class="home-grid"><div><h2>Latest verified updates <button class="btn o" data-tab="notify">View all</button></h2><div id="topNews"></div></div><div><h2>Coming up <button class="btn o" data-tab="dead">Deadlines</button></h2><div id="topDead"></div><div class="notice-banner"><b>Source policy</b><br>StudentOne summaries are based on official notices. Always check the notice itself for eligibility, amendments and final instructions.</div></div></div>
 </section>
 <section id="v-news" class="view" hidden>
- <h2>Education news <button class="btn g" id="liveBtn" hidden>⟳ Live refresh</button></h2>
- <p class="note" id="newsNote">Snapshot of headlines checked on 19 Dec 2026. Always confirm dates on the official site before acting.</p>
+ <h2>Latest education updates</h2>
+ <p class="note" id="newsNote">Verified notices and examination updates, prioritising JKSSB, JKPSC, NTA, UPSC and SSC. Last checked: 26 December 2026.</p>
  <div class="chips" id="chips"></div><div id="newsList"></div>
 </section>
 <section id="v-dead" class="view" hidden>
@@ -90,9 +144,11 @@ nav.bot{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--card);
 </section>
 
 <section id="v-notify" class="view" hidden>
- <h2>Official exam notifications</h2>
- <p class="note">Official-source directory. Open the issuing authority's notice and verify eligibility, dates and corrigenda before applying. Last manually checked: 26 December 2026.</p>
- <input class="searchbox" id="notifySearch" type="search" placeholder="Search exam, board or notification…" aria-label="Search notifications">
+ <h2>Updates Centre</h2>
+ <p class="note">Read the key information here. Open the original official notice only when you need the complete PDF, application form or detailed instructions. Updated: 26 December 2026.</p>
+ <div class="notice-banner"><b>Important:</b> Dates and schedules may be revised. StudentOne does not replace the issuing authority's notification.</div>
+ <input class="searchbox" id="notifySearch" type="search" placeholder="Search JKSSB, JKPSC, NTA, results, answer keys…" aria-label="Search notifications">
+ <div class="feed-tools" id="updateFilters"><button class="chip on" data-uf="all">All updates</button><button class="chip" data-uf="JKSSB">JKSSB</button><button class="chip" data-uf="NTA">NTA</button><button class="chip" data-uf="Recruitment">Recruitment</button><button class="chip" data-uf="Exams">Exam schedule</button><button class="chip" data-uf="Results">Results & keys</button></div>
  <div id="notifyList"></div>
 </section>
 <section id="v-papers" class="view" hidden>
@@ -235,14 +291,13 @@ $("#elGo").onclick=()=>{const l=+$("#elL").value,c=$("#elC").value,g=$("#elG").v
 render();pmDraw();tools();
 /* Official notices and previous-paper directory: source links only; no fabricated live feed. */
 const OFFICIAL_UPDATES=[
- {d:"24 Dec 2026",b:"JKSSB",t:"Advertisement Notification No. 13 of 2026",s:"New UT, divisional and district cadre recruitment advertisement. Read the full advertisement for post-wise vacancies, eligibility and dates.",u:"https://jkssb.nic.in/Pdf/ADVT_13OF2026_24122026.pdf",v:"Official PDF"},
- {d:"16 Dec 2026 – 14 Jan 2027",b:"JKSSB",t:"Application window: 130 posts under Advertisement No. 04 of 2026",s:"Application submission and online fee deadline stated in the official notice: 14 January 2027. Check the advertisement and portal for eligibility and instructions.",u:"https://jkssb.nic.in/Pdf/Instructions_Notice_04OF2026_15122026.pdf",v:"Official PDF"},
- {d:"02 Dec 2026",b:"JKSSB",t:"Advertisement Notification No. 12 of 2026",s:"UT, divisional and district cadre posts across departments. Consult the full advertisement and subsequent corrigenda.",u:"https://www.jkssb.nic.in/Pdf/ADVT_12OF2026_02122026.pdf",v:"Official PDF"},
- {d:"Updated regularly",b:"JKSSB",t:"Latest notices, admit cards, answer keys and results",s:"The Board's official What's New page. This is the authoritative destination for new notices.",u:"https://jkssb.nic.in/Whatsnew.html",v:"Official portal"},
- {d:"Updated regularly",b:"JKPSC",t:"Recruitment notices, examination calendar and results",s:"Official Jammu and Kashmir Public Service Commission portal.",u:"https://jkpsc.nic.in/",v:"Official portal"},
- {d:"Updated regularly",b:"NTA",t:"National Testing Agency examination notices",s:"Official notices, application updates, admit cards and results for NTA examinations.",u:"https://examination.nta.nic.in/notices/",v:"Official portal"},
- {d:"2026–2027",b:"SSC",t:"Staff Selection Commission examination calendar",s:"Tentative examination schedule. Individual examination notices and corrigenda take precedence.",u:"https://ssc.gov.in/for-candidates/examination-calendar",v:"Official calendar"},
- {d:"Updated regularly",b:"UPSC",t:"UPSC examination notifications and updates",s:"Official examination notices, timetables, results and candidate information.",u:"https://upsc.gov.in/",v:"Official portal"}
+ {id:"jkssb-calendar-2027",d:"24 December 2026",b:"JKSSB",type:"Exams",status:"Schedule published",tone:"schedule",t:"JKSSB Annual Examination Calendar 2027",s:"JKSSB has issued its tentative advance calendar for OMR examinations, skill tests, PET and PST during 2027. This is a planning calendar; exact date-wise schedules will be issued separately.",detail:["March 2027: PET/PST is tentatively listed for Sub-Inspector, Constable (Executive), Constable (Armed/IRP), Sub-Inspector (Telecommunication), Constable (Telecommunication), Constable (Photographer) and Warder.","February/March 2027: OMR examinations are tentatively listed for multiple Health & Medical Education Department posts.","The Board states that exact date-wise examination schedules will be notified separately."],u:"https://jkssb.nic.in/Pdf/Annual_Calendar_2027_24122026.pdf",v:"Official JKSSB PDF",tags:["JKSSB","Exams"]},
+ {id:"jkssb-advt-13-2026",d:"24 December 2026",b:"JKSSB",type:"Recruitment",status:"New advertisement",tone:"new",t:"Advertisement Notification No. 13 of 2026 — multiple departments",s:"A new UT, divisional and district cadre recruitment advertisement covering departments including Finance, General Administration, Jal Shakti, Agriculture, Food & Civil Supplies, Health, Higher Education and Home.",detail:["The advertisement contains department-wise vacancy and cadre information. The first page lists vacancies in several departments; consult the complete PDF for all posts and item numbers.","Eligibility, educational qualifications, age limits, category reservations, application dates and fee details must be checked in the complete official advertisement.","Do not rely on unofficial vacancy summaries where the official advertisement or corrigendum differs."],u:"https://jkssb.nic.in/Pdf/ADVT_13OF2026_24122026.pdf",v:"Official JKSSB advertisement PDF",tags:["JKSSB","Recruitment"]},
+ {id:"jkssb-si-answer-key",d:"26 December 2026 · listed by JKSSB",b:"JKSSB",type:"Results",status:"Answer key notice",tone:"new",t:"Sub-Inspector (Telecommunication): provisional answer key",s:"JKSSB's What's New page lists a provisional answer key for the OMR written examination held on 23 December 2026.",detail:["Candidates should use the official notice to check the answer-key challenge procedure and any applicable deadline.","Check the Board's latest notice page for the actual PDF and subsequent final answer key."],u:"https://jkssb.nic.in/Whatsnew.html",v:"JKSSB What's New",tags:["JKSSB","Results"]},
+ {id:"jkssb-constable-postpone",d:"26 December 2026 · listed by JKSSB",b:"JKSSB",type:"Exams",status:"Rescheduling notice",tone:"schedule",t:"Constable (Telecommunication): examination postponed / rescheduled",s:"JKSSB has listed a postponement and rescheduling notice for the OMR written examination under Advertisement Notification No. 15 of 2025.",detail:["Candidates should not rely on an earlier examination date without checking the latest Board notice.","The revised date and any revised admit-card instructions must be taken from the official notice."],u:"https://jkssb.nic.in/Whatsnew.html",v:"JKSSB What's New",tags:["JKSSB","Exams"]},
+ {id:"nta-cuet-pg-2027",d:"21 December 2026",b:"NTA",type:"Admissions",status:"Applications open",tone:"open",t:"CUET (PG) 2027 — application window and examination schedule",s:"NTA has invited applications for postgraduate admissions through CUET (PG) 2027. The examination is scheduled to begin from 2 March 2027 onwards.",detail:["Regular application and fee-payment deadline: 11 January 2027, up to 11:50 PM.","Late-fee application window: 12–15 January 2027, up to 11:50 PM; late fee stated in the notice: ₹500.","Correction window: 16–18 January 2027.","Exam-city intimation: 10 February 2027. Admit card: 23 February 2027. Examination: 2 March 2027 onwards.","NTA states that 109 subjects are offered. Candidates must verify course-specific eligibility with participating universities."],u:"https://nta.ac.in/Download/Notice/Notice_20261221224400.pdf",v:"Official NTA public notice",tags:["NTA","Admissions"]},
+ {id:"jkssb-whatsnew",d:"Continuously updated",b:"JKSSB",type:"Official feed",status:"Live source index",tone:"new",t:"JKSSB latest notices: DV, admit cards, answer keys, results and corrigenda",s:"The Board's official What's New page lists the most recent notices, including document verification scheduled for 1, 4 and 5 January 2027 for Female/Male MPHW candidates.",detail:["Use this official index to check newly issued notices not yet summarised in StudentOne.","The current listing also includes the 2027 annual calendar, Notification No. 13 of 2026, a Constable (Telecommunication) rescheduling notice and the Sub-Inspector (Telecommunication) provisional answer key."],u:"https://jkssb.nic.in/Whatsnew.html",v:"Official JKSSB live index",tags:["JKSSB","Results","Exams"]},
+ {id:"jkssb-advertisements",d:"Continuously updated",b:"JKSSB",type:"Recruitment",status:"Official advertisement index",tone:"new",t:"All JKSSB recruitment advertisements for 2026",s:"The official advertisement index currently lists Notifications 01–13 of 2026, including the latest Notification No. 13 dated 24 December 2026.",detail:["Open the index to compare advertisement numbers and dates and to locate the original PDF for each recruitment.","Always check later corrigenda, extensions and application instructions before submitting an application."],u:"https://jkssb.nic.in/Advertisement.html",v:"Official JKSSB advertisement index",tags:["JKSSB","Recruitment"]}
 ];
 const OFFICIAL_PAPERS=[
  {b:"JKSSB",t:"JKSSB Previous Year Question Papers",s:"Post-wise papers including various 2026, 2025, 2024 and earlier examinations, where published by the Board.",u:"https://www.jkssb.nic.in/QP.html",k:"JKSSB J&K recruitment papers objective tests"},
@@ -254,9 +309,9 @@ const OFFICIAL_PAPERS=[
  {b:"JEE Main",t:"JEE Main question papers",s:"Examination-specific question-paper resources on the official JEE Main portal.",u:"https://jeemain.nta.nic.in/",k:"JEE Main physics chemistry mathematics papers"},
  {b:"SSC",t:"SSC candidate resources",s:"Official examination notices, candidate portal and examination resources. Some response sheets or papers may require candidate login.",u:"https://ssc.gov.in/",k:"SSC CGL CHSL MTS GD CPO question papers"}
 ];
-function officialCard(x){return '<div class="card"><span class="tag">'+esc(x.b)+'</span> <span class="verified">OFFICIAL SOURCE</span><h3>'+esc(x.t)+'</h3><p>'+esc(x.s)+'</p><p class="source">'+esc(x.d||"Official repository")+' · '+esc(x.v||"Official archive")+'</p>'+lnk(x.u,"Open source ↗")+'</div>'}
+function officialCard(x){const tone=x.tone==="open"?"pill-open":x.tone==="schedule"?"pill-schedule":"pill-new";return '<article class="card update-card '+(x.tone==="schedule"?"urgent":"")+'"><div class="update-head"><span class="tag">'+esc(x.b)+'</span><span class="verified">OFFICIAL SOURCE</span><span class="tag '+tone+'">'+esc(x.status)+'</span></div><div class="update-date">'+esc(x.d)+' · '+esc(x.type)+'</div><h3>'+esc(x.t)+'</h3><p class="update-summary">'+esc(x.s)+'</p><details><summary>Read key details inside StudentOne</summary><div class="detail-body"><ul>'+x.detail.map(z=>'<li>'+esc(z)+'</li>').join("")+'</ul><p><b>Source:</b> '+esc(x.v)+'</p></div></details><div class="source-row"><span class="meta">Verified source · Summary may not include every condition</span>'+lnk(x.u,"Original notice ↗")+'</div></article>'}
 function paperCard(x){return '<div class="card"><span class="tag">'+esc(x.b)+'</span><span class="verified">OFFICIAL SOURCE</span><h3>'+esc(x.t)+'</h3><p>'+esc(x.s)+'</p>'+lnk(x.u,"Open papers ↗")+'</div>'}
-function renderOfficial(){const q=($("#notifySearch")?.value||"").toLowerCase();$("#notifyList").innerHTML=OFFICIAL_UPDATES.filter(x=>(x.b+" "+x.t+" "+x.s).toLowerCase().includes(q)).map(officialCard).join("")||'<p class="note">No matching notices. Try another search.</p>';const p=($("#paperSearch")?.value||"").toLowerCase();$("#paperList").innerHTML=OFFICIAL_PAPERS.filter(x=>(x.b+" "+x.t+" "+x.s+" "+x.k).toLowerCase().includes(p)).map(paperCard).join("")||'<p class="note">No matching paper repositories. Try another search.</p>'}
-$("#notifySearch").addEventListener("input",renderOfficial);$("#paperSearch").addEventListener("input",renderOfficial);renderOfficial();$("#topNews").innerHTML=OFFICIAL_UPDATES.slice(0,3).map(officialCard).join("");
+let updateFilter="all";function renderOfficial(){const q=($("#notifySearch")?.value||"").toLowerCase();const list=OFFICIAL_UPDATES.filter(x=>(updateFilter==="all"||x.tags.includes(updateFilter)||x.type===updateFilter)&&(x.b+" "+x.t+" "+x.s+" "+x.status+" "+x.detail.join(" ")).toLowerCase().includes(q));$("#notifyList").innerHTML=list.map(officialCard).join("")||'<p class="empty-state">No matching updates. Try a broader search.</p>';$("#homeUpdateCount").textContent=String(OFFICIAL_UPDATES.length).padStart(2,"0");const p=($("#paperSearch")?.value||"").toLowerCase();$("#paperList").innerHTML=OFFICIAL_PAPERS.filter(x=>(x.b+" "+x.t+" "+x.s+" "+x.k).toLowerCase().includes(p)).map(paperCard).join("")||'<p class="note">No matching paper repositories. Try another search.</p>';$("#newsList").innerHTML=OFFICIAL_UPDATES.map(officialCard).join("")}
+$("#notifySearch").addEventListener("input",renderOfficial);$("#paperSearch").addEventListener("input",renderOfficial);document.addEventListener("click",e=>{const f=e.target.closest("[data-uf]");if(f){updateFilter=f.dataset.uf;document.querySelectorAll("[data-uf]").forEach(b=>b.classList.toggle("on",b===f));renderOfficial()}});renderOfficial();$("#topNews").innerHTML=OFFICIAL_UPDATES.slice(0,4).map(officialCard).join("");
 
 </script></body></html>
