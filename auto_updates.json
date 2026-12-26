@@ -1,1 +1,280 @@
-[]
+[
+  {
+    "id": "nta-ugcnet-attendance-2026",
+    "d": "23 December 2026",
+    "sortDate": "2026-12-23",
+    "b": "NTA",
+    "type": "Results",
+    "status": "New notice",
+    "tone": "new",
+    "t": "UGC-NET December 2026: subject-wise attendance",
+    "s": "NTA has published the subject-wise attendance information for the December 2026 UGC-NET examination.",
+    "detail": [
+      "The notice relates to subject-wise attendance in the UGC-NET December 2026 examination.",
+      "Candidates should consult the original NTA notice for the full attendance data and any accompanying details."
+    ],
+    "u": "https://examination.nta.gov.in/notices/?exam=ugc-net",
+    "v": "Official NTA notice listing",
+    "tags": [
+      "NTA",
+      "Results"
+    ]
+  },
+  {
+    "id": "nta-jee-correction-2027",
+    "d": "22 December 2026",
+    "sortDate": "2026-12-22",
+    "b": "NTA",
+    "type": "Admissions",
+    "status": "Correction window notice",
+    "tone": "new",
+    "t": "JEE (Main) 2027 Session 1: category correction window reopened for eligible Himachal Pradesh candidates",
+    "s": "NTA has published a notice reopening the category-correction window for eligible candidates from Himachal Pradesh.",
+    "detail": [
+      "This notice is specifically for eligible candidates from Himachal Pradesh; it is not a general correction-window reopening for all candidates.",
+      "Read the official notice to confirm the eligibility criteria, dates and procedure."
+    ],
+    "u": "https://examination.nta.gov.in/notices/",
+    "v": "Official NTA notices",
+    "tags": [
+      "NTA",
+      "Admissions"
+    ]
+  },
+  {
+    "id": "nta-cuetpg-2027",
+    "d": "21 December 2026",
+    "sortDate": "2026-12-21",
+    "b": "NTA",
+    "type": "Admissions",
+    "status": "Applications open",
+    "tone": "open",
+    "t": "CUET (PG) 2027: applications open for postgraduate admissions",
+    "s": "NTA has invited applications for CUET (PG) 2027 for postgraduate programmes at participating universities and institutions.",
+    "detail": [
+      "Application period: 21 December 2026 to 11 January 2027, up to 11:50 PM.",
+      "Late-fee application period: 12–15 January 2027, up to 11:50 PM.",
+      "Correction window: 16–18 January 2027.",
+      "Examination is scheduled from 2 March 2027 onwards. Exam-city information is scheduled for 10 February and admit-card availability for 23 February 2027.",
+      "Check the information bulletin and participating-university eligibility before applying."
+    ],
+    "u": "https://nta.gov.in/exams/cuet-pg",
+    "v": "Official NTA CUET (PG) page",
+    "tags": [
+      "NTA",
+      "Admissions"
+    ]
+  },
+  {
+    "id": "nta-shreshta-city-2027",
+    "d": "20 December 2026",
+    "sortDate": "2026-12-20",
+    "b": "NTA",
+    "type": "Exams",
+    "status": "Exam city intimation",
+    "tone": "new",
+    "t": "SHRESHTA (NETS) 2027: advance intimation of examination city",
+    "s": "NTA has published advance examination-city intimation for applicants to SHRESHTA (NETS) 2027.",
+    "detail": [
+      "Candidates should use the official NTA notice and candidate portal for the examination-city information.",
+      "City intimation is not the admit card; follow the official instructions for the admit-card release."
+    ],
+    "u": "https://examination.nta.gov.in/notices/",
+    "v": "Official NTA notices",
+    "tags": [
+      "NTA",
+      "Exams"
+    ]
+  },
+  {
+    "id": "nta-cmat-extension-2027",
+    "d": "20 December 2026",
+    "sortDate": "2026-12-20",
+    "b": "NTA",
+    "type": "Admissions",
+    "status": "Deadline extended",
+    "tone": "open",
+    "t": "CMAT 2027: last date for online application extended",
+    "s": "NTA has issued an extension notice for the submission of online applications for Common Management Admission Test (CMAT) 2027.",
+    "detail": [
+      "Applicants should consult the extension notice for the revised closing date and fee-payment instructions.",
+      "Use the official CMAT/NTA portal to complete or verify an application."
+    ],
+    "u": "https://examination.nta.gov.in/notices/",
+    "v": "Official NTA notices",
+    "tags": [
+      "NTA",
+      "Admissions"
+    ]
+  },
+  {
+    "id": "nta-ugcnet-schedule-2026",
+    "d": "18 December 2026",
+    "sortDate": "2026-12-18",
+    "b": "NTA",
+    "type": "Exams",
+    "status": "Exam schedule",
+    "tone": "schedule",
+    "t": "UGC-NET December 2026: schedule for examination on 21 December",
+    "s": "NTA issued the subject-wise schedule for the UGC-NET examination to be held on 21 December 2026, including the Rajasthani subject re-examination.",
+    "detail": [
+      "The public notice is dated 18 December 2026.",
+      "Candidates should consult the linked official notice for subject-wise date, shift and examination instructions."
+    ],
+    "u": "https://nta.gov.in/cms/uploads/Public_Notice_for_Schedule_of_UGC_NET_December_2026_Examination_to_be_held_on_21_December_2026_V2_cdc52c4a35.pdf",
+    "v": "Official NTA public notice",
+    "tags": [
+      "NTA",
+      "Exams"
+    ]
+  },
+  {
+    "id": "jkssb-calendar-2027-feed",
+    "d": "24 December 2026",
+    "sortDate": "2026-12-24",
+    "b": "JKSSB",
+    "type": "Exams",
+    "status": "Annual calendar issued",
+    "tone": "schedule",
+    "t": "JKSSB Annual Examination Calendar 2027 issued",
+    "s": "The Board has issued its tentative calendar for OMR examinations, skill tests, PET and PST during 2027.",
+    "detail": [
+      "The 2027 calendar is tentative and lists examination activity across several advertised non-gazetted posts.",
+      "The Board states that exact date-wise examination schedules will be issued separately.",
+      "Candidates should continue checking the Board's latest notices for changes."
+    ],
+    "u": "https://jkssb.nic.in/Pdf/Annual_Calendar_2027_24122026.pdf",
+    "v": "Official JKSSB calendar PDF",
+    "tags": [
+      "JKSSB",
+      "Exams"
+    ]
+  },
+  {
+    "id": "jkssb-advt13-feed",
+    "d": "24 December 2026",
+    "sortDate": "2026-12-24",
+    "b": "JKSSB",
+    "type": "Recruitment",
+    "status": "409 vacancies · opens 5 Jan",
+    "tone": "open",
+    "t": "JKSSB Advertisement Notification No. 13 of 2026: 409 posts",
+    "s": "A new recruitment advertisement for UT, divisional and district cadre posts across 11 departments.",
+    "detail": [
+      "Total posts advertised: 409 across 11 departments.",
+      "Online application period: 5 January to 3 February 2027.",
+      "The advertisement specifies domicile, qualifications, age, fee and post-wise eligibility conditions. Review the complete PDF and corrigenda before applying."
+    ],
+    "u": "https://jkssb.nic.in/Pdf/ADVT_13OF2026_24122026.pdf",
+    "v": "Official JKSSB advertisement PDF",
+    "tags": [
+      "JKSSB",
+      "Recruitment"
+    ]
+  },
+  {
+    "id": "jkssb-dv-mphw-feed",
+    "d": "Latest JKSSB notice listing",
+    "sortDate": "2026-12-26",
+    "b": "JKSSB",
+    "type": "Recruitment",
+    "status": "Document verification scheduled",
+    "tone": "schedule",
+    "t": "Female/Male MPHW: document verification scheduled for 1, 4 and 5 January 2027",
+    "s": "JKSSB has listed document verification for candidates falling within the consideration zone for Female MPHW and Male Multi-Purpose Health Worker posts.",
+    "detail": [
+      "The listed dates are 1 January, 4 January and 5 January 2027.",
+      "Candidates must consult the official notice for their name, reporting time, venue and required original documents."
+    ],
+    "u": "https://jkssb.nic.in/Whatsnew.html",
+    "v": "Official JKSSB What's New",
+    "tags": [
+      "JKSSB",
+      "Recruitment"
+    ]
+  },
+  {
+    "id": "jkssb-si-answer-feed",
+    "d": "Latest JKSSB notice listing",
+    "sortDate": "2026-12-26",
+    "b": "JKSSB",
+    "type": "Results",
+    "status": "Provisional answer key",
+    "tone": "new",
+    "t": "Sub-Inspector (Telecommunication): provisional answer key for 23 December examination",
+    "s": "JKSSB lists a provisional answer key for the OMR written examination held on 23 December 2026.",
+    "detail": [
+      "Candidates should consult the official notice for the answer-key PDF, objection process and applicable deadlines.",
+      "A provisional answer key may be revised after consideration of valid objections."
+    ],
+    "u": "https://jkssb.nic.in/Whatsnew.html",
+    "v": "Official JKSSB What's New",
+    "tags": [
+      "JKSSB",
+      "Results"
+    ]
+  },
+  {
+    "id": "jkssb-constable-reschedule-feed",
+    "d": "Latest JKSSB notice listing",
+    "sortDate": "2026-12-26",
+    "b": "JKSSB",
+    "type": "Exams",
+    "status": "Rescheduling notice",
+    "tone": "schedule",
+    "t": "Constable (Telecommunication): OMR examination postponement and rescheduling notice",
+    "s": "JKSSB has listed a notice concerning postponement and rescheduling of the OMR written examination under Advertisement Notification No. 15 of 2025.",
+    "detail": [
+      "Candidates should not rely on previously announced examination dates without checking the latest Board notice.",
+      "Use the official notice for the revised date and any updated admit-card instructions."
+    ],
+    "u": "https://jkssb.nic.in/Whatsnew.html",
+    "v": "Official JKSSB What's New",
+    "tags": [
+      "JKSSB",
+      "Exams"
+    ]
+  },
+  {
+    "id": "ssc-si-answer-key-2026",
+    "d": "15 December 2026",
+    "sortDate": "2026-12-15",
+    "b": "SSC",
+    "type": "Results",
+    "status": "Tentative answer key",
+    "tone": "new",
+    "t": "Delhi Police and CAPFs Sub-Inspector Examination 2026: Paper-I tentative answer keys and response sheets",
+    "s": "SSC uploaded tentative answer keys and candidates' response sheets and invited challenges for Paper-I.",
+    "detail": [
+      "The notice was published on 15 December 2026.",
+      "Candidates should check the official notice board for the challenge window, fee and response-sheet access instructions."
+    ],
+    "u": "https://ssc.gov.in/home/notice-board",
+    "v": "Official SSC notice board",
+    "tags": [
+      "SSC",
+      "Results"
+    ]
+  },
+  {
+    "id": "ssc-typing-exam-march-2027",
+    "d": "15 December 2026",
+    "sortDate": "2026-12-15",
+    "b": "SSC",
+    "type": "Exams",
+    "status": "Skill test scheduled",
+    "tone": "schedule",
+    "t": "Departmental Typing and Stenographer Skill Test 2026 scheduled for first week of March 2027",
+    "s": "SSC's Western Region notice states that the Annual Departmental Typing and Stenographer Skill Test is to be held in the first week of March 2027.",
+    "detail": [
+      "The notice covers English/Hindi typing and Stenographer skill tests at 80, 100 and 120 words per minute.",
+      "Candidates should check the regional notice for the exact date, venue and instructions."
+    ],
+    "u": "https://ssc.gov.in/home/notice-board",
+    "v": "Official SSC notice board",
+    "tags": [
+      "SSC",
+      "Exams"
+    ]
+  }
+]
