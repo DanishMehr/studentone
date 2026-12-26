@@ -15,8 +15,9 @@ SOURCES = [
     ("JKSSB", "https://jkssb.nic.in/Advertisement.html", "https://jkssb.nic.in/"),
     ("JKPSC", "https://jkpsc.nic.in/", "https://jkpsc.nic.in/"),
     ("UPSC", "https://upsc.gov.in/whats-new", "https://upsc.gov.in/"),
-    ("NTA", "https://nta.ac.in/", "https://nta.ac.in/"),
-    ("SSC", "https://ssc.gov.in/", "https://ssc.gov.in/"),
+    ("NTA", "https://examination.nta.gov.in/notices/", "https://nta.gov.in/"),
+    ("NTA", "https://nta.gov.in/notices/", "https://nta.gov.in/"),
+    ("SSC", "https://ssc.gov.in/home/notice-board", "https://ssc.gov.in/"),
 ]
 KEYWORDS = ("notification", "advertisement", "answer key", "answer-key", "result",
             "selection list", "admit card", "examination calendar", "postponement",
@@ -43,7 +44,7 @@ class Anchors(HTMLParser):
 
 def get(url, limit=8_000_000):
     req = urllib.request.Request(url, headers={"User-Agent":"StudentOne-Official-Notice-Indexer/1.0"})
-    with urllib.request.urlopen(req, timeout=25) as res:
+    with urllib.request.urlopen(req, timeout=8) as res:
         return res.read(limit), res.headers.get("Content-Type","")
 
 def extract_date(text):
@@ -96,7 +97,7 @@ def main():
                 if not any(k in low for k in KEYWORDS): continue
                 if urlparse(full).scheme!="https": continue
                 candidates.append((title,full))
-            for title,url in candidates[:30]:
+            for title,url in candidates[:8]:
                 key=hashlib.sha1((board+"|"+url).encode()).hexdigest()[:12]
                 if key in found: continue
                 text=pdf_text(url) if ".pdf" in url.lower() else ""
