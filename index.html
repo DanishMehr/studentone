@@ -100,9 +100,46 @@ h2{font-size:20px;letter-spacing:-.35px;margin:23px 0 12px}
 #v-home .card{margin-bottom:10px}
 @media(min-width:760px){main{padding-top:24px}.home-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:14px;align-items:start}.home-grid>div{min-width:0}}
 
+
+/* StudentOne Aurora UI — modern responsive design */
+:root{--bg:#080d1b;--card:#111a2e;--ink:#edf3ff;--mut:#9aa9c4;--line:#26334d;--pri:#8b7cff;--navy:#090f20;--sky:#1a2440;--ok:#46d6a2;--warn:#ffbd69;color-scheme:dark}
+body{background:radial-gradient(ellipse at 12% 0%,#34256b66 0,transparent 32%),radial-gradient(ellipse at 94% 16%,#155a7650 0,transparent 28%),linear-gradient(160deg,#080d1b,#0b1224 55%,#0a1020);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.01em}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;background-image:radial-gradient(#9aa9c4 0.55px,transparent .55px);background-size:23px 23px}
+.top{background:#0b1224dd;backdrop-filter:blur(20px);border-bottom:1px solid #ffffff12;padding:12px max(16px,calc((100vw - 1180px)/2));box-shadow:0 10px 40px #0003}
+.mark{background:linear-gradient(135deg,#a69aff,#57d9cb);color:#0b1224;border-radius:14px;box-shadow:0 0 24px #8b7cff55}
+.brand b{font-size:18px;letter-spacing:-.5px}.brand small{color:#aebbe0}
+.clock{display:none}.account-top{display:inline-flex;align-items:center;gap:7px;border:1px solid #ffffff28;background:#ffffff0c;color:#eef2ff;border-radius:13px;padding:9px 12px;font-weight:750;font-size:12px}
+.ticker{background:#111a2eaa;border-color:#ffffff12;color:#dbe5ff}.track span::before{color:#53ddc1}
+main{max-width:1180px;padding:24px 18px 34px}
+.hero{min-height:290px;border:1px solid #ffffff20;border-radius:30px;padding:clamp(22px,4vw,42px);background:radial-gradient(circle at 84% 20%,#6f5bff88,transparent 25%),radial-gradient(circle at 74% 100%,#16b8b080,transparent 30%),linear-gradient(125deg,#121d3b,#1b2850 52%,#29356d);box-shadow:0 28px 80px #0005}
+.hero:after{content:"";position:absolute;width:280px;height:280px;right:-70px;top:-95px;border:1px solid #ffffff28;border-radius:50%;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05;pointer-events:none}
+.hero h1{font-size:clamp(30px,5vw,54px);line-height:1.03;letter-spacing:-2.3px;max-width:720px;margin:12px 0}.hero p{font-size:14px;max-width:650px;color:#d3dcf8}
+.hero .eyebrow{color:#8be7dd;letter-spacing:2px}.hero-actions button{border-radius:14px!important;padding:12px 17px!important;transition:transform .2s,background .2s}.hero-actions button:hover{transform:translateY(-2px)}
+.cd{background:#ffffff10;border-color:#ffffff28;border-radius:17px;max-width:460px}
+.grid3{gap:13px;margin:17px 0}.stat{background:linear-gradient(145deg,#151f36,#10182b);border:1px solid #ffffff12;border-radius:20px;padding:18px;text-align:left;box-shadow:0 12px 35px #0002}.stat b{font-size:29px;color:#a99cff}.stat small{font-size:11px;color:#a9b7d1}
+h2{font-size:22px;letter-spacing:-.7px;margin:27px 0 14px}.card{background:linear-gradient(145deg,#141f35ed,#10182bed);border:1px solid #ffffff13;border-radius:21px;padding:18px;box-shadow:0 12px 35px #0002;transition:border-color .2s,transform .2s}.card:hover{border-color:#8b7cff55}
+.card h3{font-size:16px;line-height:1.35}.card p{color:#aab8d0}.meta,.note{color:#92a1bd}
+.tag{background:#27244a;color:#b9afff}.verified{border-color:#36c99a;color:#5de0b3}
+.btn{background:linear-gradient(135deg,#8b7cff,#5f75f5);border-radius:13px;box-shadow:0 8px 22px #6d67ef30;transition:transform .18s,filter .18s}.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}.btn.o{background:#ffffff09;border-color:#ffffff30;color:#d8dfff;box-shadow:none}.btn.g{background:linear-gradient(135deg,#19b88b,#0b8e80)}
+.chip{background:#121c31;border-color:#ffffff18;color:#aab8d0;border-radius:13px}.chip.on{background:#7569ed;border-color:#9a91ff;color:white}
+input,select,textarea{background:#0b1325;border-color:#2b3854;color:#edf3ff;border-radius:13px;padding:13px}input:focus,select:focus,textarea:focus{outline:2px solid #8b7cff77;border-color:#9d91ff}
+.bot{background:#0b1224eF;border-top:1px solid #ffffff16;backdrop-filter:blur(20px);box-shadow:0 -12px 40px #0004;justify-content:flex-start;gap:3px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+.bot button{flex:0 0 69px;min-width:69px;max-width:100px;border-radius:13px;color:#8f9db8;transition:background .2s,color .2s}.bot button.on{color:#c5bcff;background:#8b7cff1b}.bot button span{font-size:18px}
+.update-card:before{background:linear-gradient(#9b8cff,#54d8c5)}.update-card.urgent:before{background:#ffbd69}.update-card details{border-color:#ffffff17}.update-card .detail-body{color:#dce5f7}.notice-banner{background:#18233c;border:1px solid #ffffff14;color:#cbd6ed}
+.update-count{background:#ffffff12;border-color:#ffffff25}.pill-open{background:#123b35;color:#6be0b7}.pill-new{background:#27244a;color:#c3b9ff}.pill-schedule{background:#3c2b1c;color:#ffd08c}
+.out{color:#e6edff}.opt{background:#0c1528;border-color:#2b3854;color:#edf3ff}
+.ring{background:conic-gradient(#9b8cff var(--p),#293650 0)}.ring div{background:#111a2e}
+.toast{background:#e9edff;color:#111a2e;box-shadow:0 12px 35px #0005}
+.credit{color:#8291ae}.credit b{color:#eaf0ff}
+.live{color:#73e8c5}.live i{background:#4be0b3;box-shadow:0 0 12px #4be0b3}
+.account-grid{display:grid;grid-template-columns:1fr;gap:14px}.ai-shell{display:grid;grid-template-columns:1fr;gap:14px}.ai-transcript{min-height:220px;max-height:52vh;overflow:auto;padding:15px;background:#0b1325;border:1px solid #293650;border-radius:17px}.ai-bubble{padding:12px 14px;border-radius:15px;margin:9px 0;white-space:pre-wrap;line-height:1.6;font-size:13px}.ai-bubble.user{background:#29254c;margin-left:10%}.ai-bubble.assistant{background:#17243b;margin-right:7%}.ai-status{font-size:12px;color:#9eadd0}
+@media(min-width:800px){.account-grid{grid-template-columns:1fr 1fr}.ai-shell{grid-template-columns:minmax(0,1.5fr) minmax(240px,.7fr)}}
+@media(max-width:520px){main{padding:15px 12px 26px}.hero{padding:22px 18px;min-height:unset}.hero h1{font-size:34px}.stat{padding:13px}.stat b{font-size:23px}.grid3{gap:7px}.top{padding:10px 12px}.brand small{font-size:10px}.account-top{padding:8px 9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
 </style></head>
 <body>
-<header class="top"><div class="brand"><div class="mark">S1</div><div><b>StudentOne</b><small>Learn · Prepare · Progress</small></div></div><div class="clock"><span class="live"><i></i>OFFICIAL</span><b id="clk">--:--</b><small id="dt"></small></div></header>
+<header class="top"><div class="brand"><div class="mark">S1</div><div><b>StudentOne</b><small>Learn · Prepare · Progress</small></div></div><div class="clock"><span class="live"><i></i>LIVE</span><b id="clk">--:--</b><small id="dt"></small></div><button class="account-top" data-tab="account" aria-label="Student account">◉ <span id="accountLabel">Sign in</span></button></header>
 <div class="ticker" aria-label="Headlines"><div class="track" id="trk"></div></div>
 <main>
 <section id="v-home" class="view">
@@ -113,6 +150,16 @@ h2{font-size:20px;letter-spacing:-.35px;margin:23px 0 12px}
  </div>
  <div class="grid3"><div class="stat"><b id="sMin">0</b><small>focus min today</small></div><div class="stat"><b id="sStr">0</b><small>day streak</small></div><div class="stat"><b id="sSav">0</b><small>saved deadlines</small></div></div>
  <div class="home-grid"><div><h2>Latest verified updates <button class="btn o" data-tab="notify">View all</button></h2><div id="topNews"></div></div><div><h2>Coming up <button class="btn o" data-tab="dead">Deadlines</button></h2><div id="topDead"></div><div class="notice-banner"><b>Source policy</b><br>StudentOne summaries are based on official notices. Always check the notice itself for eligibility, amendments and final instructions.</div></div></div>
+</section>
+<section id="v-ai" class="view" hidden>
+ <div class="hero"><div class="eyebrow">StudentOne intelligence · AI study mentor</div><h1>Your personal AI learning companion.</h1><p>Ask questions, understand difficult concepts, generate revision notes, practise MCQs and build a structured study plan.</p><div class="hero-actions"><button data-ai-preset="Create 10 exam-standard MCQs with answers and explanations on Indian Polity.">Generate MCQs</button><button data-ai-preset="Create concise revision notes on the topic I provide, with definitions, examples and common mistakes.">Revision notes</button></div></div>
+ <div class="ai-shell"><div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Ask StudentOne AI</h2><span class="verified">AI TUTOR</span></div><label for="aiExam">Your examination context</label><select id="aiExam"><option>JKSSB / J&K recruitment</option><option>JKPSC / Civil Services</option><option>UPSC</option><option>SSC</option><option>NEET / JEE</option><option>CUET / University</option><option>General studies</option></select><div id="aiTranscript" class="ai-transcript" aria-live="polite"><div class="ai-bubble assistant">I am StudentOne AI. Ask me to explain a concept, prepare revision material or test your understanding. I will distinguish general knowledge from current facts that require official verification.</div></div><label for="aiPrompt">Your question</label><textarea id="aiPrompt" rows="3" maxlength="4000" placeholder="For example: Explain the difference between fundamental rights and directive principles."></textarea><div class="row" style="margin-top:10px"><button class="btn" id="aiSend">Ask AI mentor</button><button class="btn o" id="aiClear">Clear conversation</button></div><p class="ai-status" id="aiStatus">AI service requires the secure backend deployment described in the setup guide.</p></div>
+ <div><div class="card"><b>Study shortcuts</b><p>Generate focused material for your examination.</p><div class="row"><button class="btn o" data-ai-preset="Create 10 exam-standard multiple-choice questions with four options, answer key and explanations on: ">10 MCQs</button><button class="btn o" data-ai-preset="Prepare comprehensive but concise revision notes with definitions, examples, key facts and common misconceptions on: ">Revision notes</button><button class="btn o" data-ai-preset="Create a realistic 7-day study timetable with daily targets, revision and mock tests for my selected examination.">7-day study plan</button><button class="btn o" data-ai-preset="Explain this topic from first principles, then provide two worked examples and five practice questions: ">Teach a topic</button></div></div><div class="card"><b>Academic integrity</b><p>AI-generated explanations can contain errors. Verify legal, examination, recruitment and scholarship information against the relevant official source before acting.</p></div></div></div>
+</section>
+<section id="v-account" class="view" hidden>
+ <div class="hero"><div class="eyebrow">StudentOne identity</div><h1>Your learning journey, in one place.</h1><p>Create an account to establish a student profile. Once authentication is configured, you can sign in securely with your email address.</p></div>
+ <div class="account-grid"><div class="card"><h2 style="margin-top:0">Student sign in</h2><label for="authName">Full name (for registration)</label><input id="authName" autocomplete="name" placeholder="Your name"><label for="authEmail">Email address</label><input id="authEmail" type="email" autocomplete="email" placeholder="student@example.com"><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"><div class="row" style="margin-top:14px"><button class="btn" id="authSignIn">Sign in</button><button class="btn o" id="authSignUp">Create account</button><button class="btn o" id="authSignOut" hidden>Sign out</button></div><p class="ai-status" id="authStatus">Authentication setup is required before student accounts can be activated.</p><div id="authProfile" class="notice-banner" hidden></div></div>
+ <div class="card"><h2 style="margin-top:0">Account infrastructure</h2><p>StudentOne uses Supabase Auth for email/password authentication. The public website must be connected to a Supabase project before account creation and sign-in can operate.</p><ol><li>Create a Supabase project.</li><li>Enable email authentication and configure the allowed website URL.</li><li>Add the project URL and public anon key to the configuration in the website source.</li><li>Deploy and test registration, email confirmation and sign-in.</li></ol><p class="note">Never place a service-role key, database password or other private credential in this website.</p></div></div>
 </section>
 <section id="v-news" class="view" hidden>
  <h2>Latest education updates</h2>
@@ -162,10 +209,11 @@ h2{font-size:20px;letter-spacing:-.35px;margin:23px 0 12px}
 </section>
 </main>
 <footer class="credit">Developed by <b>Danish Mehr</b></footer>
-<nav class="bot"><button class="on" data-tab="home"><span>🏠</span>Home</button><button data-tab="notify"><span>📢</span>Updates</button><button data-tab="papers"><span>📚</span>Papers</button><button data-tab="news"><span>📰</span>News</button><button data-tab="dead"><span>⏰</span>Deadlines</button><button data-tab="study"><span>🎯</span>Study</button><button data-tab="tools"><span>🧰</span>Tools</button><button data-tab="more"><span>🧭</span>Explore</button></nav>
+<nav class="bot"><button class="on" data-tab="home"><span>🏠</span>Home</button><button data-tab="notify"><span>📢</span>Updates</button><button data-tab="papers"><span>📚</span>Papers</button><button data-tab="news"><span>📰</span>News</button><button data-tab="dead"><span>⏰</span>Deadlines</button><button data-tab="study"><span>🎯</span>Study</button><button data-tab="tools"><span>🧰</span>Tools</button><button data-tab="more"><span>◈</span>Explore</button><button data-tab="account"><span>◉</span>Account</button></nav>
 <div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const $=s=>document.querySelector(s),$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const KEY="studentone-live-v3";let st={saved:[],mins:{},ex:[],tasks:[],cards:[]};
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
@@ -177,6 +225,64 @@ const left=s=>Math.round((pd(s)-today())/864e5),fmt=s=>pd(s).toLocaleDateString(
 const safe=u=>{try{const x=new URL(u);return x.protocol==="https:"?x.href:""}catch(e){return""}};
 const lnk=(u,t)=>safe(u)?`<a href="${esc(safe(u))}" target="_blank" rel="noopener noreferrer">${t||"Read source ↗"}</a>`:"";
 function toast(t){const x=$("#toast");x.textContent=t;x.classList.add("show");setTimeout(()=>x.classList.remove("show"),2400)}
+
+/* StudentOne AI — calls a private server-side Worker; never store API keys here. */
+const AI_API_BASE="https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev";
+async function requestStudentOneAI(prompt){
+ if(AI_API_BASE.includes("YOUR-WORKER"))throw new Error("backend_not_configured");
+ const response=await fetch(AI_API_BASE+"/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:String(prompt).slice(0,8000),exam:$("#aiExam")?.value||$("#exam")?.value||"General studies"})});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(data.error||"request_failed");
+ if(!data.reply)throw new Error("empty_reply");
+ return data.reply;
+}
+let S=async(prompt)=>requestStudentOneAI(prompt);
+S.json=async(prompt)=>{const reply=await requestStudentOneAI(prompt);return JSON.parse(reply.trim().replace(/^\x60\x60\x60(?:json)?\s*/i,"").replace(/\s*\x60\x60\x60$/,""))};
+$("#aiNotes").hidden=false;$("#aiQuiz").hidden=false;$("#fcAi").hidden=false;
+const aiHistory=[];
+function appendTutor(role,content){const el=document.createElement("div");el.className="ai-bubble "+role;el.textContent=content;$("#aiTranscript").append(el);$("#aiTranscript").scrollTop=$("#aiTranscript").scrollHeight}
+async function sendTutorQuestion(question){
+ const prompt=String(question||"").trim();if(!prompt)return;
+ const button=$("#aiSend");button.disabled=true;$("#aiStatus").textContent="Generating a response…";appendTutor("user",prompt);aiHistory.push("Student: "+prompt);$("#aiPrompt").value="";
+ try{const reply=await requestStudentOneAI("You are StudentOne AI, a rigorous educational tutor for students in India, with particular expertise in Jammu and Kashmir examinations. Explain concepts clearly, provide examples and practice, never invent current official notices, dates, vacancies or eligibility. State uncertainty and direct students to official sources for current facts. Exam context: "+$("#aiExam").value+". Conversation:\n"+aiHistory.slice(-8).join("\n\n"));aiHistory.push("Tutor: "+reply);appendTutor("assistant",reply);$("#aiStatus").textContent="Response generated. Verify current administrative information using official notices."}
+ catch(e){const msg=e.message==="backend_not_configured"?"AI backend not connected. Deploy the secure Worker and add its URL to AI_API_BASE.":e.message==="server_not_configured"?"The Worker is deployed but its OpenAI API secret is not configured.":"AI service is temporarily unavailable. Check the backend setup and retry.";appendTutor("assistant",msg);$("#aiStatus").textContent=msg}
+ finally{button.disabled=false}
+}
+$("#aiSend").onclick=()=>sendTutorQuestion($("#aiPrompt").value);
+$("#aiPrompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendTutorQuestion($("#aiPrompt").value)}});
+$("#aiClear").onclick=()=>{aiHistory.length=0;$("#aiTranscript").innerHTML="";$("#aiStatus").textContent="Conversation cleared."};
+document.addEventListener("click",e=>{const p=e.target.closest("[data-ai-preset]");if(p){$("#aiPrompt").value=p.dataset.aiPreset;tab("ai");$("#aiPrompt").focus()}});
+/* Supabase email authentication. Project URL and public anon key must be configured. */
+const SUPABASE_URL="https://YOUR-PROJECT.supabase.co";
+const SUPABASE_ANON_KEY="YOUR_SUPABASE_PUBLIC_ANON_KEY";
+let supabaseClient=null;
+function authMessage(t){$("#authStatus").textContent=t}
+function initStudentAuth(){
+ if(!window.supabase||SUPABASE_URL.includes("YOUR-PROJECT")||SUPABASE_ANON_KEY.includes("YOUR_SUPABASE")){authMessage("Not activated: add your Supabase project URL and public anon key, then deploy.");return}
+ supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ supabaseClient.auth.getSession().then(({data})=>showStudentSession(data.session));
+ supabaseClient.auth.onAuthStateChange((_event,session)=>showStudentSession(session));
+}
+function showStudentSession(session){
+ const signed=!!session;$("#authSignOut").hidden=!signed;$("#authSignIn").hidden=signed;$("#authSignUp").hidden=signed;
+ $("#accountLabel").textContent=signed?(session.user.user_metadata?.full_name||"My account"):"Sign in";
+ $("#authProfile").hidden=!signed;
+ if(signed){$("#authProfile").textContent="Signed in as "+session.user.email+". Your StudentOne account is active.";authMessage("Authenticated successfully.");}
+ else authMessage(supabaseClient?"Sign in or create a student account.":"Authentication setup is required.");
+}
+$("#authSignUp").onclick=async()=>{if(!supabaseClient){authMessage("Supabase is not configured. Follow the account infrastructure steps.");return}
+ const email=$("#authEmail").value.trim(),password=$("#authPassword").value,name=$("#authName").value.trim();
+ if(!email||password.length<8){authMessage("Enter a valid email address and a password of at least 8 characters.");return}
+ $("#authSignUp").disabled=true;const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:name}}});$("#authSignUp").disabled=false;
+ authMessage(error?error.message:(data.session?"Account created and signed in.":"Registration submitted. Check your email to confirm the account."));
+};
+$("#authSignIn").onclick=async()=>{if(!supabaseClient){authMessage("Supabase is not configured. Follow the account infrastructure steps.");return}
+ const email=$("#authEmail").value.trim(),password=$("#authPassword").value;if(!email||!password){authMessage("Enter your email address and password.");return}
+ $("#authSignIn").disabled=true;const {error}=await supabaseClient.auth.signInWithPassword({email,password});$("#authSignIn").disabled=false;authMessage(error?error.message:"Sign-in request completed.");
+};
+$("#authSignOut").onclick=async()=>{if(supabaseClient){const {error}=await supabaseClient.auth.signOut();authMessage(error?error.message:"Signed out.");}};
+initStudentAuth();
+
 
 const NEWS=[];
 const DEAD=[
