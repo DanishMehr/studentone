@@ -1,0 +1,104 @@
+/* StudentOne command-centre enhancement. No credentials or private keys belong in this file. */
+(function(){
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeText=v=>String(v||"").trim().slice(0,3000);
+const key="studentone-upgrade-v1";
+let data={chapters:[]};
+try{Object.assign(data,JSON.parse(localStorage.getItem(key)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(key,JSON.stringify(data))}catch(e){}};
+const has=id=>!!$("#"+id);
+const show=(el,on)=>{if(el)el.hidden=!on};
+
+/* Theme preference */
+const themeBtn=document.createElement("button");
+themeBtn.className="account-top";themeBtn.type="button";themeBtn.id="themeToggle";themeBtn.textContent="◐ Theme";
+$(".top")?.append(themeBtn);
+const storedTheme=localStorage.getItem("studentone-theme");
+if(storedTheme)document.documentElement.dataset.theme=storedTheme;
+themeBtn.addEventListener("click",()=>{const next=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=next;localStorage.setItem("studentone-theme",next);});
+
+/* Stage switcher: explicit tags are used so unrelated content is not silently hidden. */
+let activeStage="all";
+$$("[data-stage]").forEach(b=>{if(b.classList.contains("stage-pill"))b.addEventListener("click",()=>{activeStage=b.dataset.stage;$$(".stage-pill").forEach(x=>x.classList.toggle("active",x===b));document.documentElement.dataset.stage=activeStage;$$("[data-stage-content]").forEach(x=>x.hidden=activeStage!=="all"&&x.dataset.stageContent!==activeStage);});});
+
+/* Global search across existing and new sections. */
+const search=$("#globalSearch"),results=$("#globalResults");
+function searchIndex(q){
+ const terms=q.toLowerCase().split(/\s+/).filter(Boolean),items=[];
+ const sources=[
+  ...$$(".update-card").map(el=>({title:el.querySelector("h3")?.textContent||"Official update",desc:el.querySelector(".update-summary")?.textContent||"",tab:el.closest("#v-news")?"news":"notify",el})),
+  ...$$("#v-papers .card, #v-academics .card").map(el=>({title:el.querySelector("h3,h2")?.textContent||"Study resource",desc:el.textContent.slice(0,180),tab:el.closest("#v-academics")?"academics":"papers",el})),
+  {title:"Scholarship finder",desc:"Find scholarship resources and eligibility links",tab:"more"},
+  {title:"Photo and signature resizer",desc:"Resize exam application photo and signature",tab:"tools"},
+  {title:"Local coaching directory",desc:"Compare coaching institutes in Jammu and Kashmir",tab:"coaching"}
+ ];
+ sources.forEach(x=>{const hay=(x.title+" "+x.desc).toLowerCase();if(terms.every(t=>hay.includes(t)))items.push(x)});
+ return items.slice(0,8);
+}
+function drawSearch(){if(!search||!results)return;const q=search.value.trim();if(!q){results.hidden=true;return}const found=searchIndex(q);results.hidden=false;results.innerHTML=found.length?found.map((x,i)=>'<button class="search-result" type="button" data-result="'+i+'"><b>'+esc(x.title)+'</b><div class="note">'+esc(x.desc.slice(0,130))+'</div></button>').join(""):'<div class="empty-state">No matching resources. Try a shorter search.</div>';results._items=found}
+search?.addEventListener("input",drawSearch);
+results?.addEventListener("click",e=>{const b=e.target.closest("[data-result]");if(!b)return;const item=results._items?.[+b.dataset.result];if(item){if(typeof tab==="function")tab(item.tab);else document.querySelector('[data-tab="'+item.tab+'"]')?.click();if(item.el?.scrollIntoView)item.el.scrollIntoView({behavior:"smooth",block:"center"});results.hidden=true}});
+$$("[data-search]").forEach(b=>b.addEventListener("click",()=>{if(search){search.value=b.dataset.search;drawSearch();search.focus()}}));
+$$("[data-util-open]").forEach(b=>b.addEventListener("click",()=>{if(typeof tab==="function")tab("tools");document.querySelector('[data-util="photo"]')?.click()}));
+
+/* Syllabus tracker. Chapter titles are user-entered to avoid publishing invented syllabi. */
+function renderChapters(){const host=$("#chapterList");if(!host)return;host.innerHTML=data.chapters.length?data.chapters.map((c,i)=>'<label class="chapter-row"><input type="checkbox" data-chapter="'+i+'" '+(c.done?"checked":"")+'><span>'+esc(c.board+" · "+c.level+" · "+c.subject+" — "+c.name)+'</span><button type="button" class="btn o" data-remove-chapter="'+i+'">Remove</button></label>').join(""):'<p class="note">No chapters added. Enter chapters from your current official syllabus.</p>'}
+$("#addChapter")?.addEventListener("click",()=>{const name=$("#chapterName").value.trim();if(!name)return;data.chapters.push({board:$("#syllabusBoard").value,level:$("#syllabusClass").value,subject:$("#syllabusSubject").value.trim()||"General",name,done:false});save();$("#chapterName").value="";renderChapters()});
+$("#chapterList")?.addEventListener("change",e=>{const i=e.target.dataset.chapter;if(i!==undefined){data.chapters[+i].done=e.target.checked;save()}});
+$("#chapterList")?.addEventListener("click",e=>{const b=e.target.closest("[data-remove-chapter]");if(b){data.chapters.splice(+b.dataset.removeChapter,1);save();renderChapters()}});
+renderChapters();
+
+/* Official paper links: retain source attribution and do not mirror copyrighted papers. */
+const paperSources=[
+ ["JKSSB","All available recruitment papers","Official question-paper repository","https://www.jkssb.nic.in/QP.html"],
+ ["JKPSC","Previous examination papers","Official archive","https://jkpsc.nic.in/static/forms/Old_questionPapers.html"],
+ ["JKPSC","CCE Mains papers by year","Official archive","https://jkpsc.nic.in/static/forms/old_paper_KAS_MAINS.html"],
+ ["JKBOSE","Board examination resources","Official JKBOSE portal; check current availability","https://jkbose.nic.in/"],
+ ["CBSE","Sample question papers and marking schemes","Official CBSE academic resources","https://cbseacademic.nic.in/"],
+ ["CUET","CUET examination resources","Official NTA portal","https://exams.nta.ac.in/"],
+ ["UPSC","Previous-year question papers","Official UPSC repository","https://www.upsc.gov.in/exam-documents/question-papers/"],
+ ["SSC","Candidate resources and notices","Official SSC portal","https://ssc.gov.in/"]
+];
+function drawPapers(){const host=$("#pyqEnhancedList");if(!host)return;const ex=$("#pyqExam")?.value||"JKSSB",q=($("#pyqSubject")?.value||"").toLowerCase(),yr=$("#pyqYear")?.value||"All years";const rows=paperSources.filter(x=>(ex==="JKSSB"?x[0]==="JKSSB":x[0]===ex||ex==="UPSC"&&x[0]==="UPSC")&&(!q||x.join(" ").toLowerCase().includes(q)));host.innerHTML=rows.map(x=>'<div class="chapter-row"><span><b>'+esc(x[1])+'</b><div class="note">'+esc(x[2])+' · '+esc(yr==="All years"?"Year varies by source":yr+" archive availability varies")+'</div></span><a href="'+x[3]+'" target="_blank" rel="noopener">Open official source ↗</a></div>').join("")||'<p class="note">No matching official repository found. Choose another board or exam.</p>'}
+["pyqExam","pyqSubject","pyqYear"].forEach(id=>$("#"+id)?.addEventListener("input",drawPapers));drawPapers();
+
+/* Career pathways are guidance, not admissions or recruitment eligibility guarantees. */
+const roadmaps={
+ "10":[["Class 10","Review interests, marks and subject strengths."],["Choose a stream","Science, Commerce, Arts/Humanities or vocational pathway."],["Build foundations","Communication, mathematics, digital literacy and study habits."],["Explore opportunities","ITI, polytechnic, skill programmes and senior-secondary options."]],
+ "12":[["Science","Explore B.Sc., engineering, medicine and allied health; check entrance and subject prerequisites."],["Commerce","Explore B.Com., BBA, economics, finance, accounting and professional qualifications."],["Arts / Humanities","Explore BA, law, design, social sciences, languages and public-policy pathways."],["Parallel preparation","Compare CUET, university admissions, scholarships and relevant entrance examinations."]],
+ "grad":[["Higher study","Consider postgraduate degrees, professional courses and research pathways."],["Skill development","Build domain skills, digital competence, communication and demonstrable projects."],["Recruitment routes","Review JKSSB, JKPSC, UPSC, SSC and sector-specific notifications."],["Eligibility planning","Track age limits, qualifications, domicile rules, application windows and official corrigenda."]]
+};
+function drawRoadmap(id){const host=$("#roadmapView");if(!host)return;host.innerHTML=(roadmaps[id]||roadmaps["10"]).map((x,i)=>'<div class="road-step"><b>Step '+(i+1)+' · '+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>').join("")}
+$$("[data-roadmap]").forEach(b=>b.addEventListener("click",()=>{$$("[data-roadmap]").forEach(x=>x.classList.toggle("on",x===b));drawRoadmap(b.dataset.roadmap)}));drawRoadmap("10");
+
+/* Coaching directory remains empty until real institutes are verified. */
+["coachDistrict","coachCategory","coachMode"].forEach(id=>$("#"+id)?.addEventListener("change",()=>{}));
+$("#submitInstitute")?.addEventListener("click",()=>{const status=$("#coachStatus");if(!$("#suggestName").value.trim()||!$("#suggestDistrict").value.trim()||!$("#suggestCourses").value.trim()){status.textContent="Enter the institute name, district and courses.";return}status.textContent="Submission is not yet enabled: the moderation database must be connected before collecting institute information."});
+
+/* Browser-only image resizing. Iteratively lowers JPEG quality; exact KB limits cannot be guaranteed for every image. */
+$("#resizePhoto")?.addEventListener("click",async()=>{const file=$("#photoFile").files[0],status=$("#photoStatus"),link=$("#photoDownload");if(!file){status.textContent="Select an image first.";return}try{const img=new Image(),url=URL.createObjectURL(file);await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url});const w=Math.max(100,Math.min(3000,+$("#photoWidth").value||300)),h=Math.round(img.height*w/img.width),canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;canvas.getContext("2d").drawImage(img,0,0,w,h);const type=$("#photoType").value,max=+$("#photoKB").value*1024;let blob=null;for(let q=.92;q>=.25;q-=.07){blob=await new Promise(r=>canvas.toBlob(r,type,q));if(blob&&blob.size<=max)break}if(!blob)throw new Error("Image conversion failed");const out=URL.createObjectURL(blob);link.href=out;link.download=type==="image/png"?"studentone-resized.png":"studentone-resized.jpg";link.hidden=false;status.textContent="Output: "+(blob.size/1024).toFixed(1)+" KB · "+w+" × "+h+" px"+(blob.size>max?" · Target size not reached; reduce dimensions and retry.":" · Within selected size limit.");URL.revokeObjectURL(url)}catch(e){status.textContent="Unable to process this image. Try a JPG or PNG file."}});
+
+/* Exact calendar age at the selected cutoff date. */
+$("#calculateAge")?.addEventListener("click",()=>{const a=$("#birthDate").value,b=$("#cutoffDate").value,out=$("#ageResult");if(!a||!b){out.textContent="Enter both dates.";return}let start=new Date(a+"T00:00:00"),end=new Date(b+"T00:00:00");if(!Number.isFinite(start.getTime())||!Number.isFinite(end.getTime())||end<start){out.textContent="The cutoff date must be on or after the date of birth.";return}let y=end.getFullYear()-start.getFullYear(),m=end.getMonth()-start.getMonth(),d=end.getDate()-start.getDate();if(d<0){m--;d+=new Date(end.getFullYear(),end.getMonth(),0).getDate()}if(m<0){y--;m+=12}out.textContent=y+" years, "+m+" months, "+d+" days.";});
+
+/* CBSE formula is an estimate only; institutions may prescribe a different formula. */
+$("#convertCgpa")?.addEventListener("click",()=>{const c=$("#cgpaValue").value,p=$("#percentValue").value,out=$("#cgpaResult");if(c!==""&&p!==""){out.textContent="Enter either CGPA or percentage, not both.";return}if(c!==""){const n=+c;if(n<0||n>10){out.textContent="Enter CGPA from 0 to 10.";return}out.textContent="CBSE indicative percentage: "+(n*9.5).toFixed(2)+"%. Check your institution's conversion rule."}else if(p!==""){const n=+p;if(n<0||n>100){out.textContent="Enter percentage from 0 to 100.";return}out.textContent="CBSE indicative CGPA: "+(n/9.5).toFixed(2)+" (approximate). Check your institution's conversion rule."}else out.textContent="Enter a CGPA or percentage."});
+
+/* Local PDF merge. It does not claim to compress the resulting PDF. */
+$("#mergePdf")?.addEventListener("click",async()=>{const files=[...($("#pdfFiles")?.files||[])],status=$("#pdfStatus");if(files.length<2){status.textContent="Select at least two PDF files.";return}if(!window.PDFLib){status.textContent="PDF library could not load. Check your connection and retry.";return}try{const merged=await PDFLib.PDFDocument.create();for(const file of files){const src=await PDFLib.PDFDocument.load(await file.arrayBuffer());const pages=await merged.copyPages(src,src.getPageIndices());pages.forEach(p=>merged.addPage(p))}const bytes=await merged.save(),blob=new Blob([bytes],{type:"application/pdf"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="studentone-merged.pdf";a.click();status.textContent="Merged "+files.length+" PDFs · "+(blob.size/1024).toFixed(1)+" KB. Check your target portal's size limit.";setTimeout(()=>URL.revokeObjectURL(url),30000)}catch(e){status.textContent="Could not merge these PDFs. Check that each file is a valid, unencrypted PDF."}});
+
+/* Utilities panels */
+$$("[data-util]").forEach(b=>b.addEventListener("click",()=>{$$("[data-util]").forEach(x=>x.classList.toggle("on",x===b));$$(".util-panel").forEach(x=>x.hidden=x.id!=="util-"+b.dataset.util)}));
+
+/* Supabase forum. Requires forum schema from supabase/forum.sql and configured Auth. */
+async function loadForum(){const host=$("#forumList"),status=$("#forumStatus");if(!host)return;if(!window.supabase||typeof supabaseClient==="undefined"||!supabaseClient){host.textContent="Forum database is not connected yet.";return}try{const {data:rows,error}=await supabaseClient.from("forum_posts").select("id,title,body,category,created_at,status,author_id,forum_votes(count)").eq("status","approved").order("created_at",{ascending:false}).limit(60);if(error)throw error;host.innerHTML=rows?.length?rows.map(p=>'<article class="chapter-row forum-post"><div style="flex:1"><span class="tag">'+esc(p.category)+'</span><b>'+esc(p.title)+'</b><p>'+esc(p.body)+'</p><small class="note">'+new Date(p.created_at).toLocaleString()+'</small></div><button class="btn o" data-vote="'+p.id+'">▲ '+(p.forum_votes?.[0]?.count||0)+'</button></article>').join(""):'<p class="empty-state">No approved questions yet. Be the first to contribute.</p>';}catch(e){host.textContent="Forum setup is incomplete. Run the forum SQL script in Supabase, then refresh."}}
+$("#forumRefresh")?.addEventListener("click",loadForum);
+$("#forumPost")?.addEventListener("click",async()=>{const status=$("#forumStatus");if(typeof supabaseClient==="undefined"||!supabaseClient){status.textContent="Connect Supabase and sign in before posting.";return}const {data:{user}}=await supabaseClient.auth.getUser();if(!user){status.textContent="Sign in to publish a question.";return}const title=safeText($("#forumTitle").value),body=safeText($("#forumBody").value);if(!title||!body){status.textContent="Enter a title and question details.";return}const {error}=await supabaseClient.from("forum_posts").insert({author_id:user.id,title,body,category:$("#forumTag").value});status.textContent=error?"Unable to submit. Check that forum.sql has been installed.":"Submitted for moderator approval.";if(!error){$("#forumTitle").value="";$("#forumBody").value="";loadForum()}});
+$("#forumList")?.addEventListener("click",async e=>{const b=e.target.closest("[data-vote]");if(!b||typeof supabaseClient==="undefined"||!supabaseClient)return;const {data:{user}}=await supabaseClient.auth.getUser();if(!user){$("#forumStatus").textContent="Sign in to vote.";return}const {error}=await supabaseClient.from("forum_votes").upsert({post_id:b.dataset.vote,user_id:user.id},{onConflict:"post_id,user_id"});if(error)$("#forumStatus").textContent="Vote unavailable. Check forum database policies.";else loadForum()});
+
+/* Service worker is registered only on secure origins. */
+if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b&&b.dataset.tab==="forum")setTimeout(loadForum,100)});
+})();
