@@ -44,6 +44,10 @@ nav.bot{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--card);
 .credit{text-align:center;color:var(--mut);font-size:12.5px;padding:18px 14px 4px}.credit b{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.track,.live i{animation:none}.track{white-space:normal}}
 @media(min-width:700px){.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}}
+
+/* StudentOne 2027 modules */
+.bot{overflow-x:auto;justify-content:flex-start}.bot button{flex:0 0 64px;min-width:64px}
+.searchbox{margin:8px 0 12px}.source{font-size:11px;color:var(--mut);margin-top:7px}.verified{display:inline-block;border:1px solid var(--ok);color:var(--ok);border-radius:99px;padding:2px 7px;font-size:10px;font-weight:800}
 </style></head>
 <body>
 <header class="top"><div class="brand"><div class="mark">S1</div><div><b>StudentOne</b><small>Learn · Prepare · Progress</small></div></div><div class="clock"><span class="live"><i></i>LIVE</span><b id="clk">--:--</b><small id="dt"></small></div></header>
@@ -84,12 +88,25 @@ nav.bot{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--card);
  <div class="sub" id="t-fc" hidden><div class="card"><span class="tag" id="fcInfo">0 due</span><div id="fcRev" style="margin-top:8px"></div></div><div class="card"><label for="fcF">Front (question or term)</label><input id="fcF" maxlength="200"><label for="fcB">Back (answer)</label><textarea id="fcB" rows="2" maxlength="400"></textarea><div class="row" style="margin-top:12px"><button class="btn" id="fcAdd">Add card</button></div><div class="row" style="margin-top:12px"><button class="btn g" id="fcAi" hidden>✦ Make 6 cards with AI</button></div><p class="note">Cards you get right come back after 1, 3, 7, 14 and 30 days. Cards you miss come back soon.</p></div></div>
  <div class="sub" id="t-el" hidden><div class="card"><label for="elL">Your level</label><select id="elL"><option value="0">Class 9–10</option><option value="1">Class 11–12</option><option value="2">Undergraduate</option><option value="3">Postgraduate</option></select><label for="elC">Category</label><select id="elC"><option>General</option><option>OBC</option><option>EWS</option><option>SC</option><option>ST</option><option>Minority</option></select><label for="elG">Gender</label><select id="elG"><option value="F">Female</option><option value="M">Male</option><option value="O">Prefer not to say</option></select><div class="dl" style="margin-top:12px"><input id="elJ" type="checkbox" style="width:22px;height:22px"><label for="elJ" style="margin:0">I have J&amp;K domicile</label></div><div class="row" style="margin-top:12px"><button class="btn" id="elGo">Find schemes to check</button></div></div><div id="elOut"></div></div>
 </section>
+
+<section id="v-notify" class="view" hidden>
+ <h2>Official exam notifications</h2>
+ <p class="note">Official-source directory. Open the issuing authority's notice and verify eligibility, dates and corrigenda before applying. Last manually checked: 26 December 2026.</p>
+ <input class="searchbox" id="notifySearch" type="search" placeholder="Search exam, board or notification…" aria-label="Search notifications">
+ <div id="notifyList"></div>
+</section>
+<section id="v-papers" class="view" hidden>
+ <h2>Previous-year question papers</h2>
+ <p class="note">Search official question-paper repositories. Availability varies by examination and year; some portals publish scanned papers or answer keys separately.</p>
+ <input class="searchbox" id="paperSearch" type="search" placeholder="Search exam or subject…" aria-label="Search previous papers">
+ <div id="paperList"></div>
+</section>
 <section id="v-more" class="view" hidden>
  <h2>Official portals &amp; directory</h2><div class="chips" id="dchips"></div><div id="dir"></div>
 </section>
 </main>
 <footer class="credit">Developed by <b>Danish Mehr</b></footer>
-<nav class="bot"><button class="on" data-tab="home"><span>🏠</span>Home</button><button data-tab="news"><span>📰</span>News</button><button data-tab="dead"><span>⏰</span>Deadlines</button><button data-tab="study"><span>🎯</span>Study</button><button data-tab="tools"><span>🧰</span>Tools</button><button data-tab="more"><span>🧭</span>Explore</button></nav>
+<nav class="bot"><button class="on" data-tab="home"><span>🏠</span>Home</button><button data-tab="notify"><span>📢</span>Updates</button><button data-tab="papers"><span>📚</span>Papers</button><button data-tab="news"><span>📰</span>News</button><button data-tab="dead"><span>⏰</span>Deadlines</button><button data-tab="study"><span>🎯</span>Study</button><button data-tab="tools"><span>🧰</span>Tools</button><button data-tab="more"><span>🧭</span>Explore</button></nav>
 <div class="toast" id="toast" role="status"></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -229,4 +246,30 @@ $("#fcAdd").onclick=()=>{const f=$("#fcF").value.trim(),b=$("#fcB").value.trim()
 $("#fcAi").onclick=async function(){const t=$("#fcT").value.trim();if(!t)return toast("Enter a topic");this.disabled=true;try{const r=await S.json(`Make 6 flashcards on "${t}" for exam revision. Return ONLY JSON: [{"f":question or term,"b":short accurate answer}]. Only include facts you are confident are correct.`,{cache:false});const a=(Array.isArray(r)?r:[]).filter(x=>x&&x.f&&x.b).slice(0,6);a.forEach((x,i)=>st.cards.push({id:Date.now()+i,f:String(x.f).slice(0,200),b:String(x.b).slice(0,400),box:0,due:td()}));save();tools();toast(a.length?a.length+" cards added":"No cards made")}catch(e){toast(e&&e.code==="not_granted"?"Permission declined":"AI is unavailable right now")}this.disabled=false};
 $("#elGo").onclick=()=>{const l=+$("#elL").value,c=$("#elC").value,g=$("#elG").value,jk=$("#elJ").checked;const r=SCH.filter(s=>s.l.includes(l)&&(!s.c||s.c.includes(c))&&(!s.g||s.g===g)&&(!s.jk||jk));$("#elOut").innerHTML=r.map(s=>`<div class="card"><span class="tag">${s.p?"Private":"Government"}</span><h3>${esc(s.n)}</h3>${lnk(s.u,"Official info ↗")}</div>`).join("")+`<p class="note">These are schemes worth checking, not a guarantee. Income, marks, domicile and course limits apply. Confirm on the official portal before applying.</p>`};
 render();pmDraw();tools();
+/* Official notices and previous-paper directory: source links only; no fabricated live feed. */
+const OFFICIAL_UPDATES=[
+ {d:"24 Dec 2026",b:"JKSSB",t:"Advertisement Notification No. 13 of 2026",s:"New UT, divisional and district cadre recruitment advertisement. Read the full advertisement for post-wise vacancies, eligibility and dates.",u:"https://jkssb.nic.in/Pdf/ADVT_13OF2026_24122026.pdf",v:"Official PDF"},
+ {d:"16 Dec 2026 – 14 Jan 2027",b:"JKSSB",t:"Application window: 130 posts under Advertisement No. 04 of 2026",s:"Application submission and online fee deadline stated in the official notice: 14 January 2027. Check the advertisement and portal for eligibility and instructions.",u:"https://jkssb.nic.in/Pdf/Instructions_Notice_04OF2026_15122026.pdf",v:"Official PDF"},
+ {d:"02 Dec 2026",b:"JKSSB",t:"Advertisement Notification No. 12 of 2026",s:"UT, divisional and district cadre posts across departments. Consult the full advertisement and subsequent corrigenda.",u:"https://www.jkssb.nic.in/Pdf/ADVT_12OF2026_02122026.pdf",v:"Official PDF"},
+ {d:"Updated regularly",b:"JKSSB",t:"Latest notices, admit cards, answer keys and results",s:"The Board's official What's New page. This is the authoritative destination for new notices.",u:"https://jkssb.nic.in/Whatsnew.html",v:"Official portal"},
+ {d:"Updated regularly",b:"JKPSC",t:"Recruitment notices, examination calendar and results",s:"Official Jammu and Kashmir Public Service Commission portal.",u:"https://jkpsc.nic.in/",v:"Official portal"},
+ {d:"Updated regularly",b:"NTA",t:"National Testing Agency examination notices",s:"Official notices, application updates, admit cards and results for NTA examinations.",u:"https://examination.nta.nic.in/notices/",v:"Official portal"},
+ {d:"2026–2027",b:"SSC",t:"Staff Selection Commission examination calendar",s:"Tentative examination schedule. Individual examination notices and corrigenda take precedence.",u:"https://ssc.gov.in/for-candidates/examination-calendar",v:"Official calendar"},
+ {d:"Updated regularly",b:"UPSC",t:"UPSC examination notifications and updates",s:"Official examination notices, timetables, results and candidate information.",u:"https://upsc.gov.in/",v:"Official portal"}
+];
+const OFFICIAL_PAPERS=[
+ {b:"JKSSB",t:"JKSSB Previous Year Question Papers",s:"Post-wise papers including various 2026, 2025, 2024 and earlier examinations, where published by the Board.",u:"https://www.jkssb.nic.in/QP.html",k:"JKSSB J&K recruitment papers objective tests"},
+ {b:"JKPSC",t:"JKPSC Previous Year Question Papers",s:"Combined Competitive Examination prelims, mains, screening tests and departmental examinations.",u:"https://jkpsc.nic.in/static/forms/Old_questionPapers.html",k:"JKPSC KAS CCE prelims mains papers"},
+ {b:"JKPSC",t:"JKPSC CCE Mains papers by year",s:"Compulsory and optional papers for available years, including 2025, 2024, 2023, 2022, 2021 and 2018.",u:"https://jkssb.nic.in/",k:"JKPSC CCE KAS mains compulsory optional"},
+ {b:"UPSC",t:"UPSC Previous Year Question Papers",s:"Official searchable repository of Civil Services, CDS, NDA, CAPF and other examination papers.",u:"https://www.upsc.gov.in/exam-documents/question-papers/",k:"UPSC civil services prelims mains CDS NDA CAPF"},
+ {b:"UPSC",t:"UPSC Previous Papers Archive",s:"Older examination papers in the official archive.",u:"https://www.upsc.gov.in/archived-exam-documents/question-papers/",k:"UPSC older archived papers"},
+ {b:"NTA",t:"NTA past papers and answer keys",s:"Official preparation resources with past papers and answer keys for supported examinations.",u:"https://nta.gov.in/prepare/",k:"NTA JEE NEET CUET UGC NET papers answer keys"},
+ {b:"JEE Main",t:"JEE Main question papers",s:"Examination-specific question-paper resources on the official JEE Main portal.",u:"https://jeemain.nta.nic.in/",k:"JEE Main physics chemistry mathematics papers"},
+ {b:"SSC",t:"SSC candidate resources",s:"Official examination notices, candidate portal and examination resources. Some response sheets or papers may require candidate login.",u:"https://ssc.gov.in/",k:"SSC CGL CHSL MTS GD CPO question papers"}
+];
+function officialCard(x){return '<div class="card"><span class="tag">'+esc(x.b)+'</span> <span class="verified">OFFICIAL SOURCE</span><h3>'+esc(x.t)+'</h3><p>'+esc(x.s)+'</p><p class="source">'+esc(x.d||"Official repository")+' · '+esc(x.v||"Official archive")+'</p>'+lnk(x.u,"Open source ↗")+'</div>'}
+function paperCard(x){return '<div class="card"><span class="tag">'+esc(x.b)+'</span><span class="verified">OFFICIAL SOURCE</span><h3>'+esc(x.t)+'</h3><p>'+esc(x.s)+'</p>'+lnk(x.u,"Open papers ↗")+'</div>'}
+function renderOfficial(){const q=($("#notifySearch")?.value||"").toLowerCase();$("#notifyList").innerHTML=OFFICIAL_UPDATES.filter(x=>(x.b+" "+x.t+" "+x.s).toLowerCase().includes(q)).map(officialCard).join("")||'<p class="note">No matching notices. Try another search.</p>';const p=($("#paperSearch")?.value||"").toLowerCase();$("#paperList").innerHTML=OFFICIAL_PAPERS.filter(x=>(x.b+" "+x.t+" "+x.s+" "+x.k).toLowerCase().includes(p)).map(paperCard).join("")||'<p class="note">No matching paper repositories. Try another search.</p>'}
+$("#notifySearch").addEventListener("input",renderOfficial);$("#paperSearch").addEventListener("input",renderOfficial);renderOfficial();
+
 </script></body></html>
