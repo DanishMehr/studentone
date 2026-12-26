@@ -342,7 +342,7 @@ $("#pmSkip").onclick=()=>{pm.run=false;pm.mode=pm.mode==="focus"?"break":"focus"
 $("#pmSkip").textContent="Switch";setInterval(pmDraw,500);
 
 /* study mentor */
-let S=null,Q=[];
+let Q=[];
 const topic=()=>{const t=$("#topic").value.trim();if(!t)toast("Enter a topic first");return t};
 async function ask(btn,fn){btn.disabled=true;try{await fn()}catch(e){$("#out").hidden=false;$("#out").textContent=e&&e.code==="not_granted"?"Permission was declined.":e&&e.code==="rate_limited"?"Too many requests. Try again in a minute.":"The AI mentor is unavailable right now."}btn.disabled=false}
 $("#aiNotes").onclick=function(){const t=topic();if(!t)return;$("#quiz").innerHTML="";ask(this,async()=>{const o=$("#out");o.hidden=false;o.textContent="Thinking…";await S(`You are a careful study mentor for ${$("#exam").value} students in India. Write concise revision notes on "${t}": 6-8 key points, important terms, 2 common mistakes, and 1 active-recall question. Plain text, no markdown tables. If you are unsure of a fact, say so.`,{cache:false,onText:({text})=>{o.textContent=text}})})};
