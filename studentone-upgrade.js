@@ -50,7 +50,26 @@ function renderChapters(){const host=$("#chapterList");if(!host)return;host.inne
 $("#addChapter")?.addEventListener("click",()=>{const name=$("#chapterName").value.trim();if(!name)return;data.chapters.push({board:$("#syllabusBoard").value,level:$("#syllabusClass").value,subject:$("#syllabusSubject").value.trim()||"General",name,done:false});save();$("#chapterName").value="";renderChapters()});
 $("#chapterList")?.addEventListener("change",e=>{const i=e.target.dataset.chapter;if(i!==undefined){data.chapters[+i].done=e.target.checked;save()}});
 $("#chapterList")?.addEventListener("click",e=>{const b=e.target.closest("[data-remove-chapter]");if(b){data.chapters.splice(+b.dataset.removeChapter,1);save();renderChapters()}});
+
 renderChapters();
+
+/* Chapter Learning Studio: validate the learning context and route it to the AI tutor. */
+$("#learnChapterBtn")?.addEventListener("click",()=>{
+ const board=$("#learnBoard")?.value||"JKBOSE";
+ const level=$("#learnClass")?.value||"Class 9";
+ const subject=$("#learnSubject")?.value.trim();
+ const chapter=$("#learnChapter")?.value.trim();
+ const status=$("#learnChapterStatus");
+ if(!subject||!chapter){if(status)status.textContent="Enter both a subject and a chapter title to continue.";return;}
+ const prompt="Teach me the chapter \""+chapter+"\" for "+board+" "+level+", subject "+subject+". Create a complete student lesson with: (1) learning objectives, (2) prerequisite concepts, (3) clear explanation section by section, (4) definitions and key terms, (5) worked examples, (6) important diagrams described in words where relevant, (7) common misconceptions, (8) a concise revision summary, and (9) 10 graded practice questions with answers and explanations. Match the level of "+level+". Do not claim exact syllabus alignment unless verified; clearly flag any uncertainty.";
+ const aiPrompt=$("#aiPrompt");
+ if(typeof tab==="function")tab("ai");
+ if(aiPrompt)aiPrompt.value=prompt;
+ if(status)status.textContent="Opening your "+level+" "+subject+" lesson in StudentOne AI…";
+ if(typeof sendTutorQuestion==="function")sendTutorQuestion(prompt);
+ else if(status)status.textContent="AI Tutor is not available on this page. Please reload and try again.";
+});
+
 
 /* Personal chapter notes workspace. Notes stay in the current browser until a cloud sync is explicitly configured. */
 function drawSavedNotes(){const host=$("#savedStudyNotes");if(!host)return;host.innerHTML=data.notes.length?data.notes.slice().reverse().map((n,rev)=>{const i=data.notes.length-1-rev;return '<article class="chapter-row"><div style="flex:1"><b>'+esc(n.topic)+'</b><p class="note">'+esc(n.board)+' · '+esc(n.level)+' · '+esc(n.subject)+' · '+esc(new Date(n.created).toLocaleDateString())+'</p><p>'+esc(n.content.slice(0,280))+(n.content.length>280?"…":"")+'</p></div><button class="btn o" data-delete-note="'+i+'">Delete</button></article>'}).join(""):'<p class="note">No saved notes yet.</p>'}
