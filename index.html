@@ -60,6 +60,16 @@ nav.bot{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--card);
  <h2>Top stories <button class="btn o" data-tab="news">See all</button></h2><div id="topNews"></div>
  <h2>Coming up <button class="btn o" data-tab="dead">All deadlines</button></h2><div id="topDead"></div>
 </section>
+<section id="v-ai" class="view" hidden>
+ <h2>StudentOne AI Tutor</h2>
+ <p class="note">Ask questions about subjects, concepts, exam preparation, revision and practice. Verify current examination dates and eligibility against official notices.</p>
+ <div class="card"><label for="aiExam">Preparation context</label><select id="aiExam"><option>JKSSB / J&K recruitment</option><option>JKPSC / Civil Services</option><option>UPSC</option><option>SSC</option><option>NEET / JEE</option><option>CUET / University</option><option>General studies</option></select>
+ <div id="aiTranscript" class="out" aria-live="polite" style="max-height:48vh;overflow:auto;margin:12px 0"><p class="note">Your AI study assistant is ready. Ask a question to begin.</p></div>
+ <label for="aiPrompt">Your question</label><textarea id="aiPrompt" rows="3" maxlength="4000" placeholder="Explain the Fundamental Rights in the Indian Constitution…"></textarea>
+ <div class="row" style="margin-top:10px"><button class="btn" id="aiSend">Ask StudentOne AI</button><button class="btn o" id="aiClear">Clear chat</button></div>
+ <p class="note" id="aiStatus">Complete the backend setup in DEPLOYMENT.md to activate the tutor.</p></div>
+ <div class="card"><b>Quick study actions</b><div class="row" style="margin-top:10px"><button class="btn o" data-ai-preset="Create 10 exam-standard multiple-choice questions with answers and explanations on Indian Polity.">Generate MCQs</button><button class="btn o" data-ai-preset="Create concise revision notes with key definitions, important facts and common mistakes for this topic: ">Revision notes</button><button class="btn o" data-ai-preset="Create a 7-day realistic study timetable for my selected examination, including revision and mock tests.">Study plan</button></div></div>
+</section>
 <section id="v-news" class="view" hidden>
  <h2>Education news <button class="btn g" id="liveBtn" hidden>⟳ Live refresh</button></h2>
  <p class="note" id="newsNote">Snapshot of headlines checked on 19 Dec 2026. Always confirm dates on the official site before acting.</p>
@@ -106,7 +116,7 @@ nav.bot{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--card);
 </section>
 </main>
 <footer class="credit">Developed by <b>Danish Mehr</b></footer>
-<nav class="bot"><button class="on" data-tab="home"><span>🏠</span>Home</button><button data-tab="notify"><span>📢</span>Updates</button><button data-tab="papers"><span>📚</span>Papers</button><button data-tab="news"><span>📰</span>News</button><button data-tab="dead"><span>⏰</span>Deadlines</button><button data-tab="study"><span>🎯</span>Study</button><button data-tab="tools"><span>🧰</span>Tools</button><button data-tab="more"><span>🧭</span>Explore</button></nav>
+<nav class="bot"><button class="on" data-tab="home"><span>🏠</span>Home</button><button data-tab="notify"><span>📢</span>Updates</button><button data-tab="papers"><span>📚</span>Papers</button><button data-tab="ai"><span>✦</span>AI Tutor</button><button data-tab="news"><span>📰</span>News</button><button data-tab="dead"><span>⏰</span>Deadlines</button><button data-tab="study"><span>🎯</span>Study</button><button data-tab="tools"><span>🧰</span>Tools</button><button data-tab="more"><span>🧭</span>Explore</button></nav>
 <div class="toast" id="toast" role="status"></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -194,7 +204,26 @@ $("#liveBtn").onclick=async function(){const b=this;b.disabled=true;$("#newsNote
   $("#newsNote").textContent=live.length?"Live results from a web search just now. Always confirm on the official site.":"No new stories found. Showing the saved snapshot.";render()}
  catch(e){$("#newsNote").textContent=e&&e.code==="not_granted"?"Live refresh needs your permission.":"Live refresh is unavailable right now. Showing the saved snapshot."}
  b.disabled=false};
-(async()=>{try{S=await claude.use("sample")}catch(e){}if(S){$("#aiNotes").hidden=false;$("#aiQuiz").hidden=false;$("#fcAi").hidden=false;try{if((await S.limits()).webSearch)$("#liveBtn").hidden=false}catch(e){}}})();
+/* OpenAI Responses API adapter. The API key remains in the Cloudflare Worker. */
+const AI_API_BASE="https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev";
+async function requestStudentOneAI(prompt){
+ if(AI_API_BASE.includes("YOUR-WORKER")) throw new Error("backend_not_configured");
+ const response=await fetch(AI_API_BASE+"/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:String(prompt).slice(0,8000),exam:$("#aiExam")?.value||$("#exam")?.value||"General studies"})});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok) throw new Error(data.error||"request_failed");
+ if(!data.reply) throw new Error("empty_reply");
+ return data.reply;
+}
+S=async(prompt,opts={})=>{const reply=await requestStudentOneAI(prompt);if(opts.onText)opts.onText({text:reply});return reply};
+S.json=async(prompt)=>{const reply=await requestStudentOneAI(prompt);const clean=reply.trim().replace(/^```(?:json)?\s*/i,"").replace(/\s*```$/,"");return JSON.parse(clean)};
+$("#aiNotes").hidden=false;$("#aiQuiz").hidden=false;$("#fcAi").hidden=false;$("#liveBtn").hidden=false;
+const aiHistory=[];
+function appendAI(role,content){const p=document.createElement("p");p.style.margin="10px 0";const b=document.createElement("b");b.textContent=role==="user"?"You":"StudentOne AI";const span=document.createElement("span");span.style.whiteSpace="pre-wrap";span.textContent=content;p.append(b,document.createElement("br"),span);$("#aiTranscript").append(p);$("#aiTranscript").scrollTop=$("#aiTranscript").scrollHeight}
+async function sendTutorQuestion(question){const prompt=question.trim();if(!prompt)return;const button=$("#aiSend");button.disabled=true;$("#aiStatus").textContent="Generating a response…";appendAI("user",prompt);aiHistory.push("Student: "+prompt);$("#aiPrompt").value="";try{const context=aiHistory.slice(-8).join("\n\n");const reply=await requestStudentOneAI("You are StudentOne AI, a rigorous and supportive educational tutor for Indian students, with strong knowledge of Jammu and Kashmir examinations. Explain concepts clearly, distinguish verified facts from uncertainty, never invent official notifications, dates, vacancies or links, and direct users to official sources for current information. Exam context: "+$("#aiExam").value+". Conversation:\n"+context);aiHistory.push("Tutor: "+reply);appendAI("assistant",reply);$("#aiStatus").textContent="Response generated. Verify current official examination information at the issuing authority."}catch(e){const msg=e.message==="backend_not_configured"?"Backend not configured. Complete the Cloudflare Worker setup in DEPLOYMENT.md.":e.message==="rate_limited"?"Service is busy. Please wait and retry.":"AI service unavailable. Check the backend configuration and try again.";$("#aiStatus").textContent=msg;appendAI("assistant",msg)}finally{button.disabled=false}}
+$("#aiSend").onclick=()=>sendTutorQuestion($("#aiPrompt").value);
+$("#aiPrompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendTutorQuestion($("#aiPrompt").value)}});
+$("#aiClear").onclick=()=>{aiHistory.length=0;$("#aiTranscript").innerHTML="";$("#aiStatus").textContent="Conversation cleared."};
+document.addEventListener("click",e=>{const p=e.target.closest("[data-ai-preset]");if(p){$("#aiPrompt").value=p.dataset.aiPreset;tab("ai");$("#aiPrompt").focus()}});
 /* tools */
 let sub="ex",fcShow=false;const IV=[0,1,3,7,14,30],DAYN=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],td=()=>iso(new Date());
 const addD=n=>{const d=today();d.setDate(d.getDate()+n);return iso(d)};
