@@ -129,7 +129,6 @@ const PUBLIC_CENTRES=[
 {id:"s-star-educators",name:"Star Educators",district:"Srinagar",locality:"Baghat, Srinagar",category:"JKSSB / JKPSC",mode:"Hybrid",courses:["JKAS","JKSSB","SSC","Banking"],phone:"7006868663",rating:"4.9",reviews:168},
 {id:"s-exceptional-ias",name:"Exceptional IAS JKAS Academy",district:"Srinagar",locality:"Parray Pora, near Hotel Ginger",category:"UPSC / SSC",mode:"Hybrid",courses:["UPSC","JKAS","JKPSC"],phone:"9906666707",rating:"4.8",reviews:218},
 {id:"s-pathfinder",name:"Pathfinder A Civil Service Academy",district:"Srinagar",locality:"Near 14th Avenue, Parray Pora",category:"UPSC / SSC",mode:"Offline",courses:["UPSC","JKPSC","JKAS"],phone:"9797010699",rating:"4.9",reviews:155},
-{id:"a-kashmir-civil",name:"Kashmir Civil Services Academy",district:"Anantnag",locality:"KP Road, near Indian Oil petrol pump, Nai Basti",category:"UPSC / SSC",mode:"Offline",courses:["JKAS","JKPSC","JKSSB","UPSC"],phone:"7006139419",rating:"4.8",reviews:53}
 ]; 
 const directoryMap=x=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(x.name+" "+x.locality+" "+x.district+" Jammu and Kashmir");
 function drawCoaching(){
