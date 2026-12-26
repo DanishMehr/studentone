@@ -209,7 +209,7 @@ input,select,textarea{background:#0b1325;border-color:#2b3854;color:#edf3ff;bord
 </section>
 </main>
 <footer class="credit">Developed by <b>Danish Mehr</b></footer>
-<nav class="bot"><button class="on" data-tab="home"><span>🏠</span>Home</button><button data-tab="notify"><span>📢</span>Updates</button><button data-tab="papers"><span>📚</span>Papers</button><button data-tab="news"><span>📰</span>News</button><button data-tab="dead"><span>⏰</span>Deadlines</button><button data-tab="study"><span>🎯</span>Study</button><button data-tab="tools"><span>🧰</span>Tools</button><button data-tab="more"><span>◈</span>Explore</button><button data-tab="account"><span>◉</span>Account</button></nav>
+<nav class="bot"><button class="on" data-tab="home"><span>⌂</span>Home</button><button data-tab="ai"><span>✦</span>AI Tutor</button><button data-tab="notify"><span>📢</span>Updates</button><button data-tab="papers"><span>📚</span>Papers</button><button data-tab="news"><span>📰</span>News</button><button data-tab="dead"><span>⏰</span>Deadlines</button><button data-tab="study"><span>🎯</span>Study</button><button data-tab="tools"><span>🧰</span>Tools</button><button data-tab="more"><span>◈</span>Explore</button><button data-tab="account"><span>◉</span>Account</button></nav>
 <div class="toast" id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -236,7 +236,7 @@ async function requestStudentOneAI(prompt){
  if(!data.reply)throw new Error("empty_reply");
  return data.reply;
 }
-let S=async(prompt)=>requestStudentOneAI(prompt);
+let S=async(prompt,opts={})=>{const reply=await requestStudentOneAI(prompt);if(opts.onText)opts.onText({text:reply});return reply};
 S.json=async(prompt)=>{const reply=await requestStudentOneAI(prompt);return JSON.parse(reply.trim().replace(/^\x60\x60\x60(?:json)?\s*/i,"").replace(/\s*\x60\x60\x60$/,""))};
 $("#aiNotes").hidden=false;$("#aiQuiz").hidden=false;$("#fcAi").hidden=false;
 const aiHistory=[];
