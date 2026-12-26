@@ -179,7 +179,8 @@ const lnk=(u,t)=>safe(u)?`<a href="${esc(safe(u))}" target="_blank" rel="noopene
 function toast(t){const x=$("#toast");x.textContent=t;x.classList.add("show");setTimeout(()=>x.classList.remove("show"),2400)}
 
 const NEWS=[];
-const DEAD=[\n {id:"jkssb-advt13-deadline",t:"JKSSB Advertisement No. 13 of 2026 — last date to apply",d:"2027-02-03",n:"JKSSB · 409 posts",u:"https://jkssb.nic.in/Pdf/ADVT_13OF2026_24122026.pdf"},
+const DEAD=[
+ {id:"jkssb-advt13-deadline",t:"JKSSB Advertisement No. 13 of 2026 — last date to apply",d:"2027-02-03",n:"JKSSB · 409 posts",u:"https://jkssb.nic.in/Pdf/ADVT_13OF2026_24122026.pdf"},
  {id:"cuetpg-regular-2027",t:"CUET (PG) 2027 — regular application deadline",d:"2027-01-11",n:"NTA · 11:50 PM",u:"https://nta.ac.in/Download/Notice/Notice_20261221224400.pdf"},
  {id:"cuetpg-late-2027",t:"CUET (PG) 2027 — late-fee application closes",d:"2027-01-15",n:"NTA · 11:50 PM",u:"https://nta.ac.in/Download/Notice/Notice_20261221224400.pdf"},
  {id:"cuetpg-exam-2027",t:"CUET (PG) 2027 — examination begins",d:"2027-03-02",n:"NTA · date-wise schedule to follow",u:"https://nta.ac.in/Download/Notice/Notice_20261221224400.pdf"}
