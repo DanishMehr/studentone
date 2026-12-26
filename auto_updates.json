@@ -1,5 +1,112 @@
 [
   {
+    "id": "jkssb-dv-mphw-feed",
+    "d": "Latest JKSSB notice listing",
+    "sortDate": "2026-12-26",
+    "b": "JKSSB",
+    "type": "Recruitment",
+    "status": "Document verification scheduled",
+    "tone": "schedule",
+    "t": "Female/Male MPHW: document verification scheduled for 1, 4 and 5 January 2027",
+    "s": "JKSSB has listed document verification for candidates falling within the consideration zone for Female MPHW and Male Multi-Purpose Health Worker posts.",
+    "detail": [
+      "The listed dates are 1 January, 4 January and 5 January 2027.",
+      "Candidates must consult the official notice for their name, reporting time, venue and required original documents."
+    ],
+    "u": "https://jkssb.nic.in/Whatsnew.html",
+    "v": "Official JKSSB What's New",
+    "tags": [
+      "JKSSB",
+      "Recruitment"
+    ]
+  },
+  {
+    "id": "jkssb-si-answer-feed",
+    "d": "Latest JKSSB notice listing",
+    "sortDate": "2026-12-26",
+    "b": "JKSSB",
+    "type": "Results",
+    "status": "Provisional answer key",
+    "tone": "new",
+    "t": "Sub-Inspector (Telecommunication): provisional answer key for 23 December examination",
+    "s": "JKSSB lists a provisional answer key for the OMR written examination held on 23 December 2026.",
+    "detail": [
+      "Candidates should consult the official notice for the answer-key PDF, objection process and applicable deadlines.",
+      "A provisional answer key may be revised after consideration of valid objections."
+    ],
+    "u": "https://jkssb.nic.in/Whatsnew.html",
+    "v": "Official JKSSB What's New",
+    "tags": [
+      "JKSSB",
+      "Results"
+    ]
+  },
+  {
+    "id": "jkssb-constable-reschedule-feed",
+    "d": "Latest JKSSB notice listing",
+    "sortDate": "2026-12-26",
+    "b": "JKSSB",
+    "type": "Exams",
+    "status": "Rescheduling notice",
+    "tone": "schedule",
+    "t": "Constable (Telecommunication): OMR examination postponement and rescheduling notice",
+    "s": "JKSSB has listed a notice concerning postponement and rescheduling of the OMR written examination under Advertisement Notification No. 15 of 2025.",
+    "detail": [
+      "Candidates should not rely on previously announced examination dates without checking the latest Board notice.",
+      "Use the official notice for the revised date and any updated admit-card instructions."
+    ],
+    "u": "https://jkssb.nic.in/Whatsnew.html",
+    "v": "Official JKSSB What's New",
+    "tags": [
+      "JKSSB",
+      "Exams"
+    ]
+  },
+  {
+    "id": "jkssb-calendar-2027-feed",
+    "d": "24 December 2026",
+    "sortDate": "2026-12-24",
+    "b": "JKSSB",
+    "type": "Exams",
+    "status": "Annual calendar issued",
+    "tone": "schedule",
+    "t": "JKSSB Annual Examination Calendar 2027 issued",
+    "s": "The Board has issued its tentative calendar for OMR examinations, skill tests, PET and PST during 2027.",
+    "detail": [
+      "The 2027 calendar is tentative and lists examination activity across several advertised non-gazetted posts.",
+      "The Board states that exact date-wise examination schedules will be issued separately.",
+      "Candidates should continue checking the Board's latest notices for changes."
+    ],
+    "u": "https://jkssb.nic.in/Pdf/Annual_Calendar_2027_24122026.pdf",
+    "v": "Official JKSSB calendar PDF",
+    "tags": [
+      "JKSSB",
+      "Exams"
+    ]
+  },
+  {
+    "id": "jkssb-advt13-feed",
+    "d": "24 December 2026",
+    "sortDate": "2026-12-24",
+    "b": "JKSSB",
+    "type": "Recruitment",
+    "status": "409 vacancies · opens 5 Jan",
+    "tone": "open",
+    "t": "JKSSB Advertisement Notification No. 13 of 2026: 409 posts",
+    "s": "A new recruitment advertisement for UT, divisional and district cadre posts across 11 departments.",
+    "detail": [
+      "Total posts advertised: 409 across 11 departments.",
+      "Online application period: 5 January to 3 February 2027.",
+      "The advertisement specifies domicile, qualifications, age, fee and post-wise eligibility conditions. Review the complete PDF and corrigenda before applying."
+    ],
+    "u": "https://jkssb.nic.in/Pdf/ADVT_13OF2026_24122026.pdf",
+    "v": "Official JKSSB advertisement PDF",
+    "tags": [
+      "JKSSB",
+      "Recruitment"
+    ]
+  },
+  {
     "id": "nta-ugcnet-attendance-2026",
     "d": "23 December 2026",
     "sortDate": "2026-12-23",
@@ -129,113 +236,6 @@
     ]
   },
   {
-    "id": "jkssb-calendar-2027-feed",
-    "d": "24 December 2026",
-    "sortDate": "2026-12-24",
-    "b": "JKSSB",
-    "type": "Exams",
-    "status": "Annual calendar issued",
-    "tone": "schedule",
-    "t": "JKSSB Annual Examination Calendar 2027 issued",
-    "s": "The Board has issued its tentative calendar for OMR examinations, skill tests, PET and PST during 2027.",
-    "detail": [
-      "The 2027 calendar is tentative and lists examination activity across several advertised non-gazetted posts.",
-      "The Board states that exact date-wise examination schedules will be issued separately.",
-      "Candidates should continue checking the Board's latest notices for changes."
-    ],
-    "u": "https://jkssb.nic.in/Pdf/Annual_Calendar_2027_24122026.pdf",
-    "v": "Official JKSSB calendar PDF",
-    "tags": [
-      "JKSSB",
-      "Exams"
-    ]
-  },
-  {
-    "id": "jkssb-advt13-feed",
-    "d": "24 December 2026",
-    "sortDate": "2026-12-24",
-    "b": "JKSSB",
-    "type": "Recruitment",
-    "status": "409 vacancies · opens 5 Jan",
-    "tone": "open",
-    "t": "JKSSB Advertisement Notification No. 13 of 2026: 409 posts",
-    "s": "A new recruitment advertisement for UT, divisional and district cadre posts across 11 departments.",
-    "detail": [
-      "Total posts advertised: 409 across 11 departments.",
-      "Online application period: 5 January to 3 February 2027.",
-      "The advertisement specifies domicile, qualifications, age, fee and post-wise eligibility conditions. Review the complete PDF and corrigenda before applying."
-    ],
-    "u": "https://jkssb.nic.in/Pdf/ADVT_13OF2026_24122026.pdf",
-    "v": "Official JKSSB advertisement PDF",
-    "tags": [
-      "JKSSB",
-      "Recruitment"
-    ]
-  },
-  {
-    "id": "jkssb-dv-mphw-feed",
-    "d": "Latest JKSSB notice listing",
-    "sortDate": "2026-12-26",
-    "b": "JKSSB",
-    "type": "Recruitment",
-    "status": "Document verification scheduled",
-    "tone": "schedule",
-    "t": "Female/Male MPHW: document verification scheduled for 1, 4 and 5 January 2027",
-    "s": "JKSSB has listed document verification for candidates falling within the consideration zone for Female MPHW and Male Multi-Purpose Health Worker posts.",
-    "detail": [
-      "The listed dates are 1 January, 4 January and 5 January 2027.",
-      "Candidates must consult the official notice for their name, reporting time, venue and required original documents."
-    ],
-    "u": "https://jkssb.nic.in/Whatsnew.html",
-    "v": "Official JKSSB What's New",
-    "tags": [
-      "JKSSB",
-      "Recruitment"
-    ]
-  },
-  {
-    "id": "jkssb-si-answer-feed",
-    "d": "Latest JKSSB notice listing",
-    "sortDate": "2026-12-26",
-    "b": "JKSSB",
-    "type": "Results",
-    "status": "Provisional answer key",
-    "tone": "new",
-    "t": "Sub-Inspector (Telecommunication): provisional answer key for 23 December examination",
-    "s": "JKSSB lists a provisional answer key for the OMR written examination held on 23 December 2026.",
-    "detail": [
-      "Candidates should consult the official notice for the answer-key PDF, objection process and applicable deadlines.",
-      "A provisional answer key may be revised after consideration of valid objections."
-    ],
-    "u": "https://jkssb.nic.in/Whatsnew.html",
-    "v": "Official JKSSB What's New",
-    "tags": [
-      "JKSSB",
-      "Results"
-    ]
-  },
-  {
-    "id": "jkssb-constable-reschedule-feed",
-    "d": "Latest JKSSB notice listing",
-    "sortDate": "2026-12-26",
-    "b": "JKSSB",
-    "type": "Exams",
-    "status": "Rescheduling notice",
-    "tone": "schedule",
-    "t": "Constable (Telecommunication): OMR examination postponement and rescheduling notice",
-    "s": "JKSSB has listed a notice concerning postponement and rescheduling of the OMR written examination under Advertisement Notification No. 15 of 2025.",
-    "detail": [
-      "Candidates should not rely on previously announced examination dates without checking the latest Board notice.",
-      "Use the official notice for the revised date and any updated admit-card instructions."
-    ],
-    "u": "https://jkssb.nic.in/Whatsnew.html",
-    "v": "Official JKSSB What's New",
-    "tags": [
-      "JKSSB",
-      "Exams"
-    ]
-  },
-  {
     "id": "ssc-si-answer-key-2026",
     "d": "15 December 2026",
     "sortDate": "2026-12-15",
@@ -275,6 +275,326 @@
     "tags": [
       "SSC",
       "Exams"
+    ]
+  },
+  {
+    "id": "auto-28ed05876b9c",
+    "d": "Recently listed",
+    "sortDate": "",
+    "b": "UPSC",
+    "type": "Exams",
+    "status": "New official listing",
+    "tone": "new",
+    "t": "Examination Calendar",
+    "s": "New item detected on the official authority page. Open the source for the complete notice and instructions.",
+    "detail": [
+      "This item is listed on the issuing authority's official page. The complete notice, dates and instructions are available at the source."
+    ],
+    "u": "https://upsc.gov.in/examination-calendar/",
+    "v": "UPSC official website",
+    "tags": [
+      "UPSC",
+      "Exams"
+    ]
+  },
+  {
+    "id": "auto-5fdb0dbf2605",
+    "d": "Recently listed",
+    "sortDate": "",
+    "b": "UPSC",
+    "type": "Recruitment",
+    "status": "New official listing",
+    "tone": "new",
+    "t": "Recruitment",
+    "s": "New item detected on the official authority page. Open the source for the complete notice and instructions.",
+    "detail": [
+      "This item is listed on the issuing authority's official page. The complete notice, dates and instructions are available at the source."
+    ],
+    "u": "https://upsc.gov.in/whats-new",
+    "v": "UPSC official website",
+    "tags": [
+      "UPSC",
+      "Recruitment"
+    ]
+  },
+  {
+    "id": "auto-bb3ae6f87492",
+    "d": "Recently listed",
+    "sortDate": "",
+    "b": "UPSC",
+    "type": "Recruitment",
+    "status": "New official listing",
+    "tone": "new",
+    "t": "Advertisements",
+    "s": "New item detected on the official authority page. Open the source for the complete notice and instructions.",
+    "detail": [
+      "This item is listed on the issuing authority's official page. The complete notice, dates and instructions are available at the source."
+    ],
+    "u": "https://upsc.gov.in/advertisements/",
+    "v": "UPSC official website",
+    "tags": [
+      "UPSC",
+      "Recruitment"
+    ]
+  },
+  {
+    "id": "auto-5246e7c5c9d6",
+    "d": "Recently listed",
+    "sortDate": "",
+    "b": "UPSC",
+    "type": "Recruitment",
+    "status": "New official listing",
+    "tone": "new",
+    "t": "Applicants' List",
+    "s": "New item detected on the official authority page. Open the source for the complete notice and instructions.",
+    "detail": [
+      "This item is listed on the issuing authority's official page. The complete notice, dates and instructions are available at the source."
+    ],
+    "u": "https://upsc.gov.in/status-of-lateral-recruitment-cases-advertisement-wise/applicants-list/",
+    "v": "UPSC official website",
+    "tags": [
+      "UPSC",
+      "Recruitment"
+    ]
+  },
+  {
+    "id": "auto-ce922b1ae814",
+    "d": "Recently listed",
+    "sortDate": "",
+    "b": "UPSC",
+    "type": "Recruitment",
+    "status": "New official listing",
+    "tone": "new",
+    "t": "Notices",
+    "s": "New item detected on the official authority page. Open the source for the complete notice and instructions.",
+    "detail": [
+      "This item is listed on the issuing authority's official page. The complete notice, dates and instructions are available at the source."
+    ],
+    "u": "https://upsc.gov.in/status-of-lateral-recruitment-cases-advertisement-wise/notices/",
+    "v": "UPSC official website",
+    "tags": [
+      "UPSC",
+      "Recruitment"
+    ]
+  },
+  {
+    "id": "auto-3f54c12f8f81",
+    "d": "Recently listed",
+    "sortDate": "",
+    "b": "UPSC",
+    "type": "Recruitment",
+    "status": "New official listing",
+    "tone": "new",
+    "t": "Corrigendum",
+    "s": "New item detected on the official authority page. Open the source for the complete notice and instructions.",
+    "detail": [
+      "This item is listed on the issuing authority's official page. The complete notice, dates and instructions are available at the source."
+    ],
+    "u": "https://upsc.gov.in/status-of-lateral-recruitment-cases-advertisement-wise/corrigendum/",
+    "v": "UPSC official website",
+    "tags": [
+      "UPSC",
+      "Recruitment"
+    ]
+  },
+  {
+    "id": "auto-c8f0642f3d32",
+    "d": "Recently listed",
+    "sortDate": "",
+    "b": "UPSC",
+    "type": "Recruitment",
+    "status": "New official listing",
+    "tone": "new",
+    "t": "Scrutiny",
+    "s": "New item detected on the official authority page. Open the source for the complete notice and instructions.",
+    "detail": [
+      "This item is listed on the issuing authority's official page. The complete notice, dates and instructions are available at the source."
+    ],
+    "u": "https://upsc.gov.in/status-of-lateral-recruitment-cases-advertisement-wise/scrutiny/",
+    "v": "UPSC official website",
+    "tags": [
+      "UPSC",
+      "Recruitment"
+    ]
+  },
+  {
+    "id": "auto-c598a577bf3b",
+    "d": "Recently listed",
+    "sortDate": "",
+    "b": "NTA",
+    "type": "Results",
+    "status": "New official listing",
+    "tone": "new",
+    "t": "Results & counselling",
+    "s": "New item detected on the official authority page. Open the source for the complete notice and instructions.",
+    "detail": [
+      "This item is listed on the issuing authority's official page. The complete notice, dates and instructions are available at the source."
+    ],
+    "u": "https://examination.nta.gov.in/exams/neet/#results",
+    "v": "NTA official website",
+    "tags": [
+      "NTA",
+      "Results"
+    ]
+  },
+  {
+    "id": "auto-94e202d7c49b",
+    "d": "Recently listed",
+    "sortDate": "",
+    "b": "NTA",
+    "type": "Results",
+    "status": "New official listing",
+    "tone": "new",
+    "t": "Past papers and answer keys",
+    "s": "New item detected on the official authority page. Open the source for the complete notice and instructions.",
+    "detail": [
+      "This item is listed on the issuing authority's official page. The complete notice, dates and instructions are available at the source."
+    ],
+    "u": "https://examination.nta.gov.in/documents/?type=answer-key",
+    "v": "NTA official website",
+    "tags": [
+      "NTA",
+      "Results"
+    ]
+  },
+  {
+    "id": "auto-09abcd8035b1",
+    "d": "Recently listed",
+    "sortDate": "",
+    "b": "NTA",
+    "type": "Results",
+    "status": "New official listing",
+    "tone": "new",
+    "t": "Final answer key · PDF (opens in a new window)",
+    "s": "New item detected on the official authority page. Open the source for the complete notice and instructions.",
+    "detail": [
+      "This item is listed on the issuing authority's official page. The complete notice, dates and instructions are available at the source."
+    ],
+    "u": "https://nta.ac.in/Download/Notice/Notice_20260403221115.pdf",
+    "v": "NTA official website",
+    "tags": [
+      "NTA",
+      "Results"
+    ]
+  },
+  {
+    "id": "auto-02c05a1c3dd3",
+    "d": "Recently listed",
+    "sortDate": "",
+    "b": "NTA",
+    "type": "Results",
+    "status": "New official listing",
+    "tone": "new",
+    "t": "UGC-NET June 2026: result and cut-offs (Jul 2026)",
+    "s": "New item detected on the official authority page. Open the source for the complete notice and instructions.",
+    "detail": [
+      "This item is listed on the issuing authority's official page. The complete notice, dates and instructions are available at the source."
+    ],
+    "u": "https://examination.nta.gov.in/documents/?exam=ugc-net",
+    "v": "NTA official website",
+    "tags": [
+      "NTA",
+      "Results"
+    ]
+  },
+  {
+    "id": "auto-036917bb60bc",
+    "d": "Recently listed",
+    "sortDate": "",
+    "b": "NTA",
+    "type": "Results",
+    "status": "New official listing",
+    "tone": "new",
+    "t": "All 2025 notices, results and answer keys",
+    "s": "New item detected on the official authority page. Open the source for the complete notice and instructions.",
+    "detail": [
+      "This item is listed on the issuing authority's official page. The complete notice, dates and instructions are available at the source."
+    ],
+    "u": "https://examination.nta.gov.in/documents/?year=2025",
+    "v": "NTA official website",
+    "tags": [
+      "NTA",
+      "Results"
+    ]
+  },
+  {
+    "id": "auto-08ebb82276f6",
+    "d": "Recently listed",
+    "sortDate": "",
+    "b": "NTA",
+    "type": "Results",
+    "status": "New official listing",
+    "tone": "new",
+    "t": "Results & counselling",
+    "s": "New item detected on the official authority page. Open the source for the complete notice and instructions.",
+    "detail": [
+      "This item is listed on the issuing authority's official page. The complete notice, dates and instructions are available at the source."
+    ],
+    "u": "https://nta.gov.in/exams/neet/#results",
+    "v": "NTA official website",
+    "tags": [
+      "NTA",
+      "Results"
+    ]
+  },
+  {
+    "id": "auto-2d912bfcdeef",
+    "d": "Recently listed",
+    "sortDate": "",
+    "b": "NTA",
+    "type": "Results",
+    "status": "New official listing",
+    "tone": "new",
+    "t": "Past papers and answer keys",
+    "s": "New item detected on the official authority page. Open the source for the complete notice and instructions.",
+    "detail": [
+      "This item is listed on the issuing authority's official page. The complete notice, dates and instructions are available at the source."
+    ],
+    "u": "https://nta.gov.in/documents/?type=answer-key",
+    "v": "NTA official website",
+    "tags": [
+      "NTA",
+      "Results"
+    ]
+  },
+  {
+    "id": "auto-b82228e434b6",
+    "d": "Recently listed",
+    "sortDate": "",
+    "b": "NTA",
+    "type": "Results",
+    "status": "New official listing",
+    "tone": "new",
+    "t": "UGC-NET June 2026: result and cut-offs (Jul 2026)",
+    "s": "New item detected on the official authority page. Open the source for the complete notice and instructions.",
+    "detail": [
+      "This item is listed on the issuing authority's official page. The complete notice, dates and instructions are available at the source."
+    ],
+    "u": "https://nta.gov.in/documents/?exam=ugc-net",
+    "v": "NTA official website",
+    "tags": [
+      "NTA",
+      "Results"
+    ]
+  },
+  {
+    "id": "auto-e5b41c57ae37",
+    "d": "Recently listed",
+    "sortDate": "",
+    "b": "NTA",
+    "type": "Results",
+    "status": "New official listing",
+    "tone": "new",
+    "t": "All 2025 notices, results and answer keys",
+    "s": "New item detected on the official authority page. Open the source for the complete notice and instructions.",
+    "detail": [
+      "This item is listed on the issuing authority's official page. The complete notice, dates and instructions are available at the source."
+    ],
+    "u": "https://nta.gov.in/documents/?year=2025",
+    "v": "NTA official website",
+    "tags": [
+      "NTA",
+      "Results"
     ]
   }
 ]
