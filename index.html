@@ -221,7 +221,7 @@ input,select,textarea{background:#0a1225;border-color:#344365}
 :root[data-theme="light"] .gk-option{background:#fff;border-color:#d7deed;color:#17213b}
 :root[data-theme="light"] .notice-banner{background:#f0f2ff;color:#293653;border-color:#dce2f3}
 
-</style><link rel="stylesheet" href="./studentone-polish.css?v=20261227-2">
+</style><link rel="stylesheet" href="./studentone-polish.css?v=20261227-3">
 </head>
 <body>
 <header class="top"><div class="brand"><div class="mark">S1</div><div><b>StudentOne</b><small>Learn · Prepare · Progress</small></div></div><div class="clock"><span class="live"><i></i>LIVE</span><b id="clk">--:--</b><small id="dt"></small></div><button class="account-top" data-tab="account" aria-label="Student account">◉ <span id="accountLabel">Sign in</span></button></header>
@@ -389,10 +389,12 @@ const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const KEY="studentone-live-v3";let st={saved:[],mins:{},ex:[],tasks:[],cards:[]};
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-const pad=n=>String(n).padStart(2,"0"),iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const pad=n=>String(n).padStart(2,"0");
+const istParts=d=>Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(d).filter(p=>p.type!=="literal").map(p=>[p.type,p.value]));
+const iso=d=>{const p=istParts(d);return p.year+"-"+p.month+"-"+p.day};
 const pd=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
-const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
-const left=s=>Math.round((pd(s)-today())/864e5),fmt=s=>pd(s).toLocaleDateString(undefined,{day:"numeric",month:"short"});
+const today=()=>pd(iso(new Date()));
+const left=s=>Math.round((pd(s)-today())/864e5),fmt=s=>new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"short"}).format(pd(s));
 const safe=u=>{try{const x=new URL(u);return x.protocol==="https:"?x.href:""}catch(e){return""}};
 const lnk=(u,t)=>safe(u)?`<a href="${esc(safe(u))}" target="_blank" rel="noopener noreferrer">${t||"Read source ↗"}</a>`:"";
 function toast(t){const x=$("#toast");x.textContent=t;x.classList.add("show");setTimeout(()=>x.classList.remove("show"),2400)}
