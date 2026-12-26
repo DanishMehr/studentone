@@ -22,7 +22,8 @@ create policy "Anyone can read approved posts" on public.forum_posts for select 
 drop policy if exists "Signed-in students can submit posts" on public.forum_posts;
 create policy "Signed-in students can submit posts" on public.forum_posts for insert to authenticated with check (auth.uid()=author_id and status='pending');
 drop policy if exists "Authors and admins can moderate own posts" on public.forum_posts;
-create policy "Authors and admins can moderate own posts" on public.forum_posts for update to authenticated using (auth.uid()=author_id or (auth.jwt()->'app_metadata'->>'role')='admin') with check (auth.uid()=author_id or (auth.jwt()->'app_metadata'->>'role')='admin');
+drop policy if exists "Admins moderate posts" on public.forum_posts;
+create policy "Admins moderate posts" on public.forum_posts for update to authenticated using ((auth.jwt()->'app_metadata'->>'role')='admin') with check ((auth.jwt()->'app_metadata'->>'role')='admin');
 drop policy if exists "Authors and admins can delete posts" on public.forum_posts;
 create policy "Authors and admins can delete posts" on public.forum_posts for delete to authenticated using (auth.uid()=author_id or (auth.jwt()->'app_metadata'->>'role')='admin');
 drop policy if exists "Anyone can count votes" on public.forum_votes;
