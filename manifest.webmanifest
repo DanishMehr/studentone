@@ -1,0 +1,12 @@
+{
+ "name":"StudentOne — Student Success Platform",
+ "short_name":"StudentOne",
+ "description":"Student and examination aspirant command centre for Jammu & Kashmir and India.",
+ "start_url":"./",
+ "scope":"./",
+ "display":"standalone",
+ "background_color":"#0f172a",
+ "theme_color":"#0f172a",
+ "orientation":"portrait-primary",
+ "icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
