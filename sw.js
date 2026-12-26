@@ -1,5 +1,5 @@
-/* StudentOne resilient service worker. v10: do not fail installation if an optional asset is unavailable. */
-const CACHE="studentone-shell-v10";
+/* StudentOne resilient service worker. v11: force refreshed assets and do not fail installation if an optional asset is unavailable. */
+const CACHE="studentone-shell-v11";
 const CORE=["./","./index.html","./manifest.webmanifest","./icon.svg","./studentone-upgrade.js","./studentone-gk.js","./studentone-polish.css","./studentone-polish.js"];
 self.addEventListener("install",event=>{
  event.waitUntil((async()=>{
