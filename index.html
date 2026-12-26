@@ -221,7 +221,7 @@ input,select,textarea{background:#0a1225;border-color:#344365}
 :root[data-theme="light"] .gk-option{background:#fff;border-color:#d7deed;color:#17213b}
 :root[data-theme="light"] .notice-banner{background:#f0f2ff;color:#293653;border-color:#dce2f3}
 
-</style><link rel="stylesheet" href="./studentone-polish.css?v=20261226-7">
+</style><link rel="stylesheet" href="./studentone-polish.css?v=20261226-8">
 </head>
 <body>
 <header class="top"><div class="brand"><div class="mark">S1</div><div><b>StudentOne</b><small>Learn · Prepare · Progress</small></div></div><div class="clock"><span class="live"><i></i>LIVE</span><b id="clk">--:--</b><small id="dt"></small></div><button class="account-top" data-tab="account" aria-label="Student account">◉ <span id="accountLabel">Sign in</span></button></header>
@@ -403,7 +403,7 @@ async function sendTutorQuestion(question){
  const prompt=String(question||"").trim();if(!prompt)return;
  const button=$("#aiSend");button.disabled=true;$("#aiStatus").textContent="Generating a response…";appendTutor("user",prompt);aiHistory.push("Student: "+prompt);$("#aiPrompt").value="";
  try{const reply=await requestStudentOneAI("You are StudentOne AI, a rigorous educational tutor for students in India, with particular expertise in Jammu and Kashmir examinations. Explain concepts clearly, provide examples and practice, never invent current official notices, dates, vacancies or eligibility. State uncertainty and direct students to official sources for current facts. Exam context: "+$("#aiExam").value+". Conversation:\n"+aiHistory.slice(-8).join("\n\n"));aiHistory.push("Tutor: "+reply);appendTutor("assistant",reply);$("#aiStatus").textContent="Response generated. Verify current administrative information using official notices."}
- catch(e){const msg=e.message==="backend_not_configured"?"AI backend not connected. Deploy the secure Worker and add its URL to AI_API_BASE.":e.message==="server_not_configured"?"The Worker is deployed but its OpenAI API secret is not configured.":"AI service is temporarily unavailable. Check the backend setup and retry.";appendTutor("assistant",msg);$("#aiStatus").textContent=msg}
+ catch(e){const msg=e.message==="backend_not_configured"?"AI backend not connected. Deploy the secure Worker and add its URL to AI_API_BASE.":e.message==="server_not_configured"?"The AI service provider secret is not configured.":"AI service is temporarily unavailable. Check the backend setup and retry.";appendTutor("assistant",msg);$("#aiStatus").textContent=msg}
  finally{button.disabled=false}
 }
 $("#aiSend").onclick=()=>sendTutorQuestion($("#aiPrompt").value);
@@ -594,7 +594,7 @@ $("#notifySearch").addEventListener("input",renderOfficial);$("#paperSearch").ad
 </script>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="studentone-upgrade.js"></script>
-<script src="studentone-gk.js"></script>
-<script src="studentone-polish.js"></script>
+<script src="studentone-upgrade.js?v=20261226-8"></script>
+<script src="studentone-gk.js?v=20261226-8"></script>
+<script src="studentone-polish.js?v=20261226-8"></script>
 </body></html>
