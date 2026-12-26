@@ -1,0 +1,7 @@
+name = "studentone-ai"
+main = "worker/index.js"
+compatibility_date = "2026-12-26"
+
+[vars]
+ALLOWED_ORIGIN = "https://danishmehr.github.io"
+OPENAI_MODEL = "gpt-6"
