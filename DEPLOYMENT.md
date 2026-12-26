@@ -59,7 +59,8 @@ The anon/publishable key is designed for browser use when RLS is correctly confi
 2. Run `supabase/coaching.sql` to create the coaching directory and institute-suggestion moderation tables.
 3. New forum posts and answers remain pending until an administrator changes their status to `approved` in **Table Editor → forum_posts** or **forum_replies**.
 4. Coaching suggestions remain pending until an administrator verifies the information and publishes a row in **coaching_institutes** with `verified=true`.
-5. Do not publish unverified institute fees, ratings, faculty claims or contact information.
+5. The website also includes a built-in public-directory starter list covering Jammu, Srinagar, Anantnag, Pulwama, Kathua, Udhampur, Budgam, Baramulla, Ganderbal and Kupwara. These are directory leads, not StudentOne endorsements. Contact numbers and branch details can change; students should confirm current batches, fees and location directly. Edit the `PUBLIC_CENTRES` array in `studentone-upgrade.js` to maintain these records. Where a centre has an official website, the directory links to it.
+6. Do not publish unverified institute fees, ratings, faculty claims or contact information.
 
 ### 6. Create your developer administrator account
 
@@ -91,7 +92,11 @@ The current StudentOne front end authenticates email/password accounts and store
 6. Check that your administrator account can read all profiles.
 7. Test account deletion and support procedures before public launch.
 
-## C. Install StudentOne on Android (PWA)
+## C. GK and current affairs content
+
+The GK module includes revision capsules and a practice quiz. The Current Affairs Desk is a dated starter digest with source links, not a continuously updated newswire. Review the linked PIB, DIPR, JKSSB, NTA and other primary sources before adding or revising summaries. Do not publish a date, vacancy, scheme amount or eligibility rule without checking the original notice.
+
+## D. Install StudentOne on Android (PWA)
 
 1. Confirm that GitHub Pages serves the latest `index.html`, `manifest.webmanifest`, `icon.svg` and `sw.js` over HTTPS.
 2. Open StudentOne in Chrome on Android.
@@ -101,7 +106,7 @@ The current StudentOne front end authenticates email/password accounts and store
 
 This PWA route does not require a Play Store developer account.
 
-## D. Privacy and security
+## E. Privacy and security
 
 - Publish a clear privacy notice before collecting student data at scale. State what is collected, why, how long it is retained, who can access it, and how students can request correction or deletion.
 - Collect only necessary information. District, education level and interests should be optional unless a feature genuinely requires them.
@@ -111,7 +116,7 @@ This PWA route does not require a Play Store developer account.
 - Establish a process for responding to student data access, correction and deletion requests.
 - AI output is educational assistance, not an official notice or eligibility determination.
 
-## E. Publish
+## F. Publish
 
 1. Commit final changes to the `main` branch after testing.
 2. GitHub Pages should publish from the repository's configured Pages source.
