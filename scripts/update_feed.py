@@ -44,7 +44,7 @@ class Anchors(HTMLParser):
 
 def get(url, limit=8_000_000):
     req = urllib.request.Request(url, headers={"User-Agent":"StudentOne-Official-Notice-Indexer/1.0"})
-    with urllib.request.urlopen(req, timeout=8) as res:
+    with urllib.request.urlopen(req, timeout=5) as res:
         return res.read(limit), res.headers.get("Content-Type","")
 
 def extract_date(text):
@@ -100,7 +100,7 @@ def main():
             for title,url in candidates[:8]:
                 key=hashlib.sha1((board+"|"+url).encode()).hexdigest()[:12]
                 if key in found: continue
-                text=pdf_text(url) if ".pdf" in url.lower() else ""
+                text=""  # Keep the scheduled indexer fast; source PDFs remain linked for full details.
                 date_label,date_iso=extract_date(title+" "+text[:800])
                 typ,tag=category(title)
                 if text:
