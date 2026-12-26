@@ -220,6 +220,9 @@ input,select,textarea{background:#0a1225;border-color:#344365}
 :root[data-theme="light"] .gk-option{background:#fff;border-color:#d7deed;color:#17213b}
 :root[data-theme="light"] .notice-banner{background:#f0f2ff;color:#293653;border-color:#dce2f3}
 
+
+/* StudentOne Resource Vault */
+#v-vault{max-width:1180px;margin:0 auto}.vault-hero{padding:clamp(24px,5vw,48px);border-radius:28px;background:radial-gradient(circle at 88% 12%,#a78bfa55,transparent 26%),radial-gradient(circle at 70% 100%,#14b8a655,transparent 34%),linear-gradient(125deg,#10172f,#25245a 58%,#164e63);border:1px solid #ffffff20;box-shadow:0 25px 70px #0005}.vault-kicker{font-size:11px;letter-spacing:2px;font-weight:900;color:#7ce7d3}.vault-hero h1{font-size:clamp(32px,6vw,58px);line-height:1.04;letter-spacing:-2px;margin:13px 0;max-width:760px}.vault-hero p{max-width:720px;color:#d2ddf5;font-size:14px}.vault-search{max-width:650px;margin-top:22px}.vault-search input{background:#ffffff16;border:1px solid #ffffff35;color:white;font-size:15px}.vault-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.vault-pills span{font-size:11px;border:1px solid #ffffff30;border-radius:99px;padding:6px 10px;color:#e3eaff}.vault-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.vault-stats>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px}.vault-stats b{display:block;font-size:24px;color:var(--pri)}.vault-stats small{font-size:11px;color:var(--mut)}.vault-warning{border:1px solid #e7a94d55;background:#9b6a171c;padding:13px 15px;border-radius:14px;font-size:12px;line-height:1.6;margin:14px 0;color:var(--ink)}.vault-tabs{display:flex;gap:7px;overflow-x:auto;padding:5px 0 12px;scrollbar-width:none}.vault-tab{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:99px;padding:9px 13px;font-weight:750;font-size:12px}.vault-tab.active{background:var(--pri);border-color:var(--pri);color:white}.vault-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}.vault-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;min-height:180px;box-shadow:0 8px 25px #0000000b}.vault-card .vtag{font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:900;color:var(--pri)}.vault-card h3{font-size:16px;margin:8px 0 5px}.vault-card p{font-size:12px;color:var(--mut);line-height:1.55;flex:1}.vault-card a{font-size:12px;font-weight:850}.vault-section-title{margin-top:32px}.vault-subtitle{font-size:13px;color:var(--mut);margin-top:-6px}.vault-toolgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}.vault-tool{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:17px;display:flex;flex-direction:column;gap:8px}.vault-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#8b7cff22;color:var(--pri);font-size:23px}.vault-tool h3{margin:3px 0}.vault-tool p,.vault-tool small{font-size:12px;color:var(--mut);line-height:1.55}.vault-tool label{font-size:11px;color:var(--mut);margin:5px 0 0}.vault-action{display:inline-flex;justify-content:center;align-items:center;border:0;border-radius:12px;background:linear-gradient(135deg,#8173ff,#4f75e9);color:white;padding:11px 14px;font-size:12px;font-weight:850;text-decoration:none;margin-top:5px;cursor:pointer}.vault-secondary{font-size:12px;margin-top:4px}.vault-result{font-size:12px;color:var(--ok);line-height:1.5;overflow-wrap:anywhere}.vault-footnote{font-size:11px;color:var(--mut);line-height:1.6;margin:14px 0 30px}.vault-empty{grid-column:1/-1;padding:24px;text-align:center;color:var(--mut)}@media(max-width:520px){.vault-hero{border-radius:21px;padding:23px 18px}.vault-hero h1{font-size:36px}.vault-stats{gap:6px}.vault-stats>div{padding:10px}.vault-stats b{font-size:20px}.vault-card{min-height:unset}}
 </style><style>
 /* StudentOne premium visual system — v7 */
 :root{--bg:#f7f7ff;--card:#fff;--ink:#17203d;--mut:#68738d;--line:#e7e6f4;--pri:#6b4eff;--navy:#25145f;--sky:#eeeaff;--ok:#0a9b79;--warn:#b66a13;color-scheme:light}
@@ -489,9 +492,25 @@ input:focus,select:focus,textarea:focus{border-color:#7778ee;box-shadow:0 0 0 4p
 <section id="v-more" class="view" hidden>
  <h2>Official portals &amp; directory</h2><div class="chips" id="dchips"></div><div id="dir"></div>
 </section>
+
+<section id="v-vault" class="view" hidden>
+ <div class="vault-hero"><div class="vault-kicker">STUDENTONE RESOURCE UNIVERSE</div><h1>Your academic life, in one place.</h1><p>Official portals, textbooks, scholarship applications, exam notices, research libraries, career pathways and practical tools. Search the directory or choose a category.</p><div class="vault-search"><input id="vaultSearch" type="search" placeholder="Search 60+ student resources, PDFs, exams, tools…"></div><div class="vault-pills"><span>India + Jammu & Kashmir</span><span>Official-first links</span><span>Mobile-ready</span></div></div>
+ <div class="vault-stats"><div><b>60+</b><small>curated destinations</small></div><div><b>12</b><small>resource categories</small></div><div><b>0</b><small>PDFs rehosted without permission</small></div></div>
+ <div class="vault-warning"><b>Important:</b> StudentOne links to original publishers and official portals; it does not claim ownership of their PDFs. Availability, eligibility and deadlines can change. Always open the issuing authority's latest notice before applying.</div>
+ <div class="vault-tabs" id="vaultTabs"><button class="vault-tab active" data-vcat="all">All resources</button><button class="vault-tab" data-vcat="jk">J&K</button><button class="vault-tab" data-vcat="school">School</button><button class="vault-tab" data-vcat="exams">Exams</button><button class="vault-tab" data-vcat="scholarships">Scholarships</button><button class="vault-tab" data-vcat="college">College</button><button class="vault-tab" data-vcat="learning">Learning</button><button class="vault-tab" data-vcat="career">Career</button><button class="vault-tab" data-vcat="research">Research</button><button class="vault-tab" data-vcat="tools">Tools</button><button class="vault-tab" data-vcat="safety">Student support</button></div>
+ <div class="vault-grid" id="vaultGrid"></div>
+ <h2 class="vault-section-title">Student utility studio</h2><p class="vault-subtitle">Practical image tools run locally in your browser where possible. Your selected image is not uploaded by the compressor.</p>
+ <div class="vault-toolgrid">
+  <article class="vault-tool"><div class="vault-icon">▧</div><h3>Photo compressor</h3><p>Reduce image size, convert to JPEG or WebP, and download the compressed file directly on this device.</p><input type="file" id="photoInput" accept="image/*"><label>Maximum width (pixels)</label><input type="number" id="photoWidth" value="1600" min="100" max="6000"><label>Output quality <span id="photoQualityLabel">80%</span></label><input type="range" id="photoQuality" min="20" max="100" value="80"><label>Output format</label><select id="photoFormat"><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option><option value="image/png">PNG (lossless)</option></select><button class="vault-action" id="compressPhoto">Compress image</button><div id="photoResult" class="vault-result"></div></article>
+  <article class="vault-tool"><div class="vault-icon">✂</div><h3>Background removal & replacement</h3><p>For clean passport-style backgrounds, transparent cut-outs and precise subject masking, open a full editor. Photopea supports one-click background removal and works locally in your browser.</p><a class="vault-action" href="https://www.photopea.com/" target="_blank" rel="noopener">Open Photopea ↗</a><small>Files opened in Photopea are processed on your device according to its published privacy policy. Review its terms before use.</small></article>
+  <article class="vault-tool"><div class="vault-icon">▤</div><h3>PDF and document toolkit</h3><p>Merge, split, compress, rotate, convert, sign or organise PDFs. Do not upload identity documents, marksheets or confidential records to third-party services unless you trust their privacy practices.</p><a class="vault-action" href="https://www.ilovepdf.com/" target="_blank" rel="noopener">iLovePDF ↗</a><a class="vault-secondary" href="https://tools.pdf24.org/en/" target="_blank" rel="noopener">PDF24 Tools ↗</a><a class="vault-secondary" href="https://www.adobe.com/acrobat/online.html" target="_blank" rel="noopener">Adobe online PDF tools ↗</a></article>
+  <article class="vault-tool"><div class="vault-icon">▣</div><h3>Photo, signature & document editor</h3><p>Crop, resize, retouch, layer, export and prepare images or PDFs for assignments and applications.</p><a class="vault-action" href="https://www.photopea.com/" target="_blank" rel="noopener">Launch browser editor ↗</a></article>
+ </div>
+ <div class="vault-footnote">StudentOne does not guarantee third-party service availability, pricing, privacy, or acceptance of a particular photograph/signature format by an institution. Follow the exact dimensions and file-size limits in the relevant application notice.</div>
+</section>
 </main>
 <footer class="credit">Developed by <b>Danish Mehr</b></footer>
-<nav class="bot"><button class="on" data-tab="home"><span>⌂</span>Home</button><button data-tab="notify"><span>◉</span>Updates</button><button data-tab="academics"><span>▤</span>Academics</button><button data-tab="gk"><span>✧</span>GK + CA</button><button data-tab="coaching"><span>⌖</span>Coaching</button><button data-tab="tools"><span>⚒</span>Tools</button><button data-tab="ai"><span>✦</span>AI Tutor</button><button data-tab="forum"><span>☷</span>Community</button><button data-tab="account"><span>◉</span>Account</button><button data-tab="more"><span>＋</span>More</button></nav>
+<nav class="bot"><button class="on" data-tab="home"><span>⌂</span>Home</button><button data-tab="notify"><span>◉</span>Updates</button><button data-tab="academics"><span>▤</span>Academics</button><button data-tab="gk"><span>✧</span>GK + CA</button><button data-tab="coaching"><span>⌖</span>Coaching</button><button data-tab="tools"><span>⚒</span>Tools</button><button data-tab="ai"><span>✦</span>AI Tutor</button><button data-tab="forum"><span>☷</span>Community</button><button data-tab="account"><span>◉</span>Account</button><button data-tab="more"><span>＋</span>More</button><button data-tab="vault"><span>✺</span>Resource Vault</button></nav>
 <div class="toast" id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -1222,5 +1241,122 @@ export default {
   }
 };
 
+</script>
+
+<script id="studentone-resource-vault">
+(function(){
+"use strict";
+const resources=[
+["J&K","JKSSB — Recruitment, advertisements & results","Official recruitment advertisements, selection lists, admit cards and notices.","https://jkssb.nic.in/","jk"],
+["J&K","JKSSB — Post-wise syllabus","Syllabus PDFs and examination-specific syllabi published by the Board.","https://jkssb.nic.in/Syllabus.html","jk"],
+["J&K","JKPSC — Public Service Commission","Gazetted recruitment, examinations, syllabus, notices and results.","https://jkpsc.nic.in/","jk"],
+["J&K","JKBOSE — Board of School Education","School examinations, results, date sheets, syllabus and academic notices.","https://jkbose.nic.in/","jk"],
+["J&K","JK Admissions — Centralised college admissions","Government degree college programme choices, admission notices and counselling.","https://jkadmissions.in/","jk"],
+["J&K","University of Kashmir","Admissions, examination notifications, results, forms and academic programmes.","https://www.uok.edu.in/","jk"],
+["J&K","University of Jammu","University admissions, examinations, results, departments and notices.","https://www.jammuuniversity.ac.in/","jk"],
+["J&K","Directorate of Colleges, J&K","Higher education department notices and government college information.","https://directorcollegesjk.in/","jk"],
+["J&K","J&K Higher Education Department","Policy, college and higher-education administration information.","https://jkhighereducation.nic.in/","jk"],
+["J&K","J&K e-Services / ServicePlus","Government certificates and citizen service applications; check service eligibility.","https://serviceonline.gov.in/","jk"],
+["J&K","J&K Scholarship / PM-USP SSS","Special Scholarship Scheme for Jammu, Kashmir and Ladakh; verify current NSP listing.","https://scholarships.gov.in/","jk"],
+["School","NCERT Textbooks (Classes I–XII)","Official textbook catalogue and chapter/book PDF downloads. Copyright applies; link to source, do not rehost.","https://ncert.nic.in/textbook.php","school"],
+["School","ePathshala","NCERT digital textbooks and learning resources in multiple languages.","https://epathshala.nic.in/","school"],
+["School","DIKSHA","School learning content, QR-linked textbooks and teacher/student resources.","https://diksha.gov.in/","school"],
+["School","CBSE Academic","Curriculum, sample question papers, competency resources and circulars.","https://cbseacademic.nic.in/","school"],
+["School","CBSE Main Portal","Examination notices, results, affiliation and student services.","https://www.cbse.gov.in/","school"],
+["School","NIOS","Open schooling admissions, study material, examination and learner services.","https://nios.ac.in/","school"],
+["School","NCERT Exemplar Problems","Additional subject practice and problem-solving resources from NCERT publications.","https://ncert.nic.in/exemplar-problems.php","school"],
+["Exams","National Testing Agency (NTA)","Official entrance examination notices, information bulletins, application links and results.","https://nta.ac.in/","exams"],
+["Exams","UPSC","Civil Services and other Union recruitment examination notifications, syllabus and previous papers.","https://upsc.gov.in/","exams"],
+["Exams","SSC","CGL, CHSL, MTS, GD, CPO, Selection Post notices, calendars and results.","https://ssc.gov.in/","exams"],
+["Exams","IBPS","Banking recruitment notifications, calendars, application and results.","https://www.ibps.in/","exams"],
+["Exams","Railway Recruitment Boards","Railway recruitment notices and candidate portals; use the RRB site linked by the relevant notice.","https://www.rrbcdg.gov.in/","exams"],
+["Exams","National Testing Service / UGC NET","UGC NET and national eligibility examination information.","https://ugcnet.nta.ac.in/","exams"],
+["Exams","JEE Main","NTA's official engineering entrance examination portal.","https://jeemain.nta.nic.in/","exams"],
+["Exams","NEET UG","NTA's official medical entrance examination portal.","https://neet.nta.nic.in/","exams"],
+["Exams","CUET UG","NTA's official common university entrance examination portal.","https://cuet.nta.nic.in/","exams"],
+["Exams","CUET PG","NTA's postgraduate entrance examination portal.","https://exams.nta.ac.in/CUET-PG/","exams"],
+["Scholarships","National Scholarship Portal (NSP)","Central and state scholarship applications, scheme specifications, eligibility and status.","https://scholarships.gov.in/","scholarships"],
+["Scholarships","NSP — All scholarship schemes","Browse scheme-specific eligibility, application windows and verification dates.","https://scholarships.gov.in/All-Scholarships","scholarships"],
+["Scholarships","UGC Student Corner","UGC fellowships, scholarships, student portals and helplines.","https://www.ugc.gov.in/Home/student_Corner","scholarships"],
+["Scholarships","AICTE Scholarships","AICTE scholarship schemes and technical education student support.","https://www.aicte-india.org/schemes/students-development-schemes","scholarships"],
+["Scholarships","Buddy4Study","Third-party scholarship discovery platform; independently verify every scheme with its issuer.","https://www.buddy4study.com/","scholarships"],
+["College","University Grants Commission (UGC)","Higher education regulations, recognised institutions, student notices and quality frameworks.","https://www.ugc.gov.in/","college"],
+["College","AISHE","All India Survey on Higher Education datasets and reports.","https://aishe.gov.in/","college"],
+["College","Academic Bank of Credits","ABC resources, APAAR student guides, credit mobility and manuals.","https://abc.digilocker.gov.in/","college"],
+["College","DigiLocker","Access verified academic documents and government-issued records.","https://www.digilocker.gov.in/","college"],
+["College","National Academic Depository","Academic awards and institutional verification information.","https://nad.gov.in/","college"],
+["College","AICTE","Technical education approvals, institutions, policies and student schemes.","https://www.aicte-india.org/","college"],
+["College","AISHE / Institution search","Use official UGC and AICTE portals to verify institutional recognition and approval.","https://www.ugc.gov.in/","college"],
+["Learning","SWAYAM","Free-to-learn online courses from Indian institutions; certificates may have examination fees.","https://swayam.gov.in/","learning"],
+["Learning","SWAYAM Plus","Industry-linked courses, skills and internship opportunities; some courses may be paid.","https://swayamplus.education.gov.in/","learning"],
+["Learning","NPTEL","IIT/IISc courses, lecture videos, assignments and optional certification examinations.","https://nptel.ac.in/","learning"],
+["Learning","Khan Academy","Free lessons and practice in mathematics, science, computing and more.","https://www.khanacademy.org/","learning"],
+["Learning","MIT OpenCourseWare","Open course materials from MIT; not all courses provide credit or certificates.","https://ocw.mit.edu/","learning"],
+["Learning","OpenStax","Openly licensed textbooks for selected school and college subjects.","https://openstax.org/","learning"],
+["Learning","Project Gutenberg","Public-domain ebooks; check jurisdiction and edition status.","https://www.gutenberg.org/","learning"],
+["Learning","National Digital Library of India","Search academic, cultural, educational and research resources across providers.","https://ndl.iitkgp.ac.in/","learning"],
+["Career","National Career Service (NCS)","Government career services, job search, counselling, job fairs and skills resources.","https://ncs.gov.in/","career"],
+["Career","AICTE National Internship Portal","Government internship discovery and applications for students.","https://internship.aicte-india.org/","career"],
+["Career","AICTE Career Portal","Jobs, internships, resume building and interview preparation resources.","https://student-career-portal.aicte-india.org/","career"],
+["Career","Apprenticeship India","Official apprenticeship candidate registration, vacancies and contract tracking.","https://www.apprenticeshipindia.gov.in/","career"],
+["Career","Skill India Digital Hub","Government-linked skilling, courses and credentials.","https://www.skillindiadigital.gov.in/","career"],
+["Career","Employment News","Government employment newspaper and vacancy information.","https://employmentnews.gov.in/","career"],
+["Research","Google Scholar","Discover scholarly literature; verify publisher, peer-review status and access rights.","https://scholar.google.com/","research"],
+["Research","DOAJ","Directory of Open Access Journals; check journal-level quality and indexing claims.","https://doaj.org/","research"],
+["Research","arXiv","Preprints in physics, mathematics, computer science and related disciplines; not all are peer reviewed.","https://arxiv.org/","research"],
+["Research","PubMed","Biomedical and life-science literature search from the US National Library of Medicine.","https://pubmed.ncbi.nlm.nih.gov/","research"],
+["Research","Crossref","Search DOI metadata and bibliographic records.","https://search.crossref.org/","research"],
+["Tools","Photopea — editor & background removal","Browser-based image editor with background removal, layers, cropping and export.","https://www.photopea.com/","tools"],
+["Tools","iLovePDF","PDF merge, split, compress, convert and other online document operations.","https://www.ilovepdf.com/","tools"],
+["Tools","PDF24 Tools","PDF utilities, including compression, conversion, merging and page operations.","https://tools.pdf24.org/en/","tools"],
+["Tools","Adobe Acrobat Online","PDF editing, conversion, compression and document workflows.","https://www.adobe.com/acrobat/online.html","tools"],
+["Tools","Canva","Design presentations, posters, CVs and educational graphics; free and paid features vary.","https://www.canva.com/","tools"],
+["Tools","LanguageTool","Grammar and spelling assistance; verify academic claims and citations independently.","https://languagetool.org/","tools"],
+["Tools","Zotero","Reference management, citation organisation and research library software.","https://www.zotero.org/","tools"],
+["Tools","Overleaf","Collaborative LaTeX editor for technical reports, equations and academic papers.","https://www.overleaf.com/","tools"],
+["Student support","UGC Anti-Ragging","Official anti-ragging resources, complaint process and student guidance.","https://www.antiragging.in/","safety"],
+["Student support","UGC e-Samadhan","Student and stakeholder grievance redressal portal.","https://samadhaan.ugc.ac.in/","safety"],
+["Student support","National Cyber Crime Reporting Portal","Report cybercrime and online financial fraud; helpline 1930 for financial cyber fraud.","https://cybercrime.gov.in/","safety"],
+["Student support","India.gov.in","Government services, policies, schemes and official public information.","https://www.india.gov.in/","safety"],
+["Student support","Tele-MANAS","Government mental health support helpline information; seek emergency help where needed.","https://telemanas.mohfw.gov.in/","safety"]
+];
+let category="all";
+const grid=document.getElementById("vaultGrid"),search=document.getElementById("vaultSearch");
+function draw(){
+ const q=(search.value||"").toLowerCase().trim();
+ const rows=resources.filter(r=>(category==="all"||r[4]===category)&&(r.join(" ").toLowerCase().includes(q)));
+ grid.innerHTML=rows.length?rows.map(r=>'<article class="vault-card"><div class="vtag">'+r[0]+'</div><h3>'+r[1]+'</h3><p>'+r[2]+'</p><a href="'+r[3]+'" target="_blank" rel="noopener noreferrer">Open official / provider site ↗</a></article>').join(""):'<div class="vault-empty">No resources match this search. Try another keyword or category.</div>';
+}
+document.getElementById("vaultTabs").addEventListener("click",e=>{const b=e.target.closest("[data-vcat]");if(!b)return;category=b.dataset.vcat;document.querySelectorAll("[data-vcat]").forEach(x=>x.classList.toggle("active",x===b));draw()});
+search.addEventListener("input",draw);draw();
+const input=document.getElementById("photoInput"),result=document.getElementById("photoResult"),quality=document.getElementById("photoQuality");
+quality.addEventListener("input",()=>document.getElementById("photoQualityLabel").textContent=quality.value+"%");
+document.getElementById("compressPhoto").addEventListener("click",()=>{
+ const file=input.files&&input.files[0];if(!file){result.textContent="Select an image first.";return}
+ if(!file.type.startsWith("image/")){result.textContent="The selected file is not a supported image.";return}
+ if(file.size>30*1024*1024){result.textContent="Please select an image smaller than 30 MB.";return}
+ result.textContent="Processing image locally…";
+ const url=URL.createObjectURL(file),img=new Image();
+ img.onload=()=>{
+  const max=Math.max(100,Math.min(6000,Number(document.getElementById("photoWidth").value)||1600));
+  const scale=Math.min(1,max/img.naturalWidth),w=Math.round(img.naturalWidth*scale),h=Math.round(img.naturalHeight*scale);
+  const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
+  const ctx=canvas.getContext("2d");const type=document.getElementById("photoFormat").value;
+  if(type==="image/jpeg"){ctx.fillStyle="#ffffff";ctx.fillRect(0,0,w,h)}
+  ctx.drawImage(img,0,0,w,h);
+  canvas.toBlob(blob=>{
+   URL.revokeObjectURL(url);
+   if(!blob){result.textContent="This browser could not encode the selected format.";return}
+   const out=URL.createObjectURL(blob),a=document.createElement("a"),ext=type==="image/jpeg"?"jpg":type==="image/png"?"png":"webp";
+   a.href=out;a.download=(file.name.replace(/\.[^.]+$/,"")||"studentone-image")+"-compressed."+ext;a.textContent="Download compressed image";a.className="vault-action";result.innerHTML="";
+   const p=document.createElement("p");p.textContent="Original: "+(file.size/1024).toFixed(1)+" KB · Output: "+(blob.size/1024).toFixed(1)+" KB · "+w+" × "+h+" px";
+   result.append(p,a);
+   setTimeout(()=>URL.revokeObjectURL(out),60000);
+  },type,Number(quality.value)/100);
+ };
+ img.onerror=()=>{URL.revokeObjectURL(url);result.textContent="The image could not be decoded by this browser."};
+ img.src=url;
+});
+})();
 </script>
 </body></html>
