@@ -36,7 +36,7 @@ class Anchors(HTMLParser):
             self.parts.append(data)
     def handle_endtag(self, tag):
         if tag.lower() == "a" and self.href is not None:
-            title = re.sub(r"\\s+", " ", " ".join(self.parts)).strip()
+            title = re.sub(r"\s+", " ", " ".join(self.parts)).strip()
             if title and self.href:
                 self.items.append((title, self.href))
             self.href, self.parts = None, []
@@ -48,8 +48,8 @@ def get(url, limit=8_000_000):
 
 def extract_date(text):
     patterns = [
-        r"\\b(\\d{1,2})[./-](\\d{1,2})[./-](20\\d{2})\\b",
-        r"\\b(20\\d{2})-(\\d{2})-(\\d{2})\\b",
+        r"\b(\d{1,2})[./-](\d{1,2})[./-](20\d{2})\b",
+        r"\b(20\d{2})-(\d{2})-(\d{2})\b",
     ]
     for p in patterns:
         m = re.search(p, text)
@@ -78,7 +78,7 @@ def pdf_text(url):
         for page in reader.pages[:3]:
             txt=(page.extract_text() or "").strip()
             if txt: pages.append(txt)
-        raw=re.sub(r"\\s+"," "," ".join(pages))
+        raw=re.sub(r"\s+"," "," ".join(pages))
         return raw[:2200]
     except Exception:
         return ""
@@ -118,7 +118,7 @@ def main():
         except Exception as exc:
             print("Source skipped:",page,str(exc)[:180])
     items=sorted(found.values(),key=lambda x:x.get("sortDate") or "",reverse=True)[:70]
-    Path("auto_updates.json").write_text(json.dumps(items,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    Path("auto_updates.json").write_text(json.dumps(items,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("Wrote",len(items),"official updates")
 
 if __name__=="__main__":
