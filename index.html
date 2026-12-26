@@ -200,6 +200,27 @@ input,select,textarea{background:#0a1225;border-color:#344365}
 .gk-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);gap:14px}.gk-news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gk-news .card{margin:0}.gk-news .card h3{font-size:16px}.gk-kicker{font-size:10px;font-weight:850;letter-spacing:1.4px;text-transform:uppercase;color:#75dfd0}.gk-fact{padding:13px;border:1px solid #ffffff18;border-radius:14px;background:#ffffff06;margin:8px 0}.gk-fact b{display:block;color:#c3baff;margin-bottom:4px}.gk-option{display:block;width:100%;text-align:left;padding:11px 12px;margin:7px 0;border-radius:12px;border:1px solid #ffffff20;background:#0b1428;color:var(--ink)}.gk-option.correct{border-color:#50d9ae;background:#103b36}.gk-option.wrong{border-color:#ff8c8c;background:#421f32}
 @media(max-width:760px){.gk-layout{grid-template-columns:1fr}.gk-news{grid-template-columns:1fr}.directory-card{grid-template-columns:1fr}.directory-actions{flex-direction:row}.directory-actions a{flex:1}.bot button{flex-basis:66px}}
 
+
+:root[data-theme="light"]{--bg:#f4f7ff;--card:#fff;--ink:#17213b;--mut:#65728a;--line:#dfe6f2;--pri:#5c55d9;--sky:#edf0ff;--ok:#07845e;--warn:#a65d0b;color-scheme:light}
+:root[data-theme="light"] body{background:radial-gradient(ellipse at 8% 4%,#d8d0ff 0,transparent 30%),radial-gradient(ellipse at 90% 5%,#c9f4ed 0,transparent 27%),linear-gradient(145deg,#f8faff,#edf2ff)}
+:root[data-theme="light"] .top{background:#ffffffdc;border-bottom-color:#dce3f1;color:#17213b}
+:root[data-theme="light"] .brand small{color:#66748e}
+:root[data-theme="light"] .mark{color:#17213b}
+:root[data-theme="light"] .hero{background:radial-gradient(circle at 82% 16%,#a58bff55,transparent 24%),radial-gradient(circle at 78% 100%,#24d7c044,transparent 32%),linear-gradient(125deg,#19284e,#334e91 58%,#5266bd);color:#fff}
+:root[data-theme="light"] .card,:root[data-theme="light"] .stat{background:linear-gradient(145deg,#fff,#f6f8ff);border-color:#dce4f2;color:#17213b}
+:root[data-theme="light"] .stat b{color:#5d54d8}
+:root[data-theme="light"] .directory-card{background:linear-gradient(145deg,#fff,#f6f8ff);border-color:#dce4f2}
+:root[data-theme="light"] .directory-meta span{background:#ecebff;color:#5148bc}
+:root[data-theme="light"] input,:root[data-theme="light"] select,:root[data-theme="light"] textarea{background:#fff;border-color:#d6deed;color:#17213b}
+:root[data-theme="light"] .chip{background:#fff;border-color:#d6deed;color:#596780}
+:root[data-theme="light"] .chip.on{background:#5d54d8;color:#fff}
+:root[data-theme="light"] .bot{background:#ffffffed;border-top-color:#dce3f1}
+:root[data-theme="light"] .bot button{color:#65728a}
+:root[data-theme="light"] .bot button.on{color:#5148bc;background:#eeecff}
+:root[data-theme="light"] .gk-fact{background:#f6f7ff;border-color:#dfe4f1;color:#273450}
+:root[data-theme="light"] .gk-option{background:#fff;border-color:#d7deed;color:#17213b}
+:root[data-theme="light"] .notice-banner{background:#f0f2ff;color:#293653;border-color:#dce2f3}
+
 </style></head>
 <body>
 <header class="top"><div class="brand"><div class="mark">S1</div><div><b>StudentOne</b><small>Learn · Prepare · Progress</small></div></div><div class="clock"><span class="live"><i></i>LIVE</span><b id="clk">--:--</b><small id="dt"></small></div><button class="account-top" data-tab="account" aria-label="Student account">◉ <span id="accountLabel">Sign in</span></button></header>
