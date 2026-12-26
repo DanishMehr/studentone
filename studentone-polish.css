@@ -68,3 +68,43 @@ input:focus,select:focus,textarea:focus{outline:3px solid #a18aff55!important;bo
 @media(min-width:850px){.bot{position:sticky!important;top:0;bottom:auto!important;z-index:8;justify-content:center!important;gap:8px!important;padding:10px!important}.bot button{flex:0 1 112px!important;max-width:140px!important}.bot button.on{background:#ffffff20!important}}
 @media(max-width:600px){main{padding:16px 13px 28px}.hero{border-radius:24px}.hero h1{font-size:34px;letter-spacing:-1.4px}.top{padding-left:13px;padding-right:13px}.stage-pills{overflow-x:auto;display:flex;gap:5px}.stage-pill{white-space:nowrap;flex:0 0 auto}.bot{gap:1px!important;padding-left:4px!important;padding-right:4px!important}.bot button{min-width:62px!important;flex-basis:62px!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+
+
+/* StudentOne premium interface system — learning studio refresh */
+:root{--bg:#f5f7fb;--card:#fff;--ink:#111b32;--mut:#68758b;--line:#e6eaf1;--pri:#5b5ce2;--navy:#10172b;--sky:#f0f0ff;--ok:#087e65}
+body{background:linear-gradient(180deg,#f7f8ff 0,#f4f6fb 42%,#f7f8fc 100%);color:var(--ink);letter-spacing:-.01em}
+.top{background:rgba(15,23,42,.96);backdrop-filter:blur(18px);border-bottom:1px solid #ffffff18}
+.mark{background:linear-gradient(145deg,#fff 0%,#dfe3ff 100%);color:#3435a8;border-radius:14px;font-size:15px}
+.brand b{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.5px}
+main{max-width:1120px;padding:22px 18px 34px}
+.hero{background:radial-gradient(circle at 85% 15%,#7778ff 0,transparent 28%),linear-gradient(125deg,#10172b 0%,#20275a 52%,#4c4fca 100%);border:1px solid #ffffff1c;border-radius:28px;padding:clamp(22px,4vw,38px);box-shadow:0 22px 60px #252a6824}
+.hero h1{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:clamp(29px,5vw,46px);line-height:1.08;letter-spacing:-1.8px;max-width:760px}
+.hero p{max-width:680px;line-height:1.65}
+.card,.stat{border:1px solid #e8ebf3;border-radius:20px;box-shadow:0 8px 30px #1c28520a}
+.card{padding:19px;margin-bottom:14px}
+h2{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.65px;font-size:21px}
+.card h3{font-family:"Plus Jakarta Sans",Inter,sans-serif}
+input,select,textarea{background:#fbfcff;border:1px solid #dfe4ef;border-radius:13px;min-height:46px;padding:12px 13px;outline:none;transition:border-color .18s,box-shadow .18s}
+input:focus,select:focus,textarea:focus{border-color:#7778ee;box-shadow:0 0 0 4px #7778ee18}
+.btn{background:linear-gradient(135deg,#5558db,#7474f4);box-shadow:0 7px 18px #5659dc26;border-radius:13px;min-height:46px;padding:12px 17px}
+.btn.o{background:#fff;color:#4d50c8;border:1px solid #d9dcfb;box-shadow:none}
+.chip{border-radius:13px;background:#fff;border-color:#e2e6f0;color:#4d5870}
+.chip.on,.stage-pill.active{background:#5558db;color:#fff;border-color:#5558db}
+.stage-wrap{background:#fff;border-bottom:1px solid #e8ebf2}
+.stage-pills{max-width:1120px;margin:auto;padding:10px 16px}
+.stage-pill{border-radius:12px;padding:9px 14px;font-weight:750}
+.bot{background:rgba(255,255,255,.96);backdrop-filter:blur(18px);border-top:1px solid #e5e8f0;box-shadow:0 -10px 35px #17204412;padding-top:8px}
+.bot button{font-weight:750}
+.bot button.on{color:#5558db}
+.learning-launcher{position:relative;overflow:hidden;background:linear-gradient(135deg,#171d3a 0%,#292c70 62%,#5658d8 100%);color:#fff;border:1px solid #ffffff20;box-shadow:0 18px 48px #292c7026;padding:clamp(20px,4vw,30px)}
+.learning-launcher:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff20;border-radius:50%;right:-65px;top:-90px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05;pointer-events:none}
+.learning-launcher h2{font-size:clamp(23px,4vw,30px);margin:8px 0;color:#fff}
+.learning-launcher .note,.learning-launcher .learning-hint{color:#d6d9ff;line-height:1.6}
+.learning-launcher label{color:#e4e6ff}
+.learning-launcher input,.learning-launcher select{background:#ffffff;color:#17203c;border-color:#ffffff70}
+.learning-kicker{font-size:10px;letter-spacing:1.8px;font-weight:900;color:#bfc3ff}
+.learning-submit{background:#fff;color:#3337a8;box-shadow:none;margin-top:15px}
+.learning-submit:disabled{opacity:.65}
+.learning-hint{font-size:12px;margin:12px 0 0}
+@media(min-width:760px){.learning-launcher .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){main{padding:14px 12px 28px}.hero{border-radius:22px;padding:22px 18px}.card{padding:15px;border-radius:17px}.stage-pills{padding-left:12px;padding-right:12px}.bot button{min-width:62px}.learning-launcher{padding:20px 16px}}
