@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StudentOne — Student Success Platform</title>
+<meta name="description" content="Free student app for India: exam and scholarship news, deadline countdowns, focus timer, study planner, flashcards and a scholarship finder. Includes J&K exam links.">
+<meta name="theme-color" content="#0f172a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<meta property="og:title" content="StudentOne — Student Success Platform">
+<meta property="og:description" content="Free student app for India: exam and scholarship news, deadline countdowns, focus timer, study planner, flashcards and a scholarship finder. Includes J&K exam links.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23123b72'/%3E%3Crect x='96' y='96' width='320' height='320' rx='72' fill='white'/%3E%3Ctext x='256' y='300' text-anchor='middle' font-family='Arial' font-weight='900' font-size='170' fill='%23123b72'%3ES1%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#14213d;--mut:#5b6b82;--line:#e1e7f0;--pri:#1d5fbf;--navy:#123b72;--sky:#e8f1ff;--ok:#0a8a5f;--warn:#b45309;--bad:#c92a2a;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1322;--card:#16213a;--ink:#e8eefc;--mut:#9db0cf;--line:#26344f;--pri:#6aa6ff;--navy:#0a1a36;--sky:#1b2c4d;--ok:#35c28f;--warn:#f0a43c;--bad:#ff7b7b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1322;--card:#16213a;--ink:#e8eefc;--mut:#9db0cf;--line:#26344f;--pri:#6aa6ff;--navy:#0a1a36;--sky:#1b2c4d;--ok:#35c28f;--warn:#f0a43c;--bad:#ff7b7b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:10}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}a{color:var(--pri);font-weight:650;text-decoration:none}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 16px}
+.brand{display:flex;align-items:center;gap:10px}.mark{width:38px;height:38px;border-radius:11px;background:#fff;color:#123b72;display:grid;place-items:center;font-weight:900}.brand b{display:block;font-size:17px;line-height:1.1}.brand small{color:#bcd3f5;font-size:11px}
+.clock{text-align:right;font-variant-numeric:tabular-nums}.clock b{font-size:17px;display:block;line-height:1.1}.clock small{color:#bcd3f5;font-size:11px}
+.live{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;letter-spacing:1px;color:#a8f0cd}.live i{width:7px;height:7px;border-radius:50%;background:#3ad69a;animation:none}@keyframes pulse{50%{opacity:.25}}
+.ticker{background:var(--sky);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;font-size:12.5px;color:var(--ink)}.track{display:inline-block;padding:8px 0;animation:tk 70s linear infinite}.track span{margin:0 22px}.track span::before{content:"●";color:var(--pri);margin-right:8px;font-size:8px;vertical-align:middle}@keyframes tk{to{transform:translateX(-50%)}}
+main{max-width:860px;margin:0 auto;padding:14px 14px 0}
+.hero{background:linear-gradient(135deg,#123b72,#2a72d6);color:#fff;border-radius:20px;padding:20px;position:relative;overflow:hidden}.hero h1{margin:2px 0 4px;font-size:24px;line-height:1.15}.hero p{margin:0;color:#d6e6ff;font-size:13px}
+.cd{display:flex;align-items:center;gap:14px;margin-top:16px;background:#ffffff1f;border:1px solid #ffffff40;border-radius:14px;padding:12px}.cd .n{font-size:40px;font-weight:900;line-height:1;min-width:64px;text-align:center}.cd small{display:block;color:#cfe2ff;font-size:11px}.cd b{font-size:14px;line-height:1.25;display:block}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}.stat b{display:block;font-size:22px;color:var(--pri)}.stat small{color:var(--mut);font-size:11px}
+h2{font-size:19px;margin:20px 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}h2 button{font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:10px}.card h3{margin:6px 0 4px;font-size:15.5px;line-height:1.3}.card p{margin:3px 0;color:var(--mut);font-size:13px}.meta{font-size:11.5px;color:var(--mut)}
+.tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:var(--sky);color:var(--pri);margin-right:5px}.tag.l{background:#ffe3e3;color:#c92a2a}
+.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:650;white-space:nowrap;color:var(--mut)}.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn{border:0;border-radius:11px;background:var(--pri);color:#fff;padding:11px 16px;font-weight:700;font-size:13.5px;min-height:44px}.btn.o{background:transparent;color:var(--pri);border:1px solid var(--pri)}.btn.g{background:var(--ok)}.btn:disabled{opacity:.55}
+.row{display:flex;gap:8px;flex-wrap:wrap}.dl{display:flex;gap:12px;align-items:center}.dl .d{min-width:58px;text-align:center;border-radius:12px;padding:8px 4px;background:var(--sky)}.dl .d b{font-size:22px;display:block;line-height:1}.dl .d small{font-size:10px;color:var(--mut)}.dl .d.u{background:#ffe9d6;color:#9a4a00}.dl .d.x{opacity:.55}.dl .t{flex:1;min-width:0}.star{background:none;border:0;font-size:22px;color:var(--mut)}.star.on{color:#f59f00}
+label{display:block;font-size:12px;font-weight:700;margin:10px 0 5px}input,select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:11px}
+.timer{display:grid;place-items:center;padding:6px 0}.ring{--p:0deg;width:170px;height:170px;border-radius:50%;background:conic-gradient(var(--pri) var(--p),var(--line) 0);display:grid;place-items:center}.ring div{width:142px;height:142px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center}.ring b{font-size:34px;font-variant-numeric:tabular-nums;display:block;line-height:1}.ring small{color:var(--mut);font-weight:700;letter-spacing:1px;font-size:11px}
+.bar{height:9px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s}
+.out{white-space:pre-wrap;font-size:14px;line-height:1.6}.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;margin:6px 0}.opt.ok{border-color:var(--ok);background:#0a8a5f22}.opt.no{border-color:var(--bad);background:#c92a2a22}
+nav.bot{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}.bot button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10.5px;font-weight:700;color:var(--mut);padding:4px 0;min-height:48px}.bot button span{font-size:20px}.bot button.on{color:var(--pri)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:#142b49;color:#fff;padding:10px 15px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:20;max-width:90%}.toast.show{opacity:1;transform:translate(-50%,0)}
+.note{font-size:11.5px;color:var(--mut);margin:6px 0 12px}
+.credit{text-align:center;color:var(--mut);font-size:12.5px;padding:18px 14px 4px}.credit b{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.track,.live i{animation:none}.track{white-space:normal}}
+@media(min-width:700px){.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}}
+
+/* StudentOne 2027 modules */
+.bot{overflow-x:auto;justify-content:flex-start}.bot button{flex:0 0 64px;min-width:64px}
+.searchbox{margin:8px 0 12px}.source{font-size:11px;color:var(--mut);margin-top:7px}.verified{display:inline-block;border:1px solid var(--ok);color:var(--ok);border-radius:99px;padding:2px 7px;font-size:10px;font-weight:800}
+
+/* StudentOne visual refresh — 26 Dec 2026 */
+:root{--bg:#f4f7fc;--card:#fff;--ink:#14233f;--mut:#65748b;--line:#e5eaf2;--pri:#315ee8;--navy:#101f42;--sky:#edf2ff;--ok:#07845e;--warn:#b96a13}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 90% -10%,#dfe9ff 0,transparent 38%),var(--bg)}
+.top{background:#101f42;padding:12px max(16px,calc((100vw - 1040px)/2));box-shadow:0 8px 30px #10244b24}
+.mark{border-radius:13px;background:linear-gradient(135deg,#fff,#dce7ff);box-shadow:0 5px 18px #0002}
+main{max-width:1040px;padding:18px 16px 28px}
+.hero{border-radius:26px;padding:25px;background:linear-gradient(120deg,#111f43 0%,#1d3e86 55%,#426bf0 100%);box-shadow:0 18px 45px #172c6428}
+.hero h1{font-size:clamp(26px,5vw,38px);letter-spacing:-1.2px;max-width:640px;margin:9px 0}
+.hero p{font-size:14px}
+.hero .eyebrow{font-size:11px;letter-spacing:1.5px;font-weight:850;color:#a9c5ff;text-transform:uppercase}
+.hero .hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.hero .hero-actions button{border:1px solid #ffffff50;border-radius:12px;background:#ffffff17;color:white;padding:10px 14px;font-weight:750}
+.hero .hero-actions button:first-child{background:white;color:#17336d}
+.grid3{gap:10px;margin:14px 0}
+.stat{border-radius:17px;padding:14px;box-shadow:0 5px 20px #172c6408}
+.stat b{font-size:25px}
+h2{font-size:20px;letter-spacing:-.35px;margin:23px 0 12px}
+.card{border-radius:18px;padding:16px;margin-bottom:11px;box-shadow:0 5px 22px #172c6408}
+.card h3{font-size:16px;letter-spacing:-.2px}
+.tag{letter-spacing:.4px}
+.btn{border-radius:12px}
+.chips{scrollbar-width:none}
+.chip{padding:8px 14px;border-radius:12px}
+.bot{background:#fff;box-shadow:0 -8px 28px #14264b10;border-top:1px solid #e8edf5;justify-content:space-around}
+.bot button{flex:1 0 64px;max-width:110px;font-size:10px}
+.bot button span{font-size:19px}
+.update-hero{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.update-count{background:#ffffff18;border:1px solid #ffffff35;border-radius:14px;padding:10px 13px;color:white;min-width:116px}
+.update-count b{font-size:24px;display:block;line-height:1.1}
+.update-card{position:relative;overflow:hidden;border:1px solid var(--line)}
+.update-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--pri)}
+.update-card.urgent:before{background:#e28b28}
+.update-card .update-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.update-card .update-date{font-size:11px;color:var(--mut);font-weight:700}
+.update-card .update-summary{font-size:13px;line-height:1.55;color:var(--mut);margin:7px 0}
+.update-card details{margin-top:10px;border-top:1px solid var(--line);padding-top:9px}
+.update-card summary{font-size:12px;font-weight:800;color:var(--pri);cursor:pointer}
+.update-card .detail-body{font-size:12.5px;line-height:1.6;color:var(--ink);padding-top:8px}
+.update-card .detail-body ul{padding-left:18px;margin:6px 0}
+.update-card .source-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px}
+.source-row a{font-size:12px}
+.pill-open{background:#e3f7ef;color:#08744f}
+.pill-new{background:#e9efff;color:#315ee8}
+.pill-schedule{background:#fff1df;color:#9b5a0a}
+.notice-banner{padding:12px 14px;border-radius:14px;background:var(--sky);color:var(--ink);font-size:12px;line-height:1.5;margin:10px 0}
+.feed-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.feed-tools .chip{flex:0 0 auto}
+.empty-state{padding:24px;text-align:center;color:var(--mut)}
+#v-home .card{margin-bottom:10px}
+@media(min-width:760px){main{padding-top:24px}.home-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:14px;align-items:start}.home-grid>div{min-width:0}}
+
+
+/* StudentOne Aurora UI — modern responsive design */
+:root{--bg:#080d1b;--card:#111a2e;--ink:#edf3ff;--mut:#9aa9c4;--line:#26334d;--pri:#8b7cff;--navy:#090f20;--sky:#1a2440;--ok:#46d6a2;--warn:#ffbd69;color-scheme:dark}
+body{background:radial-gradient(ellipse at 12% 0%,#34256b66 0,transparent 32%),radial-gradient(ellipse at 94% 16%,#155a7650 0,transparent 28%),linear-gradient(160deg,#080d1b,#0b1224 55%,#0a1020);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.01em}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;background-image:radial-gradient(#9aa9c4 0.55px,transparent .55px);background-size:23px 23px}
+.top{background:#0b1224dd;backdrop-filter:blur(20px);border-bottom:1px solid #ffffff12;padding:12px max(16px,calc((100vw - 1180px)/2));box-shadow:0 10px 40px #0003}
+.mark{background:linear-gradient(135deg,#a69aff,#57d9cb);color:#0b1224;border-radius:14px;box-shadow:0 0 24px #8b7cff55}
+.brand b{font-size:18px;letter-spacing:-.5px}.brand small{color:#aebbe0}
+.clock{display:none}.account-top{display:inline-flex;align-items:center;gap:7px;border:1px solid #ffffff28;background:#ffffff0c;color:#eef2ff;border-radius:13px;padding:9px 12px;font-weight:750;font-size:12px}
+.ticker{background:#111a2eaa;border-color:#ffffff12;color:#dbe5ff}.track span::before{color:#53ddc1}
+main{max-width:1180px;padding:24px 18px 34px}
+.hero{min-height:290px;border:1px solid #ffffff20;border-radius:30px;padding:clamp(22px,4vw,42px);background:radial-gradient(circle at 84% 20%,#6f5bff88,transparent 25%),radial-gradient(circle at 74% 100%,#16b8b080,transparent 30%),linear-gradient(125deg,#121d3b,#1b2850 52%,#29356d);box-shadow:0 28px 80px #0005}
+.hero:after{content:"";position:absolute;width:280px;height:280px;right:-70px;top:-95px;border:1px solid #ffffff28;border-radius:50%;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05;pointer-events:none}
+.hero h1{font-size:clamp(30px,5vw,54px);line-height:1.03;letter-spacing:-2.3px;max-width:720px;margin:12px 0}.hero p{font-size:14px;max-width:650px;color:#d3dcf8}
+.hero .eyebrow{color:#8be7dd;letter-spacing:2px}.hero-actions button{border-radius:14px!important;padding:12px 17px!important;transition:transform .2s,background .2s}.hero-actions button:hover{transform:translateY(-2px)}
+.cd{background:#ffffff10;border-color:#ffffff28;border-radius:17px;max-width:460px}
+.grid3{gap:13px;margin:17px 0}.stat{background:linear-gradient(145deg,#151f36,#10182b);border:1px solid #ffffff12;border-radius:20px;padding:18px;text-align:left;box-shadow:0 12px 35px #0002}.stat b{font-size:29px;color:#a99cff}.stat small{font-size:11px;color:#a9b7d1}
+h2{font-size:22px;letter-spacing:-.7px;margin:27px 0 14px}.card{background:linear-gradient(145deg,#141f35ed,#10182bed);border:1px solid #ffffff13;border-radius:21px;padding:18px;box-shadow:0 12px 35px #0002;transition:border-color .2s,transform .2s}.card:hover{border-color:#8b7cff55}
+.card h3{font-size:16px;line-height:1.35}.card p{color:#aab8d0}.meta,.note{color:#92a1bd}
+.tag{background:#27244a;color:#b9afff}.verified{border-color:#36c99a;color:#5de0b3}
+.btn{background:linear-gradient(135deg,#8b7cff,#5f75f5);border-radius:13px;box-shadow:0 8px 22px #6d67ef30;transition:transform .18s,filter .18s}.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}.btn.o{background:#ffffff09;border-color:#ffffff30;color:#d8dfff;box-shadow:none}.btn.g{background:linear-gradient(135deg,#19b88b,#0b8e80)}
+.chip{background:#121c31;border-color:#ffffff18;color:#aab8d0;border-radius:13px}.chip.on{background:#7569ed;border-color:#9a91ff;color:white}
+input,select,textarea{background:#0b1325;border-color:#2b3854;color:#edf3ff;border-radius:13px;padding:13px}input:focus,select:focus,textarea:focus{outline:2px solid #8b7cff77;border-color:#9d91ff}
+.bot{background:#0b1224eF;border-top:1px solid #ffffff16;backdrop-filter:blur(20px);box-shadow:0 -12px 40px #0004;justify-content:flex-start;gap:3px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+.bot button{flex:0 0 69px;min-width:69px;max-width:100px;border-radius:13px;color:#8f9db8;transition:background .2s,color .2s}.bot button.on{color:#c5bcff;background:#8b7cff1b}.bot button span{font-size:18px}
+.update-card:before{background:linear-gradient(#9b8cff,#54d8c5)}.update-card.urgent:before{background:#ffbd69}.update-card details{border-color:#ffffff17}.update-card .detail-body{color:#dce5f7}.notice-banner{background:#18233c;border:1px solid #ffffff14;color:#cbd6ed}
+.update-count{background:#ffffff12;border-color:#ffffff25}.pill-open{background:#123b35;color:#6be0b7}.pill-new{background:#27244a;color:#c3b9ff}.pill-schedule{background:#3c2b1c;color:#ffd08c}
+.out{color:#e6edff}.opt{background:#0c1528;border-color:#2b3854;color:#edf3ff}
+.ring{background:conic-gradient(#9b8cff var(--p),#293650 0)}.ring div{background:#111a2e}
+.toast{background:#e9edff;color:#111a2e;box-shadow:0 12px 35px #0005}
+.credit{color:#8291ae}.credit b{color:#eaf0ff}
+.live{color:#73e8c5}.live i{background:#4be0b3;box-shadow:0 0 12px #4be0b3}
+.account-grid{display:grid;grid-template-columns:1fr;gap:14px}.ai-shell{display:grid;grid-template-columns:1fr;gap:14px}.ai-transcript{min-height:220px;max-height:52vh;overflow:auto;padding:15px;background:#0b1325;border:1px solid #293650;border-radius:17px}.ai-bubble{padding:12px 14px;border-radius:15px;margin:9px 0;white-space:pre-wrap;line-height:1.6;font-size:13px}.ai-bubble.user{background:#29254c;margin-left:10%}.ai-bubble.assistant{background:#17243b;margin-right:7%}.ai-status{font-size:12px;color:#9eadd0}
+@media(min-width:800px){.account-grid{grid-template-columns:1fr 1fr}.ai-shell{grid-template-columns:minmax(0,1.5fr) minmax(240px,.7fr)}}
+@media(max-width:520px){main{padding:15px 12px 26px}.hero{padding:22px 18px;min-height:unset}.hero h1{font-size:34px}.stat{padding:13px}.stat b{font-size:23px}.grid3{gap:7px}.top{padding:10px 12px}.brand small{font-size:10px}.account-top{padding:8px 9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+
+/* StudentOne comprehensive command-centre upgrade */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+:root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--pri:#4f46e5;--ok:#10b981;--warn:#f59e0b;color-scheme:light}
+:root[data-theme="dark"]{--bg:#0f172a;--card:#1e293b;--ink:#f1f5f9;--mut:#94a3b8;--line:#334155;--pri:#818cf8;--ok:#10b981;--warn:#fbbf24;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+h1,h2,h3,.brand b{font-family:"Plus Jakarta Sans",Inter,sans-serif}
+.top{position:sticky;top:0;background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--ink);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.brand small,.clock small{color:var(--mut)}.account-top{color:var(--ink);border-color:var(--line);background:var(--card)}
+.stage-wrap{position:sticky;top:60px;z-index:8;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);padding:9px 14px;border-bottom:1px solid var(--line)}
+.stage-pills{display:flex;gap:7px;max-width:1180px;margin:auto;overflow:auto;scrollbar-width:none}
+.stage-pill{white-space:nowrap;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--mut);padding:8px 14px;font-size:12px;font-weight:700}
+.stage-pill.active{background:var(--pri);color:#fff;border-color:var(--pri)}
+.hero{background:linear-gradient(130deg,#172554,#312e81 58%,#4f46e5);border-radius:22px}
+.hero h1{font-family:"Plus Jakarta Sans",sans-serif}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 12px #0f172a08;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-2px);box-shadow:0 12px 30px #0f172a12}
+.btn{background:var(--pri);box-shadow:none}.verified{color:var(--ok);border-color:var(--ok)}
+.global-search{margin-top:19px;max-width:760px}.global-search label{color:#e0e7ff}.global-search input{background:#fff;color:#0f172a;border:1px solid #c7d2fe;font-size:14px;padding:15px;border-radius:14px}
+.quick-filters{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.quick-filters .chip{background:#ffffff18;color:#fff;border-color:#ffffff35}
+.search-results{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:8px;max-height:280px;overflow:auto}
+.search-result{display:block;padding:10px;border-bottom:1px solid var(--line);color:var(--ink);cursor:pointer}.search-result:last-child{border:0}
+.section-head{display:flex;justify-content:space-between;gap:14px;align-items:end;margin:5px 0 18px}.section-head h1{font-size:clamp(25px,4vw,36px);margin:6px 0}.section-head p{color:var(--mut);margin:0;max-width:680px}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.stack-list{display:grid;gap:8px;margin-top:12px}.chapter-row{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px}.chapter-row input{width:auto}.chapter-row span{flex:1}
+.roadmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.road-step{border:1px solid var(--line);border-radius:13px;padding:13px;background:var(--bg)}.road-step b{display:block;color:var(--pri);margin-bottom:5px}.util-panel{padding:8px 0}.empty-state{color:var(--mut);padding:20px;text-align:center}
+.bot{background:color-mix(in srgb,var(--card) 92%,transparent);border-color:var(--line);backdrop-filter:blur(16px)}
+.notice-banner{border-radius:12px}.update-card{background:var(--card)}
+@media(min-width:900px){.home-grid{grid-template-columns:2fr 1fr}.hero{padding:36px}.stage-wrap{top:62px}}
+@media(max-width:600px){.stage-wrap{top:56px}.stage-pill{padding:7px 11px}.section-head{display:block}.global-search input{font-size:13px}.bot button{flex-basis:65px}}
+
+.home-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;align-items:start}.home-grid>div:first-child{grid-column:span 8;min-width:0}.home-grid>div:last-child{grid-column:span 4;min-width:0}.home-bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:14px}.home-bento>.card{grid-column:span 6;margin:0}.focus-home-main{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0}.focus-home-main>div:first-child{display:flex;flex-direction:column}.focus-home-main b{font-size:38px;letter-spacing:-2px;font-variant-numeric:tabular-nums}.focus-home-main small{color:var(--mut);font-weight:700;letter-spacing:1px}.focus-home-actions{display:flex;gap:7px;flex-wrap:wrap}.ai-quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.ai-quick-grid button{white-space:normal;min-height:48px}@media(max-width:760px){.home-grid>div:first-child,.home-grid>div:last-child,.home-bento>.card{grid-column:1/-1}.home-grid{grid-template-columns:1fr}.home-bento{grid-template-columns:1fr}}
+/* StudentOne 2027 Aurora glass redesign */
+:root{--bg:#080c1a;--card:#111a30;--ink:#f2f5ff;--mut:#a3b0cc;--line:#293653;--pri:#9b8cff;--sky:#202747;--ok:#50d9ae;--warn:#ffc477;color-scheme:dark}
+body{background:radial-gradient(ellipse at 8% 4%,#6747c755 0,transparent 30%),radial-gradient(ellipse at 90% 5%,#0ba9a044 0,transparent 27%),radial-gradient(ellipse at 50% 100%,#263e8050 0,transparent 38%),linear-gradient(145deg,#070b18 0%,#0d1530 48%,#090f20 100%);background-attachment:fixed}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.14;background-image:linear-gradient(#b5c5ff10 1px,transparent 1px),linear-gradient(90deg,#b5c5ff10 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(to bottom,#000,transparent 88%)}
+.top{background:#090f20d9;border-bottom:1px solid #aabaff20;backdrop-filter:blur(22px);box-shadow:0 12px 45px #0005}
+.mark{background:linear-gradient(135deg,#b5aaff,#53e2ce);box-shadow:0 0 32px #8878ff65}
+.hero{background:radial-gradient(circle at 82% 16%,#a58bff66,transparent 24%),radial-gradient(circle at 78% 100%,#24d7c055,transparent 32%),linear-gradient(125deg,#151d3d 0%,#202c59 54%,#303b7b 100%);border:1px solid #ffffff25;box-shadow:0 28px 90px #0006,inset 0 1px #ffffff18}
+.card,.stat{backdrop-filter:blur(14px);background:linear-gradient(145deg,#17223bee,#10182bed);border-color:#aebdff20;box-shadow:0 15px 45px #0003,inset 0 1px #ffffff08}
+.card:hover{transform:translateY(-2px);box-shadow:0 20px 50px #0005;border-color:#9b8cff70}
+.stat{background:linear-gradient(140deg,#1c2947,#111a30)}
+.stat b{color:#b7aaff}
+h1,h2,h3,.brand b{font-family:"Plus Jakarta Sans",Inter,sans-serif}
+.btn{background:linear-gradient(120deg,#9a83ff,#647cf7);color:#fff}
+.btn.o{background:#ffffff0a;border-color:#ffffff35;color:#e1e7ff}
+.chip{background:#141f38;border-color:#ffffff20}
+.chip.on{background:linear-gradient(120deg,#7666e8,#4b82ec)}
+input,select,textarea{background:#0a1225;border-color:#344365}
+.bot{background:#090f20eF;border-top-color:#ffffff20;backdrop-filter:blur(24px)}
+.bot button{flex:0 0 72px;max-width:108px}
+.bot button.on{background:linear-gradient(140deg,#8c7bff26,#50d9ae16);color:#c9c0ff}
+.section-head h1{letter-spacing:-1.3px}
+.directory-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:17px;border:1px solid #aabaff22;border-radius:18px;background:linear-gradient(145deg,#17233ded,#10182bed);margin:10px 0;box-shadow:0 12px 35px #0003}
+.directory-card h3{margin:5px 0}.directory-card p{margin:4px 0;color:var(--mut);font-size:12px}.directory-actions{display:flex;flex-direction:column;gap:7px;min-width:105px}.directory-actions a{text-align:center;padding:9px 11px;border-radius:11px;background:#ffffff0b;border:1px solid #ffffff25;font-size:12px}
+.directory-meta{display:flex;gap:7px;flex-wrap:wrap}.directory-meta span{font-size:10px;padding:4px 8px;border-radius:99px;background:#252747;color:#d6d1ff}
+.gk-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);gap:14px}.gk-news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gk-news .card{margin:0}.gk-news .card h3{font-size:16px}.gk-kicker{font-size:10px;font-weight:850;letter-spacing:1.4px;text-transform:uppercase;color:#75dfd0}.gk-fact{padding:13px;border:1px solid #ffffff18;border-radius:14px;background:#ffffff06;margin:8px 0}.gk-fact b{display:block;color:#c3baff;margin-bottom:4px}.gk-option{display:block;width:100%;text-align:left;padding:11px 12px;margin:7px 0;border-radius:12px;border:1px solid #ffffff20;background:#0b1428;color:var(--ink)}.gk-option.correct{border-color:#50d9ae;background:#103b36}.gk-option.wrong{border-color:#ff8c8c;background:#421f32}
+@media(max-width:760px){.gk-layout{grid-template-columns:1fr}.gk-news{grid-template-columns:1fr}.directory-card{grid-template-columns:1fr}.directory-actions{flex-direction:row}.directory-actions a{flex:1}.bot button{flex-basis:66px}}
+
+
+:root[data-theme="light"]{--bg:#f4f7ff;--card:#fff;--ink:#17213b;--mut:#65728a;--line:#dfe6f2;--pri:#5c55d9;--sky:#edf0ff;--ok:#07845e;--warn:#a65d0b;color-scheme:light}
+:root[data-theme="light"] body{background:radial-gradient(ellipse at 8% 4%,#d8d0ff 0,transparent 30%),radial-gradient(ellipse at 90% 5%,#c9f4ed 0,transparent 27%),linear-gradient(145deg,#f8faff,#edf2ff)}
+:root[data-theme="light"] .top{background:#ffffffdc;border-bottom-color:#dce3f1;color:#17213b}
+:root[data-theme="light"] .brand small{color:#66748e}
+:root[data-theme="light"] .mark{color:#17213b}
+:root[data-theme="light"] .hero{background:radial-gradient(circle at 82% 16%,#a58bff55,transparent 24%),radial-gradient(circle at 78% 100%,#24d7c044,transparent 32%),linear-gradient(125deg,#19284e,#334e91 58%,#5266bd);color:#fff}
+:root[data-theme="light"] .card,:root[data-theme="light"] .stat{background:linear-gradient(145deg,#fff,#f6f8ff);border-color:#dce4f2;color:#17213b}
+:root[data-theme="light"] .stat b{color:#5d54d8}
+:root[data-theme="light"] .directory-card{background:linear-gradient(145deg,#fff,#f6f8ff);border-color:#dce4f2}
+:root[data-theme="light"] .directory-meta span{background:#ecebff;color:#5148bc}
+:root[data-theme="light"] input,:root[data-theme="light"] select,:root[data-theme="light"] textarea{background:#fff;border-color:#d6deed;color:#17213b}
+:root[data-theme="light"] .chip{background:#fff;border-color:#d6deed;color:#596780}
+:root[data-theme="light"] .chip.on{background:#5d54d8;color:#fff}
+:root[data-theme="light"] .bot{background:#ffffffed;border-top-color:#dce3f1}
+:root[data-theme="light"] .bot button{color:#65728a}
+:root[data-theme="light"] .bot button.on{color:#5148bc;background:#eeecff}
+:root[data-theme="light"] .gk-fact{background:#f6f7ff;border-color:#dfe4f1;color:#273450}
+:root[data-theme="light"] .gk-option{background:#fff;border-color:#d7deed;color:#17213b}
+:root[data-theme="light"] .notice-banner{background:#f0f2ff;color:#293653;border-color:#dce2f3}
+
+</style><style>
+/* StudentOne premium visual system — v7 */
+:root{--bg:#f7f7ff;--card:#fff;--ink:#17203d;--mut:#68738d;--line:#e7e6f4;--pri:#6b4eff;--navy:#25145f;--sky:#eeeaff;--ok:#0a9b79;--warn:#b66a13;color-scheme:light}
+:root[data-theme="dark"]{--bg:#0d1022;--card:#171b35;--ink:#f4f1ff;--mut:#b0b3cf;--line:#303455;--pri:#a797ff;--navy:#100d27;--sky:#292347;--ok:#4cdbb2;--warn:#ffd18a;color-scheme:dark}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 7% 4%,#ffe1f1 0,transparent 26%),radial-gradient(ellipse at 93% 11%,#d8f5ff 0,transparent 27%),linear-gradient(135deg,#f8f7ff,#f5fbff 52%,#fff7f1)!important;color:var(--ink);font-family:Inter,"Plus Jakarta Sans",system-ui,sans-serif}
+:root[data-theme="dark"] body{background:radial-gradient(ellipse at 8% 0%,#4a2d7950,transparent 30%),radial-gradient(ellipse at 94% 10%,#0c657050,transparent 26%),linear-gradient(145deg,#0d1022,#11172c 60%,#171226)!important}
+.top{background:linear-gradient(105deg,#26135f,#5734b8 52%,#137e91)!important;border:0;box-shadow:0 10px 35px #34227b30;padding-top:14px;padding-bottom:14px}
+.mark{background:linear-gradient(135deg,#fff,#ffdbf0 55%,#c9fff2)!important;color:#34206f!important;box-shadow:0 5px 18px #10052d45}
+.brand b{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:800;letter-spacing:-.6px}
+.brand small{color:#e3ddff}
+.account-top{border-color:#ffffff45;background:#ffffff1b;color:#fff}
+.ticker{background:linear-gradient(90deg,#fff0f7,#e8faff,#f1edff);border-color:#e6defc;color:#3a315d}
+.track span::before{color:#ef4e9b}
+main{max-width:1200px;padding:26px 20px 42px}
+.hero{isolation:isolate;min-height:unset;border:1px solid #ffffff6b;border-radius:30px;padding:clamp(24px,4vw,44px);background:radial-gradient(circle at 88% 15%,#ffb7ddaa,transparent 22%),radial-gradient(circle at 74% 100%,#4ce4d0a8,transparent 28%),linear-gradient(118deg,#29155f 0%,#5735bd 48%,#168a9c 100%)!important;box-shadow:0 22px 65px #45318c35}
+.hero h1{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:clamp(32px,5.2vw,56px);line-height:1.02;letter-spacing:-2.2px}
+.hero p{color:#f0eaff;max-width:700px}
+.hero .eyebrow{color:#aef8eb;font-weight:850;letter-spacing:2px}
+.hero .hero-actions button{border:1px solid #ffffff66;background:#ffffff1c;color:#fff;border-radius:14px;padding:12px 17px}
+.hero .hero-actions button:first-child{background:#fff;color:#3b267c}
+.cd{background:#ffffff1d;border-color:#ffffff4c;backdrop-filter:blur(10px)}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif}
+h2{font-size:clamp(20px,2vw,25px);letter-spacing:-.7px}
+.card{background:linear-gradient(145deg,#ffffffef,#fffaffef)!important;border:1px solid #e8e2fa!important;border-radius:22px!important;box-shadow:0 12px 34px #392a7610!important;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);border-color:#c8baff!important;box-shadow:0 17px 38px #392a761b!important}
+:root[data-theme="dark"] .card{background:linear-gradient(145deg,#1b2040,#171a32)!important;border-color:#35365a!important}
+:root[data-theme="dark"] .card:hover{border-color:#8574e8!important}
+.stat{background:linear-gradient(140deg,#fff,#f5efff)!important;border:1px solid #e9defe!important;border-radius:20px!important}
+.stat:nth-child(2){background:linear-gradient(140deg,#fff,#e9fbf8)!important}
+.stat:nth-child(3){background:linear-gradient(140deg,#fff,#fff0f6)!important}
+.stat b{color:#704fe8!important}
+:root[data-theme="dark"] .stat{background:linear-gradient(140deg,#1d2342,#262044)!important;border-color:#3a365f!important}
+.btn{background:linear-gradient(110deg,#7049ef,#a14fe0 58%,#ed579f)!important;border:0!important;border-radius:13px!important;box-shadow:0 8px 22px #8754df35!important}
+.btn.o{background:#fff!important;color:#6544c6!important;border:1px solid #cfc3f8!important;box-shadow:none!important}
+.btn.g{background:linear-gradient(110deg,#0eae88,#26b9c2)!important;color:#fff!important}
+:root[data-theme="dark"] .btn.o{background:#211f40!important;color:#d4caff!important;border-color:#5a4e8e!important}
+.chip{border-radius:14px!important;background:#fff!important;border:1px solid #e2dcf7!important;color:#625b7b!important}
+.chip.on{background:linear-gradient(110deg,#6f4ce7,#a54bd6)!important;color:#fff!important;border-color:transparent!important}
+:root[data-theme="dark"] .chip{background:#1a1e38!important;border-color:#34375b!important;color:#c4c4df!important}
+input,select,textarea{border-radius:13px!important;border-color:#ded8f2!important;background:#fff!important;color:#20203d!important}
+:root[data-theme="dark"] input,:root[data-theme="dark"] select,:root[data-theme="dark"] textarea{background:#10162c!important;border-color:#383b60!important;color:#f3f0ff!important}
+input:focus,select:focus,textarea:focus{outline:3px solid #a18aff55!important;border-color:#8767ef!important}
+.bot{background:#24145beF!important;border-top:1px solid #ffffff24!important;box-shadow:0 -10px 35px #25145f25!important}
+.bot button{color:#d0c8f2!important;border-radius:13px}
+.bot button.on{background:linear-gradient(135deg,#ffffff2a,#f06ab72e)!important;color:#fff!important}
+.bot button span{filter:drop-shadow(0 2px 3px #0003)}
+.stage-wrap{background:transparent}
+.stage-pills{background:#fff9;border:1px solid #e8e0fa;border-radius:18px;padding:7px;box-shadow:0 8px 24px #392a7610}
+.stage-pill{border-radius:12px!important}
+.stage-pill.active{background:linear-gradient(110deg,#7049ef,#bd54c8)!important;color:#fff!important}
+.directory-card{background:linear-gradient(135deg,#fff,#fbf8ff);border:1px solid #e5def8;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 8px 22px #392a760d}
+.directory-card:nth-child(4n+2){background:linear-gradient(135deg,#fff,#f0fbff)}
+.directory-card:nth-child(4n+3){background:linear-gradient(135deg,#fff,#fff3f8)}
+.directory-card:nth-child(4n+4){background:linear-gradient(135deg,#fff,#f0fbf5)}
+:root[data-theme="dark"] .directory-card{background:linear-gradient(135deg,#1c2240,#22203e);border-color:#3b3b60}
+.directory-meta span{background:#eee9ff;color:#6346bd;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:750}
+.directory-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.directory-actions a{display:inline-flex;align-items:center;padding:9px 12px;border-radius:11px;background:#efeaff;color:#5c3cb5;font-size:12px;font-weight:800}
+:root[data-theme="dark"] .directory-actions a{background:#302a54;color:#d8ceff}
+.notice-banner{background:linear-gradient(110deg,#f1eaff,#e9fbff)!important;border:1px solid #e2d9ff!important;border-radius:16px!important;color:#45396d!important}
+:root[data-theme="dark"] .notice-banner{background:linear-gradient(110deg,#282244,#16333d)!important;border-color:#49416c!important;color:#e6e0ff!important}
+.update-card:before{background:linear-gradient(#ed5b9e,#8a63f4,#2cc5b6)!important}
+.pill-open{background:#dff8ee!important;color:#08785b!important}.pill-new{background:#eee9ff!important;color:#6545c5!important}.pill-schedule{background:#fff0d9!important;color:#9c5b0a!important}
+.verified{border-color:#17a985!important;color:#0b9876!important}
+.search-result{border-radius:13px!important}
+.toast{background:#28175f!important;color:#fff!important}
+.credit{padding-bottom:22px}
+@media(min-width:850px){.bot{position:sticky!important;top:0;bottom:auto!important;z-index:8;justify-content:center!important;gap:8px!important;padding:10px!important}.bot button{flex:0 1 112px!important;max-width:140px!important}.bot button.on{background:#ffffff20!important}}
+@media(max-width:600px){main{padding:16px 13px 28px}.hero{border-radius:24px}.hero h1{font-size:34px;letter-spacing:-1.4px}.top{padding-left:13px;padding-right:13px}.stage-pills{overflow-x:auto;display:flex;gap:5px}.stage-pill{white-space:nowrap;flex:0 0 auto}.bot{gap:1px!important;padding-left:4px!important;padding-right:4px!important}.bot button{min-width:62px!important;flex-basis:62px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+
+
+/* StudentOne premium interface system — learning studio refresh */
+:root{--bg:#f5f7fb;--card:#fff;--ink:#111b32;--mut:#68758b;--line:#e6eaf1;--pri:#5b5ce2;--navy:#10172b;--sky:#f0f0ff;--ok:#087e65}
+body{background:linear-gradient(180deg,#f7f8ff 0,#f4f6fb 42%,#f7f8fc 100%);color:var(--ink);letter-spacing:-.01em}
+.top{background:rgba(15,23,42,.96);backdrop-filter:blur(18px);border-bottom:1px solid #ffffff18}
+.mark{background:linear-gradient(145deg,#fff 0%,#dfe3ff 100%);color:#3435a8;border-radius:14px;font-size:15px}
+.brand b{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.5px}
+main{max-width:1120px;padding:22px 18px 34px}
+.hero{background:radial-gradient(circle at 85% 15%,#7778ff 0,transparent 28%),linear-gradient(125deg,#10172b 0%,#20275a 52%,#4c4fca 100%);border:1px solid #ffffff1c;border-radius:28px;padding:clamp(22px,4vw,38px);box-shadow:0 22px 60px #252a6824}
+.hero h1{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:clamp(29px,5vw,46px);line-height:1.08;letter-spacing:-1.8px;max-width:760px}
+.hero p{max-width:680px;line-height:1.65}
+.card,.stat{border:1px solid #e8ebf3;border-radius:20px;box-shadow:0 8px 30px #1c28520a}
+.card{padding:19px;margin-bottom:14px}
+h2{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.65px;font-size:21px}
+.card h3{font-family:"Plus Jakarta Sans",Inter,sans-serif}
+input,select,textarea{background:#fbfcff;border:1px solid #dfe4ef;border-radius:13px;min-height:46px;padding:12px 13px;outline:none;transition:border-color .18s,box-shadow .18s}
+input:focus,select:focus,textarea:focus{border-color:#7778ee;box-shadow:0 0 0 4px #7778ee18}
+.btn{background:linear-gradient(135deg,#5558db,#7474f4);box-shadow:0 7px 18px #5659dc26;border-radius:13px;min-height:46px;padding:12px 17px}
+.btn.o{background:#fff;color:#4d50c8;border:1px solid #d9dcfb;box-shadow:none}
+.chip{border-radius:13px;background:#fff;border-color:#e2e6f0;color:#4d5870}
+.chip.on,.stage-pill.active{background:#5558db;color:#fff;border-color:#5558db}
+.stage-wrap{background:#fff;border-bottom:1px solid #e8ebf2}
+.stage-pills{max-width:1120px;margin:auto;padding:10px 16px}
+.stage-pill{border-radius:12px;padding:9px 14px;font-weight:750}
+.bot{background:rgba(255,255,255,.96);backdrop-filter:blur(18px);border-top:1px solid #e5e8f0;box-shadow:0 -10px 35px #17204412;padding-top:8px}
+.bot button{font-weight:750}
+.bot button.on{color:#5558db}
+.learning-launcher{position:relative;overflow:hidden;background:linear-gradient(135deg,#171d3a 0%,#292c70 62%,#5658d8 100%);color:#fff;border:1px solid #ffffff20;box-shadow:0 18px 48px #292c7026;padding:clamp(20px,4vw,30px)}
+.learning-launcher:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff20;border-radius:50%;right:-65px;top:-90px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05;pointer-events:none}
+.learning-launcher h2{font-size:clamp(23px,4vw,30px);margin:8px 0;color:#fff}
+.learning-launcher .note,.learning-launcher .learning-hint{color:#d6d9ff;line-height:1.6}
+.learning-launcher label{color:#e4e6ff}
+.learning-launcher input,.learning-launcher select{background:#ffffff;color:#17203c;border-color:#ffffff70}
+.learning-kicker{font-size:10px;letter-spacing:1.8px;font-weight:900;color:#bfc3ff}
+.learning-submit{background:#fff;color:#3337a8;box-shadow:none;margin-top:15px}
+.learning-submit:disabled{opacity:.65}
+.learning-hint{font-size:12px;margin:12px 0 0}
+@media(min-width:760px){.learning-launcher .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){main{padding:14px 12px 28px}.hero{border-radius:22px;padding:22px 18px}.card{padding:15px;border-radius:17px}.stage-pills{padding-left:12px;padding-right:12px}.bot button{min-width:62px}.learning-launcher{padding:20px 16px}}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><div class="mark">S1</div><div><b>StudentOne</b><small>Learn · Prepare · Progress</small></div></div><div class="clock"><span class="live"><i></i>LIVE</span><b id="clk">--:--</b><small id="dt"></small></div><button class="account-top" data-tab="account" aria-label="Student account">◉ <span id="accountLabel">Sign in</span></button></header>
+
+<!-- StudentOne stage navigation -->
+<div class="stage-wrap" id="stageWrap">
+ <div class="stage-pills" role="group" aria-label="Choose student stage">
+  <button class="stage-pill active" data-stage="all">All Stages</button>
+  <button class="stage-pill" data-stage="school">School (6–12)</button>
+  <button class="stage-pill" data-stage="college">College</button>
+  <button class="stage-pill" data-stage="exam">Exam Aspirant</button>
+ </div>
+</div>
+<div class="ticker" aria-label="Headlines"><div class="track" id="trk"></div></div>
+<main>
+<section id="v-home" class="view">
+ <div class="hero">
+  <div class="update-hero"><div><div class="eyebrow">Your student command centre · J&K + India</div><p id="greet">Welcome</p><h1>Everything that matters to your next opportunity.</h1><p>JKBOSE/CBSE notes, college resources, JKSSB/UPSC job alerts, local coaching centres, and AI study tools — organised in one place.</p></div><div class="update-count"><b id="homeUpdateCount">06</b><span>verified updates</span></div></div>
+  <div class="global-search"><label for="globalSearch">Find your next step</label><input id="globalSearch" type="search" placeholder="Search JKSSB jobs, Class 12 notes, PYQs, or coaching near you..."><div class="quick-filters"><button class="chip" data-search="JKSSB 2026">JKSSB 2026</button><button class="chip" data-search="JKBOSE Notes">JKBOSE Notes</button><button class="chip" data-search="Scholarships">Scholarships</button><button class="chip" data-tab="gk">GK + Current Affairs</button><button class="chip" data-tab="coaching">Local Coaching</button><button class="chip" data-tab="tools" data-util-open="photo">Photo Resizer</button></div><div id="globalResults" class="search-results" hidden></div></div><div class="hero-actions"><button data-tab="notify">Explore latest updates →</button><button data-tab="papers">Previous-year papers</button></div>
+  <div class="cd" id="nextCd"></div>
+ </div>
+ <div class="grid3"><div class="stat"><b id="sMin">0</b><small>focus min today</small></div><div class="stat"><b id="sStr">0</b><small>day streak</small></div><div class="stat"><b id="sSav">0</b><small>saved deadlines</small></div></div>
+ <div class="home-grid"><div><h2>Latest verified updates <button class="btn o" data-tab="notify">View all</button></h2><div id="topNews"></div></div><div><h2>Coming up <button class="btn o" data-tab="dead">Deadlines</button></h2><div id="topDead"></div><div class="notice-banner"><b>Source policy</b><br>StudentOne summaries are based on official notices. Always verify eligibility and dates on the issuing authority's portal.</div></div></div>
+
+ <div class="home-bento">
+  <div class="card focus-home"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Study streak & focus</h2><span class="verified">POMODORO</span></div>
+   <div class="focus-home-main"><div><b id="homeFocusTime">25:00</b><small id="homeFocusMode">FOCUS</small></div><div class="focus-home-actions"><button class="btn" id="homeFocusGo">Start focus</button><button class="btn o" id="homeFocusReset">Reset</button></div></div>
+   <div class="bar"><i id="homeGoalBar"></i></div><div class="row" style="justify-content:space-between"><span class="note" id="homeGoalText">0 / 100 focus minutes today</span><b id="homeStreak">0-day streak</b></div>
+  </div>
+  <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">StudentOne AI quick launch</h2><span class="tag">AI STUDY MENTOR</span></div><p class="note">Generate targeted study material in one step.</p>
+   <div class="ai-quick-grid"><button class="btn" data-ai-preset="Generate 10 exam-standard MCQs with four options, correct answers and explanations. Ask me for the topic if it is not specified.">Generate 10 MCQs</button><button class="btn o" data-ai-preset="Prepare concise, structured revision notes for my chosen topic. Ask me for the topic if it is not specified.">Revision notes</button><button class="btn o" data-ai-preset="Create a practical 7-day study plan with daily targets, revision and practice tests. Ask me for my exam and available study hours.">7-day study plan</button><button class="btn o" data-ai-preset="Teach me a topic step by step, beginning with fundamentals and checking my understanding. Ask me which topic.">Teach a topic</button></div>
+  </div>
+ </div>
+</section>
+
+<section id="v-academics" class="view" hidden>
+ <div class="section-head"><div><div class="eyebrow">Academics & study hub</div><h1>Learn systematically. Track every chapter.</h1><p>Starter syllabus trackers and verified paper directories. Confirm the latest syllabus with your board or university.</p></div></div>
+ <div class="card">
+  <h2>Chapter-wise syllabus tracker</h2>
+  <div class="tool-grid">
+   <div><label for="syllabusBoard">Board / institution</label><select id="syllabusBoard"><option value="jkbose">JKBOSE</option><option value="cbse">CBSE</option><option value="cuet">CUET UG</option><option value="kashmir">University of Kashmir</option><option value="cluster">Cluster University Srinagar</option></select></div>
+   <div><label for="syllabusClass">Class / level</label><select id="syllabusClass"><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>Undergraduate</option></select></div>
+   <div><label for="syllabusSubject">Subject</label><input id="syllabusSubject" placeholder="e.g. Mathematics"></div>
+  </div>
+  <p class="note">Add chapters from your current official syllabus. Your checklist is saved in this browser; cloud sync can be added after the database is connected.</p>
+  <div class="row"><input id="chapterName" placeholder="Chapter / unit name"><button class="btn" id="addChapter">Add chapter</button></div>
+  <div id="chapterList" class="stack-list"></div>
+ </div>
+ <div class="card learning-launcher" id="chapterLearning">
+  <div class="learning-kicker">STUDENTONE LEARNING STUDIO</div>
+  <h2>Learn any chapter, step by step.</h2>
+  <p class="note">Choose your class, board and subject. StudentOne AI will prepare a structured lesson, worked examples and practice questions when the secure AI service is connected.</p>
+  <div class="tool-grid">
+   <div><label for="learnBoard">Board</label><select id="learnBoard"><option>JKBOSE</option><option>CBSE</option><option>NCERT</option></select></div>
+   <div><label for="learnClass">Class</label><select id="learnClass"><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option></select></div>
+   <div><label for="learnSubject">Subject</label><input id="learnSubject" placeholder="e.g. Mathematics"></div>
+   <div><label for="learnChapter">Chapter name</label><input id="learnChapter" placeholder="Enter the exact chapter title"></div>
+  </div>
+  <button class="btn learning-submit" id="learnChapterBtn" type="button">Open chapter lesson <span aria-hidden="true">→</span></button>
+  <p class="learning-hint" id="learnChapterStatus" aria-live="polite">Your lesson will open in the AI Tutor.</p>
+ </div>
+ <div class="card"><h2>Chapter notes workspace</h2><p class="note">Create and organise your own notes by board, class, subject and chapter. Starter notes are stored locally in this browser.</p><div class="tool-grid"><div><label for="noteBoard">Board / institution</label><select id="noteBoard"><option>JKBOSE</option><option>CBSE</option><option>University of Kashmir</option><option>Cluster University</option><option>CUET UG</option></select></div><div><label for="noteLevel">Class / level</label><select id="noteLevel"><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>Undergraduate</option></select></div><div><label for="noteSubject">Subject</label><input id="noteSubject" placeholder="Subject"></div><div><label for="noteTopic">Chapter / topic</label><input id="noteTopic" placeholder="Chapter title"></div></div><label for="noteContent">Your notes</label><textarea id="noteContent" rows="5" maxlength="12000" placeholder="Write definitions, key concepts, examples and questions…"></textarea><button class="btn" id="saveStudyNote">Save notes</button><div id="savedStudyNotes" class="stack-list"></div></div>
+ <div class="card"><h2>Official syllabus and learning portals</h2><div class="tool-grid"><div><b>JKBOSE</b><p class="note">Board notices, syllabus and academic resources.</p><a href="https://jkbose.nic.in/" target="_blank" rel="noopener">Open JKBOSE ↗</a></div><div><b>CBSE Academic</b><p class="note">Curriculum, sample papers and marking schemes.</p><a href="https://cbseacademic.nic.in/" target="_blank" rel="noopener">Open CBSE Academic ↗</a></div><div><b>NCERT</b><p class="note">Official textbooks and learning material.</p><a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener">Open NCERT textbooks ↗</a></div><div><b>University of Kashmir</b><p class="note">University notices and academic information.</p><a href="https://kashmiruniversity.net/" target="_blank" rel="noopener">Open University portal ↗</a></div><div><b>Cluster University Srinagar</b><p class="note">Admissions and academic notices.</p><a href="https://cusrinagar.edu.in/" target="_blank" rel="noopener">Open Cluster University ↗</a></div><div><b>CUET</b><p class="note">National Testing Agency examination resources.</p><a href="https://exams.nta.ac.in/CUET-UG/" target="_blank" rel="noopener">Open CUET UG ↗</a></div></div></div>
+ <div class="card"><h2>Previous-year paper repository</h2><div class="tool-grid"><div><label for="pyqExam">Exam / board</label><select id="pyqExam"><option>JKSSB</option><option>JKPSC</option><option>JKBOSE</option><option>CBSE</option><option>CUET</option><option>UPSC</option><option>SSC</option></select></div><div><label for="pyqSubject">Subject</label><input id="pyqSubject" placeholder="Any subject"></div><div><label for="pyqYear">Year</label><select id="pyqYear"><option>All years</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option></select></div></div><div id="pyqEnhancedList"></div><p class="note">Only official repositories are linked. Availability of individual papers and answer keys depends on the issuing authority.</p></div>
+ <div class="card"><h2>Career roadmaps</h2><div class="chips"><button class="chip on" data-roadmap="10">After Class 10</button><button class="chip" data-roadmap="12">After Class 12</button><button class="chip" data-roadmap="grad">After Graduation</button></div><div id="roadmapView" class="roadmap"></div></div>
+</section>
+<section id="v-coaching" class="view" hidden>
+ <div class="section-head"><div><div class="eyebrow">Jammu & Kashmir directory</div><h1>Find coaching centres across Jammu & Kashmir.</h1><p>Explore a regional directory with public contact details, district filters, call links, maps and side-by-side comparison.</p></div></div>
+ <div class="notice-banner"><b>Directory transparency:</b> These are public directory listings and official centre details, not StudentOne endorsements. Contact numbers, addresses, ratings and course availability can change. Call the centre and confirm current batches, fees, timings and location before visiting. No fee or faculty claims are inferred where a source does not publish them.</div>
+ <div class="card"><label for="coachSearch">Search coaching centres</label><input id="coachSearch" type="search" placeholder="Search by institute, district, locality or course (e.g. JKSSB, Srinagar, NEET)…" autocomplete="off"><p class="note">Search works instantly on the preloaded directory. No external search or sign-in is required.</p><div class="tool-grid"><div><label for="coachDistrict">District</label><select id="coachDistrict"><option value="all">All districts</option><option>Srinagar</option><option>Anantnag</option><option>Kulgam</option><option>Baramulla</option><option>Jammu</option><option>Pulwama</option><option>Budgam</option><option>Shopian</option><option>Bandipora</option><option>Ganderbal</option><option>Kupwara</option><option>Udhampur</option><option>Kathua</option><option>Other</option></select></div><div><label for="coachCategory">Category</label><select id="coachCategory"><option value="all">All categories</option><option>NEET / JEE</option><option>JKSSB / JKPSC</option><option>UPSC / SSC</option><option>School tuition</option><option>Skill / computer</option><option>Library / reading room</option></select></div><div><label for="coachMode">Mode</label><select id="coachMode"><option value="all">Any mode</option><option>Offline</option><option>Hybrid</option><option>Online</option></select></div></div><div class="row" style="justify-content:space-between;align-items:center;margin:12px 0"><span class="verified">J&K PUBLIC DIRECTORY</span><span class="note" id="coachCount">Loading centres…</span></div><div id="coachingList" class="empty-state">Loading local coaching directory…</div><h3>Compare selected centres</h3><div id="coachCompare" class="note">Select up to three verified centres to compare.</div></div>
+ <div class="card"><h2>Suggest an institute</h2><p class="note">Submissions require moderation before publication. Contact details and fee claims must be checked independently.</p><div class="tool-grid"><div><label for="suggestName">Institute name</label><input id="suggestName"></div><div><label for="suggestDistrict">District / locality</label><input id="suggestDistrict"></div><div><label for="suggestCourses">Courses offered</label><input id="suggestCourses"></div><div><label for="suggestFees">Approximate fee range (₹)</label><input id="suggestFees"></div></div><label for="suggestSource">Website / public source</label><input id="suggestSource" placeholder="https://..."><button class="btn" id="submitInstitute">Submit for review</button><p class="note" id="coachStatus">Directory submissions are not yet connected to a moderation database.</p></div>
+</section>
+<section id="v-gk" class="view" hidden>
+ <div class="hero"><div class="eyebrow">StudentOne knowledge desk · J&K + India</div><h1>General Knowledge. Current Affairs. Exam readiness.</h1><p>A dedicated news-style current-affairs desk and a structured GK revision library for JKSSB, JKPSC, UPSC, SSC, CUET and school learners.</p><div class="hero-actions"><button data-gk-jump="current">Read current affairs</button><button data-gk-jump="quiz">Start GK quiz</button></div></div>
+ <div class="section-head"><div><div class="gk-kicker">Daily briefing</div><h1>Current Affairs Desk</h1><p>News cards are organised by region and subject. Each item links to its publisher or official source; check the original report for full context.</p></div></div>
+ <div class="tool-grid"><div><label for="gkRegion">Region</label><select id="gkRegion"><option value="all">J&K + India</option><option value="jk">Jammu & Kashmir</option><option value="india">India</option></select></div><div><label for="gkCategory">Category</label><select id="gkCategory"><option value="all">All categories</option><option value="Governance">Governance</option><option value="Economy">Economy</option><option value="Science">Science & Technology</option><option value="Education">Education</option><option value="Geography">Geography & Environment</option></select></div></div>
+ <input id="gkSearch" class="searchbox" type="search" placeholder="Search current affairs, schemes, J&K, economy…" aria-label="Search current affairs">
+ <div class="gk-news" id="gkNewsList"></div>
+ <div class="notice-banner">Editorial policy: current affairs are dated and linked to their source. StudentOne summaries are study aids, not official government instructions. A live news feed requires source/API integration; this page includes a maintained starter digest and authoritative source links.</div>
+ <div class="section-head" style="margin-top:30px"><div><div class="gk-kicker">Static knowledge bank</div><h1>General Knowledge Library</h1><p>Concise reference capsules with a Jammu & Kashmir emphasis.</p></div></div>
+ <div class="chips" id="gkTopicTabs"><button class="chip on" data-gktopic="jkgeo">J&K Geography</button><button class="chip" data-gktopic="jkhistory">J&K History</button><button class="chip" data-gktopic="jkpolity">J&K Polity</button><button class="chip" data-gktopic="india">Indian GK</button><button class="chip" data-gktopic="culture">Culture</button></div>
+ <div class="card" id="gkCapsule"></div>
+ <div class="gk-layout" style="margin-top:14px"><div class="card"><div class="gk-kicker">Practice mode</div><h2 style="margin-top:5px">GK & Current Affairs Quiz</h2><p class="note">Answer the question, read the explanation and proceed to the next item.</p><div id="gkQuiz"></div><div class="row"><button class="btn" id="gkNext">Next question</button><button class="btn o" id="gkRestart">Restart quiz</button></div><p class="note" id="gkScore">Question 1 of 10 · Score 0</p></div>
+ <div class="card"><div class="gk-kicker">Primary sources</div><h2 style="margin-top:5px">Official information desks</h2><div class="gk-fact"><b>J&K recruitment & examinations</b><a href="https://jkssb.nic.in/Whatsnew.html" target="_blank" rel="noopener">JKSSB latest notices ↗</a></div><div class="gk-fact"><b>J&K government news</b><a href="https://dipr.jk.gov.in/" target="_blank" rel="noopener">Department of Information & Public Relations ↗</a></div><div class="gk-fact"><b>National government releases</b><a href="https://pib.gov.in/" target="_blank" rel="noopener">Press Information Bureau ↗</a></div><div class="gk-fact"><b>National policy & data</b><a href="https://www.india.gov.in/" target="_blank" rel="noopener">National Portal of India ↗</a></div><div class="gk-fact"><b>Weather & climate</b><a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener">India Meteorological Department ↗</a></div></div></div>
+</section>
+<section id="v-forum" class="view" hidden>
+ <div class="section-head"><div><div class="eyebrow">Student community</div><h1>Ask. Share. Help each other.</h1><p>A moderated question board for academic and application support.</p></div></div>
+ <div class="card"><div class="tool-grid"><div><label for="forumTag">Category</label><select id="forumTag"><option>Exam Doubts</option><option>Study Tips</option><option>Form Help</option><option>Coaching Reviews</option></select></div><div><label for="forumTitle">Question title</label><input id="forumTitle" maxlength="140" placeholder="State your question clearly"></div></div><label for="forumBody">Details</label><textarea id="forumBody" rows="4" maxlength="3000" placeholder="Provide context. Do not post personal documents or sensitive information."></textarea><button class="btn" id="forumPost">Publish question</button><p class="note" id="forumStatus">Sign in to publish. Community features activate after the forum database schema is installed.</p></div>
+ <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Community questions</h2><button class="btn o" id="forumRefresh">Refresh</button></div><div id="forumList" class="empty-state">Forum service is awaiting database setup.</div></div>
+</section>
+
+<section id="v-ai" class="view" hidden>
+ <div class="hero"><div class="eyebrow">StudentOne intelligence · AI study mentor</div><h1>Your personal AI learning companion.</h1><p>Ask questions, understand difficult concepts, generate revision notes, practise MCQs and build a structured study plan.</p><div class="hero-actions"><button data-ai-preset="Create 10 exam-standard MCQs with answers and explanations on Indian Polity.">Generate MCQs</button><button data-ai-preset="Create concise revision notes on the topic I provide, with definitions, examples and common mistakes.">Revision notes</button></div></div>
+ <div class="ai-shell"><div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Ask StudentOne AI</h2><span class="verified">AI TUTOR</span></div><label for="aiExam">Your examination context</label><select id="aiExam"><option>JKSSB / J&K recruitment</option><option>JKPSC / Civil Services</option><option>UPSC</option><option>SSC</option><option>NEET / JEE</option><option>CUET / University</option><option>General studies</option></select><div id="aiTranscript" class="ai-transcript" aria-live="polite"><div class="ai-bubble assistant">I am StudentOne AI. Ask me to explain a concept, prepare revision material or test your understanding. I will distinguish general knowledge from current facts that require official verification.</div></div><label for="aiPrompt">Your question</label><textarea id="aiPrompt" rows="3" maxlength="4000" placeholder="For example: Explain the difference between fundamental rights and directive principles."></textarea><div class="row" style="margin-top:10px"><button class="btn" id="aiSend">Ask AI mentor</button><button class="btn o" id="aiClear">Clear conversation</button></div><p class="ai-status" id="aiStatus">AI service requires the secure backend deployment described in the setup guide.</p></div>
+ <div><div class="card"><b>Study shortcuts</b><p>Generate focused material for your examination.</p><div class="row"><button class="btn o" data-ai-preset="Create 10 exam-standard multiple-choice questions with four options, answer key and explanations on: ">10 MCQs</button><button class="btn o" data-ai-preset="Prepare comprehensive but concise revision notes with definitions, examples, key facts and common misconceptions on: ">Revision notes</button><button class="btn o" data-ai-preset="Create a realistic 7-day study timetable with daily targets, revision and mock tests for my selected examination.">7-day study plan</button><button class="btn o" data-ai-preset="Explain this topic from first principles, then provide two worked examples and five practice questions: ">Teach a topic</button></div></div><div class="card"><b>Academic integrity</b><p>AI-generated explanations can contain errors. Verify legal, examination, recruitment and scholarship information against the relevant official source before acting.</p></div></div></div>
+</section>
+<section id="v-account" class="view" hidden>
+ <div class="hero"><div class="eyebrow">StudentOne identity</div><h1>Your learning journey, in one place.</h1><p>Create an account to establish a student profile. Once authentication is configured, you can sign in securely with your email address.</p></div>
+ <div class="account-grid"><div class="card"><h2 style="margin-top:0">Student sign in</h2><label for="authName">Full name (for registration)</label><input id="authName" autocomplete="name" placeholder="Your name"><label for="authEmail">Email address</label><input id="authEmail" type="email" autocomplete="email" placeholder="student@example.com"><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"><div class="row" style="margin-top:14px"><button class="btn" id="authSignIn">Sign in</button><button class="btn o" id="authSignUp">Create account</button><button class="btn o" id="authSignOut" hidden>Sign out</button></div><p class="ai-status" id="authStatus">Authentication setup is required before student accounts can be activated.</p><div id="authProfile" class="notice-banner" hidden></div></div>
+ <div class="card"><h2 style="margin-top:0">Account infrastructure</h2><p>StudentOne uses Supabase Auth for email/password authentication. The public website must be connected to a Supabase project before account creation and sign-in can operate.</p><ol><li>Create a Supabase project.</li><li>Enable email authentication and configure the allowed website URL.</li><li>Add the project URL and public anon key to the configuration in the website source.</li><li>Deploy and test registration, email confirmation and sign-in.</li></ol><p class="note">Never place a service-role key, database password or other private credential in this website.</p></div></div>
+</section>
+<section id="v-news" class="view" hidden>
+ <h2>Latest education updates</h2>
+ <p class="note" id="newsNote">Verified notices and examination updates, prioritising JKSSB, JKPSC, NTA, UPSC and SSC. Last checked: 26 December 2026.</p>
+ <div class="chips" id="chips"></div><div id="newsList"></div>
+</section>
+<section id="v-dead" class="view" hidden>
+ <h2>Deadline tracker</h2><p class="note">Dates are taken from the linked reports and can change. Tap ★ to save one. Verify on the official portal (for example scholarships.gov.in) before applying.</p><div id="deadList"></div>
+</section>
+<section id="v-study" class="view" hidden>
+ <h2>Focus timer</h2>
+ <div class="card"><div class="timer"><div class="ring" id="pmRing"><div><span><b id="pmTime">25:00</b><small id="pmMode">FOCUS</small></span></div></div></div>
+  <div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="pmGo">Start</button><button class="btn o" id="pmReset">Reset</button><button class="btn o" id="pmSkip">Break</button></div>
+  <label>Daily goal: <span id="goalTxt">0 / 100 min</span></label><div class="bar"><i id="goalBar"></i></div></div>
+ <h2>Revision checklist</h2>
+ <div class="card"><label for="exam">Exam or goal</label><select id="exam"><option>JKSSB / JKPSC</option><option>UPSC / SSC</option><option>NEET / JEE</option><option>CUET / CLAT / CAT</option><option>College / University</option><option>General learning</option></select>
+  <label for="topic">Topic or chapter</label><textarea id="topic" rows="2" placeholder="e.g. Fundamental Rights in the Indian Constitution"></textarea>
+  <div class="row" style="margin-top:12px"><button class="btn" id="aiNotes" hidden>✦ AI revision notes</button><button class="btn g" id="aiQuiz" hidden>✦ AI quiz (5 MCQs)</button><button class="btn o" id="tpl">Offline checklist</button></div>
+  <p class="note">A simple template to structure your revision. Check facts against textbooks and official notifications.</p></div>
+ <div class="card out" id="out" hidden></div><div id="quiz"></div>
+</section>
+<section id="v-tools" class="view" hidden>
+ <h2>Student tools</h2>
+ <div class="chips"><button class="chip on" data-sub="ex">Exam countdown</button><button class="chip" data-sub="pl">Planner</button><button class="chip" data-sub="fc">Flashcards</button><button class="chip" data-sub="el">Scholarship finder</button></div>
+ <div class="sub" id="t-ex"><div class="card"><label for="exT">Exam name</label><input id="exT" maxlength="60" placeholder="e.g. JKSSB Constable"><label for="exD">Exam date</label><input id="exD" type="date"><div class="row" style="margin-top:12px"><button class="btn" id="exAdd">Add countdown</button></div></div><div id="exList"></div></div>
+ <div class="sub" id="t-pl" hidden><div class="card"><label for="plT">What will you study?</label><input id="plT" maxlength="80" placeholder="e.g. Polity: Fundamental Rights"><label for="plD">Day</label><select id="plD"><option value="0">Monday</option><option value="1">Tuesday</option><option value="2">Wednesday</option><option value="3">Thursday</option><option value="4">Friday</option><option value="5">Saturday</option><option value="6">Sunday</option></select><div class="row" style="margin-top:12px"><button class="btn" id="plAdd">Add task</button></div><label id="plTxt">0 of 0 done</label><div class="bar"><i id="plBar"></i></div></div><div id="plList"></div></div>
+ <div class="sub" id="t-fc" hidden><div class="card"><span class="tag" id="fcInfo">0 due</span><div id="fcRev" style="margin-top:8px"></div></div><div class="card"><label for="fcF">Front (question or term)</label><input id="fcF" maxlength="200"><label for="fcB">Back (answer)</label><textarea id="fcB" rows="2" maxlength="400"></textarea><div class="row" style="margin-top:12px"><button class="btn" id="fcAdd">Add card</button></div><label for="fcT">Topic for AI flashcards</label><input id="fcT" maxlength="160" placeholder="e.g. Fundamental Rights, Indian economy, J&amp;K geography"><div class="row" style="margin-top:12px"><button class="btn g" id="fcAi" hidden>✦ Make 6 cards with AI</button></div><p class="note">Cards you get right come back after 1, 3, 7, 14 and 30 days. Cards you miss come back soon.</p></div></div>
+ <div class="sub" id="t-el" hidden><div class="card"><label for="elL">Your level</label><select id="elL"><option value="0">Class 9–10</option><option value="1">Class 11–12</option><option value="2">Undergraduate</option><option value="3">Postgraduate</option></select><label for="elC">Category</label><select id="elC"><option>General</option><option>OBC</option><option>EWS</option><option>SC</option><option>ST</option><option>Minority</option></select><label for="elG">Gender</label><select id="elG"><option value="F">Female</option><option value="M">Male</option><option value="O">Prefer not to say</option></select><div class="dl" style="margin-top:12px"><input id="elJ" type="checkbox" style="width:22px;height:22px"><label for="elJ" style="margin:0">I have J&amp;K domicile</label></div><div class="row" style="margin-top:12px"><button class="btn" id="elGo">Find schemes to check</button></div></div><div id="elOut"></div></div>
+</section>
+
+<section id="v-notify" class="view" hidden>
+ <h2>Updates Centre</h2>
+ <p class="note">Read the key information here. Open the original official notice only when you need the complete PDF, application form or detailed instructions. Updated: 26 December 2026.</p>
+ <div class="notice-banner"><b>Important:</b> Dates and schedules may be revised. StudentOne does not replace the issuing authority's notification.</div>
+ <input class="searchbox" id="notifySearch" type="search" placeholder="Search JKSSB, JKPSC, NTA, results, answer keys…" aria-label="Search notifications">
+ <div class="feed-tools" id="updateFilters"><button class="chip on" data-uf="all">All</button><button class="chip" data-uf="JKSSB">JKSSB & JKPSC</button><button class="chip" data-uf="NTA">NTA & CUET</button><button class="chip" data-uf="SSC">SSC & UPSC</button><button class="chip" data-uf="Results">Results</button></div>
+ <p class="note" id="feedUpdated">Feed refreshed 26 December 2026 · official sources</p><div id="notifyList"></div>
+</section>
+<section id="v-papers" class="view" hidden>
+ <h2>Previous-year question papers</h2>
+ <p class="note">Search official question-paper repositories. Availability varies by examination and year; some portals publish scanned papers or answer keys separately.</p>
+ <input class="searchbox" id="paperSearch" type="search" placeholder="Search exam or subject…" aria-label="Search previous papers">
+ <div id="paperList"></div>
+
+<div class="card" id="studentUtilities">
+ <h2>Application form utilities</h2>
+ <div class="chips"><button class="chip on" data-util="photo">Photo & signature</button><button class="chip" data-util="age">Age calculator</button><button class="chip" data-util="cgpa">Percentage / CGPA</button><button class="chip" data-util="pdf">PDF merger</button></div>
+ <div id="util-photo" class="util-panel"><p class="note">Resize images locally in your browser. Choose a target file-size range; actual output depends on image content and dimensions.</p><div class="tool-grid"><div><label for="photoFile">Select JPG / PNG</label><input id="photoFile" type="file" accept="image/jpeg,image/png"></div><div><label for="photoType">Output type</label><select id="photoType"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></div><div><label for="photoKB">Maximum size (KB)</label><select id="photoKB"><option value="50">50 KB</option><option value="20">20 KB</option><option value="10">10 KB</option><option value="30">30 KB</option><option value="100">100 KB</option></select></div><div><label for="photoWidth">Width (pixels)</label><input id="photoWidth" type="number" min="100" max="3000" value="300"></div></div><button class="btn" id="resizePhoto">Resize & compress</button><p class="note" id="photoStatus">Files remain on your device; nothing is uploaded.</p><a id="photoDownload" hidden download="studentone-resized.jpg">Download resized image</a></div>
+ <div id="util-age" class="util-panel" hidden><div class="tool-grid"><div><label for="birthDate">Date of birth</label><input id="birthDate" type="date"></div><div><label for="cutoffDate">Age calculation date</label><input id="cutoffDate" type="date" value="2026-01-01"></div></div><button class="btn" id="calculateAge">Calculate exact age</button><h3 id="ageResult"></h3></div>
+ <div id="util-cgpa" class="util-panel" hidden><div class="tool-grid"><div><label for="cgpaValue">CGPA (0–10)</label><input id="cgpaValue" type="number" min="0" max="10" step="0.01" placeholder="e.g. 8.2"></div><div><label for="percentValue">Percentage</label><input id="percentValue" type="number" min="0" max="100" step="0.01" placeholder="e.g. 78.0"></div></div><button class="btn" id="convertCgpa">Convert</button><p class="note" id="cgpaResult">CBSE's commonly used conversion is CGPA × 9.5. University conversion rules vary; follow the issuing institution's regulation.</p></div>
+ <div id="util-pdf" class="util-panel" hidden><p class="note">Merge PDF documents locally. The tool does not upload files. Compression is not guaranteed; verify the final file size and portal limit.</p><label for="pdfFiles">Select PDF files (in required order)</label><input id="pdfFiles" type="file" accept="application/pdf" multiple><div class="row"><button class="btn" id="mergePdf">Merge & optimise PDFs</button><button class="btn o" id="compressPdf">Compress selected PDF</button></div><label for="pdfTarget">Compression target</label><select id="pdfTarget"><option value="1024">Under 1 MB</option><option value="512">Under 512 KB</option><option value="2048">Under 2 MB</option></select><p class="note" id="pdfStatus">Compression uses image-based page reconstruction and can reduce text searchability. Keep the original document.</p></div>
+</div>
+</section>
+<section id="v-more" class="view" hidden>
+ <h2>Official portals &amp; directory</h2><div class="chips" id="dchips"></div><div id="dir"></div>
+</section>
+</main>
+<footer class="credit">Developed by <b>Danish Mehr</b></footer>
+<nav class="bot"><button class="on" data-tab="home"><span>⌂</span>Home</button><button data-tab="notify"><span>◉</span>Updates</button><button data-tab="academics"><span>▤</span>Academics</button><button data-tab="gk"><span>✧</span>GK + CA</button><button data-tab="coaching"><span>⌖</span>Coaching</button><button data-tab="tools"><span>⚒</span>Tools</button><button data-tab="ai"><span>✦</span>AI Tutor</button><button data-tab="forum"><span>☷</span>Community</button><button data-tab="account"><span>◉</span>Account</button><button data-tab="more"><span>＋</span>More</button></nav>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="studentone-live-v3";let st={saved:[],mins:{},ex:[],tasks:[],cards:[]};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const pad=n=>String(n).padStart(2,"0"),iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const pd=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const left=s=>Math.round((pd(s)-today())/864e5),fmt=s=>pd(s).toLocaleDateString(undefined,{day:"numeric",month:"short"});
+const safe=u=>{try{const x=new URL(u);return x.protocol==="https:"?x.href:""}catch(e){return""}};
+const lnk=(u,t)=>safe(u)?`<a href="${esc(safe(u))}" target="_blank" rel="noopener noreferrer">${t||"Read source ↗"}</a>`:"";
+function toast(t){const x=$("#toast");x.textContent=t;x.classList.add("show");setTimeout(()=>x.classList.remove("show"),2400)}
+
+/* StudentOne AI — calls a private server-side Worker; never store API keys here. */
+const AI_API_BASE="https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev";
+async function requestStudentOneAI(prompt){
+ if(AI_API_BASE.includes("YOUR-WORKER"))throw new Error("backend_not_configured");
+ const response=await fetch(AI_API_BASE+"/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:String(prompt).slice(0,8000),exam:$("#aiExam")?.value||$("#exam")?.value||"General studies"})});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(data.error||"request_failed");
+ if(!data.reply)throw new Error("empty_reply");
+ return data.reply;
+}
+let S=async(prompt,opts={})=>{const reply=await requestStudentOneAI(prompt);if(opts.onText)opts.onText({text:reply});return reply};
+S.json=async(prompt)=>{const reply=await requestStudentOneAI(prompt);return JSON.parse(reply.trim().replace(/^\x60\x60\x60(?:json)?\s*/i,"").replace(/\s*\x60\x60\x60$/,""))};
+$("#aiNotes").hidden=false;$("#aiQuiz").hidden=false;$("#fcAi").hidden=false;
+const aiHistory=[];
+function appendTutor(role,content){const el=document.createElement("div");el.className="ai-bubble "+role;el.textContent=content;$("#aiTranscript").append(el);$("#aiTranscript").scrollTop=$("#aiTranscript").scrollHeight}
+async function sendTutorQuestion(question){
+ const prompt=String(question||"").trim();if(!prompt)return;
+ const button=$("#aiSend");button.disabled=true;$("#aiStatus").textContent="Generating a response…";appendTutor("user",prompt);aiHistory.push("Student: "+prompt);$("#aiPrompt").value="";
+ try{const reply=await requestStudentOneAI("You are StudentOne AI, a rigorous educational tutor for students in India, with particular expertise in Jammu and Kashmir examinations. Explain concepts clearly, provide examples and practice, never invent current official notices, dates, vacancies or eligibility. State uncertainty and direct students to official sources for current facts. Exam context: "+$("#aiExam").value+". Conversation:\n"+aiHistory.slice(-8).join("\n\n"));aiHistory.push("Tutor: "+reply);appendTutor("assistant",reply);$("#aiStatus").textContent="Response generated. Verify current administrative information using official notices."}
+ catch(e){const msg=e.message==="backend_not_configured"?"AI backend not connected. Deploy the secure Worker and add its URL to AI_API_BASE.":e.message==="server_not_configured"?"The AI service provider secret is not configured.":"AI service is temporarily unavailable. Check the backend setup and retry.";appendTutor("assistant",msg);$("#aiStatus").textContent=msg}
+ finally{button.disabled=false}
+}
+$("#aiSend").onclick=()=>sendTutorQuestion($("#aiPrompt").value);
+$("#aiPrompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendTutorQuestion($("#aiPrompt").value)}});
+$("#aiClear").onclick=()=>{aiHistory.length=0;$("#aiTranscript").innerHTML="";$("#aiStatus").textContent="Conversation cleared."};
+document.addEventListener("click",e=>{const p=e.target.closest("[data-ai-preset]");if(p){$("#aiPrompt").value=p.dataset.aiPreset;tab("ai");$("#aiPrompt").focus()}});
+/* Supabase email authentication. Project URL and public anon key must be configured. */
+const SUPABASE_URL="https://YOUR-PROJECT.supabase.co";
+const SUPABASE_ANON_KEY="YOUR_SUPABASE_PUBLIC_ANON_KEY";
+let supabaseClient=null;
+function authMessage(t){$("#authStatus").textContent=t}
+function initStudentAuth(){
+ if(!window.supabase||SUPABASE_URL.includes("YOUR-PROJECT")||SUPABASE_ANON_KEY.includes("YOUR_SUPABASE")){authMessage("Not activated: add your Supabase project URL and public anon key, then deploy.");return}
+ supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ supabaseClient.auth.getSession().then(({data})=>showStudentSession(data.session));
+ supabaseClient.auth.onAuthStateChange((_event,session)=>showStudentSession(session));
+}
+function showStudentSession(session){
+ const signed=!!session;$("#authSignOut").hidden=!signed;$("#authSignIn").hidden=signed;$("#authSignUp").hidden=signed;
+ $("#accountLabel").textContent=signed?(session.user.user_metadata?.full_name||"My account"):"Sign in";
+ $("#authProfile").hidden=!signed;
+ if(signed){$("#authProfile").textContent="Signed in as "+session.user.email+". Your StudentOne account is active.";authMessage("Authenticated successfully.");}
+ else authMessage(supabaseClient?"Sign in or create a student account.":"Authentication setup is required.");
+}
+$("#authSignUp").onclick=async()=>{if(!supabaseClient){authMessage("Supabase is not configured. Follow the account infrastructure steps.");return}
+ const email=$("#authEmail").value.trim(),password=$("#authPassword").value,name=$("#authName").value.trim();
+ if(!email||password.length<8){authMessage("Enter a valid email address and a password of at least 8 characters.");return}
+ $("#authSignUp").disabled=true;const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:name}}});$("#authSignUp").disabled=false;
+ authMessage(error?error.message:(data.session?"Account created and signed in.":"Registration submitted. Check your email to confirm the account."));
+};
+$("#authSignIn").onclick=async()=>{if(!supabaseClient){authMessage("Supabase is not configured. Follow the account infrastructure steps.");return}
+ const email=$("#authEmail").value.trim(),password=$("#authPassword").value;if(!email||!password){authMessage("Enter your email address and password.");return}
+ $("#authSignIn").disabled=true;const {error}=await supabaseClient.auth.signInWithPassword({email,password});$("#authSignIn").disabled=false;authMessage(error?error.message:"Sign-in request completed.");
+};
+$("#authSignOut").onclick=async()=>{if(supabaseClient){const {error}=await supabaseClient.auth.signOut();authMessage(error?error.message:"Signed out.");}};
+initStudentAuth();
+
+
+const NEWS=[];
+const DEAD=[
+ {id:"jkssb-advt13-deadline",t:"JKSSB Advertisement No. 13 of 2026 — last date to apply",d:"2027-02-03",n:"JKSSB · 409 posts",u:"https://jkssb.nic.in/Pdf/ADVT_13OF2026_24122026.pdf"},
+ {id:"cuetpg-regular-2027",t:"CUET (PG) 2027 — regular application deadline",d:"2027-01-11",n:"NTA · 11:50 PM",u:"https://nta.ac.in/Download/Notice/Notice_20261221224400.pdf"},
+ {id:"cuetpg-late-2027",t:"CUET (PG) 2027 — late-fee application closes",d:"2027-01-15",n:"NTA · 11:50 PM",u:"https://nta.ac.in/Download/Notice/Notice_20261221224400.pdf"},
+ {id:"cuetpg-exam-2027",t:"CUET (PG) 2027 — examination begins",d:"2027-03-02",n:"NTA · date-wise schedule to follow",u:"https://nta.ac.in/Download/Notice/Notice_20261221224400.pdf"}
+];
+const DIR=[
+{r:"JK",t:"JKSSB recruitment notices",s:"J&K government jobs",u:"https://jkssb.nic.in/"},
+{r:"JK",t:"JKPSC official site",s:"J&K Public Service Commission",u:"https://jkpsc.nic.in/"},
+{r:"IN",t:"National Scholarship Portal",s:"Central and state scholarships",u:"https://scholarships.gov.in/"},
+{r:"IN",t:"Staff Selection Commission",s:"Central recruitment notices",u:"https://ssc.gov.in/"},
+{r:"IN",t:"NCERT textbooks",s:"Free official textbooks",u:"https://ncert.nic.in/textbook.php"},
+{r:"IN",t:"SWAYAM",s:"Free government online courses",u:"https://swayam.gov.in/"},
+{r:"IN",t:"National Career Service",s:"Government jobs portal",u:"https://www.ncs.gov.in/"},
+{r:"IN",t:"AICTE Internship Portal",s:"Internships; check the host",u:"https://internship.aicte-india.org/"},
+{r:"IN",t:"Constitution of India",s:"Official text for polity prep",u:"https://legislative.gov.in/constitution-of-india/"}
+];
+let cat="all",live=[],dr="all";
+const CATS=[["all","All"],["exams","Exams"],["results","Results"],["scholarships","Scholarships"],["jobs","Jobs"],["jk","J&K"]];
+const items=()=>[...live,...NEWS].filter(x=>cat==="all"||x.c===cat);
+function newsCard(x){return `<div class="card"><span class="tag ${x.live?"l":""}">${x.live?"Live":esc(x.c)}</span><span class="meta">${esc(x.d?fmt(x.d):"")} · ${esc(x.src)}</span><h3>${esc(x.t)}</h3><p>${esc(x.s)}</p>${lnk(x.u)}</div>`}
+function deadCard(x){const n=left(x.d),on=st.saved.includes(x.id),cl=n<0?"x":n<=7?"u":"";return `<div class="card dl"><div class="d ${cl}"><b>${n<0?"✓":n===0?"Today":n}</b><small>${n<0?"closed":n===0?"":n===1?"day left":"days left"}</small></div><div class="t"><h3 style="margin:0">${esc(x.t)}</h3><p>${fmt(x.d)} · ${esc(x.n)}</p>${lnk(x.u,"Open ↗")} · <a href="https://wa.me/?text=${encodeURIComponent(x.t+" — "+fmt(x.d)+" "+safe(x.u))}" target="_blank" rel="noopener noreferrer">Share ↗</a></div><button class="star ${on?"on":""}" data-star="${x.id}" aria-label="Save deadline">${on?"★":"☆"}</button></div>`}
+function render(){
+ $("#chips").innerHTML=CATS.map(c=>`<button class="chip ${cat===c[0]?"on":""}" data-cat="${c[0]}">${c[1]}</button>`).join("");
+ const it=items();$("#newsList").innerHTML=it.map(newsCard).join("")||`<p class="note">No stories in this category yet. Tap Live refresh to search for more.</p>`;
+ $("#topNews").innerHTML=[...live,...NEWS].slice(0,3).map(newsCard).join("");
+ $("#deadList").innerHTML=DEAD.map(deadCard).join("");
+ $("#topDead").innerHTML=DEAD.filter(x=>left(x.d)>=0).slice(0,3).map(deadCard).join("");
+ $("#dchips").innerHTML=[["all","All"],["JK","J&K"],["IN","National"]].map(c=>`<button class="chip ${dr===c[0]?"on":""}" data-dr="${c[0]}">${c[1]}</button>`).join("");
+ $("#dir").innerHTML=DIR.filter(x=>dr==="all"||x.r===dr).map(x=>`<div class="card"><span class="tag">${x.r==="JK"?"J&K":"National"}</span><h3>${esc(x.t)}</h3><p>${esc(x.s)}</p>${lnk(x.u,"Open official site ↗")}</div>`).join("");
+ const tk=[...live,...NEWS].map(x=>`<span>${esc(x.t)}</span>`).join("");$("#trk").innerHTML=tk+tk;
+ const nx=[...DEAD,...st.ex].sort((a,b)=>a.d<b.d?-1:1).find(x=>left(x.d)>=0);
+ $("#nextCd").innerHTML=nx?`<div class="n">${left(nx.d)===0?"Today":left(nx.d)}</div><div><small>NEXT DEADLINE${left(nx.d)>0?" · DAYS TO GO":""}</small><b>${esc(nx.t)}</b></div>`:`<div><b>No upcoming deadlines tracked</b></div>`;
+ stats()}
+function streak(){let n=0,d=today();if(!(st.mins[iso(d)]>0))d.setDate(d.getDate()-1);while(st.mins[iso(d)]>0){n++;d.setDate(d.getDate()-1)}return n}
+function stats(){const m=st.mins[iso(new Date())]||0;$("#sMin").textContent=m;$("#sStr").textContent=streak();$("#sSav").textContent=st.saved.length;$("#goalTxt").textContent=m+" / 100 min";$("#goalBar").style.width=Math.min(100,m)+"%"}
+function tab(id){$$(".view").forEach(v=>v.hidden=v.id!=="v-"+id);$$(".bot button").forEach(b=>b.classList.toggle("on",b.dataset.tab===id));window.scrollTo(0,0)}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(t)tab(t.dataset.tab);
+ const c=e.target.closest("[data-cat]");if(c){cat=c.dataset.cat;render()}
+ const r=e.target.closest("[data-dr]");if(r){dr=r.dataset.dr;render()}
+ const s=e.target.closest("[data-star]");if(s){const i=s.dataset.star,k=st.saved.indexOf(i);k<0?st.saved.push(i):st.saved.splice(k,1);save();render();toast(k<0?"Saved":"Removed")}
+ const o=e.target.closest("[data-qi]");if(o)answer(+o.dataset.qi,+o.dataset.oi,o)});
+function clock(){const n=new Date();$("#clk").textContent=n.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});$("#dt").textContent=n.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"});const h=n.getHours();$("#greet").textContent=h<12?"Good morning ☀️":h<17?"Good afternoon 🌤️":"Good evening 🌙"}
+clock();setInterval(clock,15000);
+
+/* focus timer */
+let pm={mode:"focus",run:false,end:0,rem:1500};const dur=m=>m==="focus"?1500:300;
+function pmDraw(){const r=pm.run?Math.max(0,Math.round((pm.end-Date.now())/1000)):pm.rem;
+ $("#pmTime").textContent=pad(Math.floor(r/60))+":"+pad(r%60);$("#pmMode").textContent=pm.mode==="focus"?"FOCUS":"BREAK";$("#pmGo").textContent=pm.run?"Pause":"Start";
+ $("#pmRing").style.setProperty("--p",(1-r/dur(pm.mode))*360+"deg");if(pm.run&&r<=0)pmDone()}
+function pmDone(){pm.run=false;if(pm.mode==="focus"){const k=iso(new Date());st.mins[k]=(st.mins[k]||0)+25;save();stats();toast("Focus session complete. Take a break!")}else toast("Break over. Ready to focus?");pm.mode=pm.mode==="focus"?"break":"focus";pm.rem=dur(pm.mode);pmDraw()}
+$("#pmGo").onclick=()=>{if(pm.run){pm.rem=Math.max(0,Math.round((pm.end-Date.now())/1000));pm.run=false}else{pm.end=Date.now()+pm.rem*1000;pm.run=true}pmDraw()};
+$("#pmReset").onclick=()=>{pm.run=false;pm.rem=dur(pm.mode);pmDraw()};
+$("#pmSkip").onclick=()=>{pm.run=false;pm.mode=pm.mode==="focus"?"break":"focus";pm.rem=dur(pm.mode);pmDraw()};
+$("#pmSkip").textContent="Switch";setInterval(pmDraw,500);
+
+/* study mentor */
+let Q=[];
+const topic=()=>{const t=$("#topic").value.trim();if(!t)toast("Enter a topic first");return t};
+async function ask(btn,fn){btn.disabled=true;try{await fn()}catch(e){$("#out").hidden=false;$("#out").textContent=e&&e.code==="not_granted"?"Permission was declined.":e&&e.code==="rate_limited"?"Too many requests. Try again in a minute.":"The AI mentor is unavailable right now."}btn.disabled=false}
+$("#aiNotes").onclick=function(){const t=topic();if(!t)return;$("#quiz").innerHTML="";ask(this,async()=>{const o=$("#out");o.hidden=false;o.textContent="Thinking…";await S(`You are a careful study mentor for ${$("#exam").value} students in India. Write concise revision notes on "${t}": 6-8 key points, important terms, 2 common mistakes, and 1 active-recall question. Plain text, no markdown tables. If you are unsure of a fact, say so.`,{cache:false,onText:({text})=>{o.textContent=text}})})};
+$("#aiQuiz").onclick=function(){const t=topic();if(!t)return;$("#out").hidden=true;ask(this,async()=>{$("#quiz").innerHTML='<p class="note">Writing questions…</p>';
+ const r=await S.json(`Write 5 multiple-choice questions on "${t}" for ${$("#exam").value} preparation. Return ONLY a JSON array: [{"q":string,"o":[4 strings],"a":index 0-3 of the correct option,"e":one-sentence explanation}]. Only include facts you are confident are correct.`,{cache:false});
+ Q=(Array.isArray(r)?r:[]).filter(x=>x&&x.q&&Array.isArray(x.o)&&x.o.length>=2).slice(0,5);if(!Q.length)throw new Error("bad");
+ $("#quiz").innerHTML=Q.map((q,i)=>`<div class="card" id="q${i}"><b>${i+1}. ${esc(q.q)}</b>${q.o.map((v,j)=>`<button class="opt" data-qi="${i}" data-oi="${j}">${esc(v)}</button>`).join("")}<p class="note" id="e${i}"></p></div>`).join("")})};
+function answer(i,j,el){const q=Q[i];if(!q||$("#q"+i).dataset.done)return;$("#q"+i).dataset.done=1;$$(`#q${i} .opt`).forEach((b,k)=>{if(k===q.a)b.classList.add("ok");else if(b===el)b.classList.add("no")});$("#e"+i).textContent=(j===q.a?"✓ Correct. ":"✗ Not quite. ")+(q.e||"")}
+$("#tpl").onclick=()=>{const t=topic();if(!t)return;$("#quiz").innerHTML="";const o=$("#out");o.hidden=false;o.textContent=`Revision checklist: ${t}\n\n1. Define the topic and its scope.\n2. List core principles, provisions or processes.\n3. Note key facts, dates and exceptions from prescribed sources.\n4. Link it to past exam questions.\n5. Write common misconceptions and verify them.\n\nActive recall: explain it aloud in 90 seconds without notes.`};
+
+/* live news via Claude + web search */
+if($("#liveBtn")){
+$("#liveBtn").onclick=async function(){const b=this;b.disabled=true;$("#newsNote").textContent="Searching the web for the latest education news…";
+ try{const r=await S.json(`Today is ${new Date().toDateString()}. Search the web for the latest ${cat==="jk"?"Jammu & Kashmir (JKSSB, JKPSC, JKBOSE, J&K government exams and recruitment)":"India education"} news from the past 7 days: exam notifications, results, admit cards, scholarships and recruitment. Return ONLY a JSON array of up to 8 objects: {"title": paraphrased headline max 90 chars, "summary": max 25 words in your own words, "category": "exams"|"results"|"scholarships"|"jobs", "date": "YYYY-MM-DD", "source": publisher name, "url": https link}. No markdown.`,{webSearch:true,cache:false});
+  const ok=["exams","results","scholarships","jobs"];
+  live=(Array.isArray(r)?r:[]).filter(x=>x&&x.title&&safe(x.url)).slice(0,8).map(x=>({live:1,c:cat==="jk"?"jk":ok.includes(x.category)?x.category:"exams",t:String(x.title).slice(0,140),s:String(x.summary||"").slice(0,220),d:/^\d{4}-\d{2}-\d{2}$/.test(x.date)?x.date:"",src:String(x.source||"Web").slice(0,60),u:safe(x.url)}));
+  $("#newsNote").textContent=live.length?"Live results from a web search just now. Always confirm on the official site.":"No new stories found. Showing the saved snapshot.";render()}
+ catch(e){$("#newsNote").textContent=e&&e.code==="not_granted"?"Live refresh needs your permission.":"Live refresh is unavailable right now. Showing the saved snapshot."}
+ b.disabled=false};
+}
+
+(async()=>{try{S=await claude.use("sample")}catch(e){}if(S){$("#aiNotes").hidden=false;$("#aiQuiz").hidden=false;$("#fcAi").hidden=false;try{if((await S.limits()).webSearch)$("#liveBtn").hidden=false}catch(e){}}})();
+/* tools */
+let sub="ex",fcShow=false;const IV=[0,1,3,7,14,30],DAYN=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],td=()=>iso(new Date());
+const addD=n=>{const d=today();d.setDate(d.getDate()+n);return iso(d)};
+const SCH=[
+{n:"Pre-Matric Scholarship for SC students",l:[0],c:["SC"],u:"https://scholarships.gov.in/"},
+{n:"Post-Matric Scholarship for SC students",l:[1,2,3],c:["SC"],u:"https://scholarships.gov.in/"},
+{n:"Pre-Matric Scholarship for ST students",l:[0],c:["ST"],u:"https://scholarships.gov.in/"},
+{n:"Post-Matric Scholarship for ST students",l:[1,2,3],c:["ST"],u:"https://scholarships.gov.in/"},
+{n:"Pre-Matric Scholarship for Minorities",l:[0],c:["Minority"],u:"https://scholarships.gov.in/"},
+{n:"Post-Matric Scholarship for Minorities",l:[1,2,3],c:["Minority"],u:"https://scholarships.gov.in/"},
+{n:"Merit-cum-Means Scholarship for Minorities (professional courses)",l:[2,3],c:["Minority"],u:"https://scholarships.gov.in/"},
+{n:"PM-USP Central Sector Scholarship (merit-based)",l:[2,3],u:"https://school.careers360.com/articles/pm-usp-scholarship-2026"},
+{n:"AICTE Pragati Scholarship for girls in technical education",l:[2],g:"F",u:"https://www.aicte-india.org/"},
+{n:"PMSSS for J&K and Ladakh students studying outside",l:[2],jk:1,u:"https://www.aicte-india.org/"},
+{n:"National Means-cum-Merit Scholarship (NMMS)",l:[0,1],u:"https://scholarships.gov.in/"},
+{n:"Aditya Birla Capital Scholarship for girls",l:[1,2],g:"F",p:1,u:"https://www.thehansindia.com/hans/young-hans/scholarships-1132752"},
+{n:"Browse every scheme on the National Scholarship Portal",l:[0,1,2,3],u:"https://scholarships.gov.in/"}];
+function tools(){
+ $$("[data-sub]").forEach(b=>b.classList.toggle("on",b.dataset.sub===sub));$$(".sub").forEach(d=>d.hidden=d.id!=="t-"+sub);
+ $("#exList").innerHTML=[...st.ex].sort((a,b)=>a.d<b.d?-1:1).map(e=>{const n=left(e.d);return `<div class="card dl"><div class="d ${n<0?"x":n<=14?"u":""}"><b>${n<0?"✓":n}</b><small>${n<0?"done":"days left"}</small></div><div class="t"><h3 style="margin:0">${esc(e.t)}</h3><p>${fmt(e.d)}</p></div><button class="star" data-delex="${e.id}" aria-label="Delete">✕</button></div>`}).join("")||`<p class="note">Add your exam to see the days left here and on Home.</p>`;
+ const dn=(new Date().getDay()+6)%7,dn2=st.tasks.filter(t=>t.done).length;
+ $("#plBar").style.width=(st.tasks.length?dn2/st.tasks.length*100:0)+"%";$("#plTxt").textContent=dn2+" of "+st.tasks.length+" done";
+ $("#plList").innerHTML=DAYN.map((n,i)=>{const ts=st.tasks.filter(t=>t.day===i);return ts.length?`<div class="card"><b>${n}${i===dn?" · today":""}</b>${ts.map(t=>`<div class="dl" style="margin-top:8px"><input type="checkbox" style="width:22px;height:22px" data-task="${t.id}" ${t.done?"checked":""} aria-label="Done"><div class="t" ${t.done?'style="text-decoration:line-through;opacity:.6"':""}>${esc(t.t)}</div><button class="star" data-deltask="${t.id}" aria-label="Delete">✕</button></div>`).join("")}</div>`:""}).join("")||`<p class="note">No tasks yet. Add what you plan to study each day.</p>`;
+ const due=st.cards.filter(c=>c.due<=td());$("#fcInfo").textContent=due.length+" due · "+st.cards.length+" cards";
+ $("#fcRev").innerHTML=due.length?`<b>${esc(due[0].f)}</b>${fcShow?`<p class="out">${esc(due[0].b)}</p><div class="row"><button class="btn o" data-fcg="0">Again</button><button class="btn g" data-fcg="1">Got it</button></div>`:`<div class="row" style="margin-top:10px"><button class="btn" data-fcshow="1">Show answer</button></div>`}`:`<p class="note">${st.cards.length?"All caught up. Come back tomorrow.":"Add your first card below."}</p>`}
+document.addEventListener("click",e=>{const g=k=>e.target.closest(k);let b;
+ if(b=g("[data-sub]")){sub=b.dataset.sub;tools()}
+ if(b=g("[data-delex]")){st.ex=st.ex.filter(x=>String(x.id)!==b.dataset.delex);save();tools();render()}
+ if(b=g("[data-deltask]")){st.tasks=st.tasks.filter(x=>String(x.id)!==b.dataset.deltask);save();tools()}
+ if(g("[data-fcshow]")){fcShow=true;tools()}
+ if(b=g("[data-fcg]")){const c=st.cards.filter(x=>x.due<=td())[0];if(c){c.box=b.dataset.fcg==="1"?Math.min(c.box+1,5):0;c.due=addD(IV[c.box]);st.cards=st.cards.filter(x=>x!==c);st.cards.push(c)}fcShow=false;save();tools()}});
+document.addEventListener("change",e=>{const c=e.target.closest("[data-task]");if(c){const t=st.tasks.find(x=>String(x.id)===c.dataset.task);if(t){t.done=c.checked;save();tools()}}});
+$("#exAdd").onclick=()=>{const t=$("#exT").value.trim(),d=$("#exD").value;if(!t||!d)return toast("Enter a name and date");st.ex.push({id:Date.now(),t:t.slice(0,60),d});save();$("#exT").value="";tools();render();toast("Countdown added")};
+$("#plAdd").onclick=()=>{const t=$("#plT").value.trim();if(!t)return toast("Enter a task");st.tasks.push({id:Date.now(),day:+$("#plD").value,t:t.slice(0,80),done:false});save();$("#plT").value="";tools()};
+$("#fcAdd").onclick=()=>{const f=$("#fcF").value.trim(),b=$("#fcB").value.trim();if(!f||!b)return toast("Fill both sides");st.cards.push({id:Date.now(),f:f.slice(0,200),b:b.slice(0,400),box:0,due:td()});save();$("#fcF").value=$("#fcB").value="";tools();toast("Card added")};
+$("#fcAi").onclick=async function(){const t=$("#fcT").value.trim();if(!t)return toast("Enter a topic");this.disabled=true;try{const r=await S.json(`Make 6 flashcards on "${t}" for exam revision. Return ONLY JSON: [{"f":question or term,"b":short accurate answer}]. Only include facts you are confident are correct.`,{cache:false});const a=(Array.isArray(r)?r:[]).filter(x=>x&&x.f&&x.b).slice(0,6);a.forEach((x,i)=>st.cards.push({id:Date.now()+i,f:String(x.f).slice(0,200),b:String(x.b).slice(0,400),box:0,due:td()}));save();tools();toast(a.length?a.length+" cards added":"No cards made")}catch(e){toast(e&&e.code==="not_granted"?"Permission declined":"AI is unavailable right now")}this.disabled=false};
+$("#elGo").onclick=()=>{const l=+$("#elL").value,c=$("#elC").value,g=$("#elG").value,jk=$("#elJ").checked;const r=SCH.filter(s=>s.l.includes(l)&&(!s.c||s.c.includes(c))&&(!s.g||s.g===g)&&(!s.jk||jk));$("#elOut").innerHTML=r.map(s=>`<div class="card"><span class="tag">${s.p?"Private":"Government"}</span><h3>${esc(s.n)}</h3>${lnk(s.u,"Official info ↗")}</div>`).join("")+`<p class="note">These are schemes worth checking, not a guarantee. Income, marks, domicile and course limits apply. Confirm on the official portal before applying.</p>`};
+render();pmDraw();tools();
+/* Official notices and previous-paper directory: source links only; no fabricated live feed. */
+const OFFICIAL_UPDATES=[
+ {id:"jkssb-calendar-2027",d:"24 December 2026",b:"JKSSB",type:"Exams",status:"Schedule published",tone:"schedule",t:"JKSSB Annual Examination Calendar 2027",s:"JKSSB has issued its tentative advance calendar for OMR examinations, skill tests, PET and PST during 2027. This is a planning calendar; exact date-wise schedules will be issued separately.",detail:["March 2027: PET/PST is tentatively listed for Sub-Inspector, Constable (Executive), Constable (Armed/IRP), Sub-Inspector (Telecommunication), Constable (Telecommunication), Constable (Photographer) and Warder.","February/March 2027: OMR examinations are tentatively listed for multiple Health & Medical Education Department posts.","The Board states that exact date-wise examination schedules will be notified separately."],u:"https://jkssb.nic.in/Pdf/Annual_Calendar_2027_24122026.pdf",v:"Official JKSSB PDF",tags:["JKSSB","Exams"]},
+ {id:"jkssb-advt-13-2026",d:"24 December 2026",b:"JKSSB",type:"Recruitment",status:"409 posts · applications from 5 Jan",tone:"open",t:"JKSSB Advertisement No. 13 of 2026 — 409 vacancies",s:"The new UT, divisional and district cadre recruitment advertisement covers 11 departments. Online applications are scheduled from 5 January to 3 February 2027.",detail:["Total advertised posts: 409 across 11 departments. Department-wise counts include Public Works (R&B) 110; Finance 89; General Administration 75; Jal Shakti 61; Health & Medical Education 25; Food, Civil Supplies & Consumer Affairs 17; Higher Education 12; Tourism 10; Transport 4; Agriculture 3; and Home 3.","Application window: 5 January 2027 to 3 February 2027. The Board states that the last date is the cut-off date for domicile and other eligibility documents.","Domicile: applicants must be domiciles of the Union Territory of Jammu and Kashmir.","Application fee: ₹700; ₹600 for SC, ST-1, ST-2, EWS and PwBD candidates, as specified in the advertisement.","Examination: objective-type MCQs in English, with negative marking of one-fourth of the marks assigned to a question. Post-wise qualifications and criteria are in Annexure-A; verify the exact post before applying."],u:"https://jkssb.nic.in/Pdf/ADVT_13OF2026_24122026.pdf",v:"Official JKSSB advertisement PDF",tags:["JKSSB","Recruitment"]},
+ {id:"jkssb-si-answer-key",d:"26 December 2026 · listed by JKSSB",b:"JKSSB",type:"Results",status:"Answer key notice",tone:"new",t:"Sub-Inspector (Telecommunication): provisional answer key",s:"JKSSB's What's New page lists a provisional answer key for the OMR written examination held on 23 December 2026.",detail:["Candidates should use the official notice to check the answer-key challenge procedure and any applicable deadline.","Check the Board's latest notice page for the actual PDF and subsequent final answer key."],u:"https://jkssb.nic.in/Whatsnew.html",v:"JKSSB What's New",tags:["JKSSB","Results"]},
+ {id:"jkssb-constable-postpone",d:"26 December 2026 · listed by JKSSB",b:"JKSSB",type:"Exams",status:"Rescheduling notice",tone:"schedule",t:"Constable (Telecommunication): examination postponed / rescheduled",s:"JKSSB has listed a postponement and rescheduling notice for the OMR written examination under Advertisement Notification No. 15 of 2025.",detail:["Candidates should not rely on an earlier examination date without checking the latest Board notice.","The revised date and any revised admit-card instructions must be taken from the official notice."],u:"https://jkssb.nic.in/Whatsnew.html",v:"JKSSB What's New",tags:["JKSSB","Exams"]},
+ {id:"nta-cuet-pg-2027",d:"21 December 2026",b:"NTA",type:"Admissions",status:"Applications open",tone:"open",t:"CUET (PG) 2027 — application window and examination schedule",s:"NTA has invited applications for postgraduate admissions through CUET (PG) 2027. The examination is scheduled to begin from 2 March 2027 onwards.",detail:["Regular application and fee-payment deadline: 11 January 2027, up to 11:50 PM.","Late-fee application window: 12–15 January 2027, up to 11:50 PM; late fee stated in the notice: ₹500.","Correction window: 16–18 January 2027.","Exam-city intimation: 10 February 2027. Admit card: 23 February 2027. Examination: 2 March 2027 onwards.","NTA states that 109 subjects are offered. Candidates must verify course-specific eligibility with participating universities."],u:"https://nta.ac.in/Download/Notice/Notice_20261221224400.pdf",v:"Official NTA public notice",tags:["NTA","Admissions"]},
+ {id:"jkssb-whatsnew",d:"Continuously updated",b:"JKSSB",type:"Official feed",status:"Latest Board notices",tone:"new",t:"JKSSB latest notices: document verification, admit cards, answer keys and results",s:"The Board lists document verification for Female MPHW/Male MPHW candidates on 1, 4 and 5 January 2027, alongside the latest recruitment and examination notices.",detail:["Female MPHW/Male MPHW document verification is listed for 1 January, 4 January and 5 January 2027. Candidates should check the Board notice for the candidate list, venue and reporting instructions.","The current listing also includes the 2027 annual calendar, Advertisement No. 13 of 2026, a Constable (Telecommunication) rescheduling notice and the Sub-Inspector (Telecommunication) provisional answer key."],u:"https://jkssb.nic.in/Whatsnew.html",v:"Official JKSSB live index",tags:["JKSSB","Results","Exams"]},
+ {id:"jkssb-advertisements",d:"Continuously updated",b:"JKSSB",type:"Recruitment",status:"Official advertisement index",tone:"new",t:"All JKSSB recruitment advertisements for 2026",s:"The official advertisement index currently lists Notifications 01–13 of 2026, including the latest Notification No. 13 dated 24 December 2026.",detail:["Open the index to compare advertisement numbers and dates and to locate the original PDF for each recruitment.","Always check later corrigenda, extensions and application instructions before submitting an application."],u:"https://jkssb.nic.in/Advertisement.html",v:"Official JKSSB advertisement index",tags:["JKSSB","Recruitment"]}
+,
+ {id:"upsc-ese-result-2026",d:"17 December 2026",b:"UPSC",type:"Results",status:"Result published",tone:"new",t:"Engineering Services Examination 2026 — final result",s:"UPSC has published the final recommendation lists for the Engineering Services Examination 2026 following the written examination and personality tests.",detail:["The press note contains the lists of candidates recommended for appointment to services/posts.","Candidates should consult the official result document for discipline-wise details and any conditions."],u:"https://www.upsc.gov.in/uploads/2026/12/FR_ESME_2026_Eng_17122026.pdf",v:"Official UPSC result PDF",tags:["UPSC","Results"]},
+ {id:"upsc-ies-iss-result-2026",d:"8 December 2026",b:"UPSC",type:"Results",status:"Result published",tone:"new",t:"Indian Economic Service / Indian Statistical Service Examination 2026 — final result",s:"UPSC has published the final recommendation lists for IES and ISS 2026 after the written examination and personality tests.",detail:["The official press note provides the recommended candidates and vacancy information for both services.","Refer to the official PDF for provisional candidature notes and service-specific details."],u:"https://www.upsc.gov.in/uploads/2026/12/FR-IES-2026-Engl-081226.pdf",v:"Official UPSC result PDF",tags:["UPSC","Results"]}
+];
+const OFFICIAL_PAPERS=[
+ {b:"JKSSB",t:"JKSSB Previous Year Question Papers",s:"Post-wise papers including various 2026, 2025, 2024 and earlier examinations, where published by the Board.",u:"https://www.jkssb.nic.in/QP.html",k:"JKSSB J&K recruitment papers objective tests"},
+ {b:"JKPSC",t:"JKPSC Previous Year Question Papers",s:"Combined Competitive Examination prelims, mains, screening tests and departmental examinations.",u:"https://jkpsc.nic.in/static/forms/Old_questionPapers.html",k:"JKPSC KAS CCE prelims mains papers"},
+ {b:"JKPSC",t:"JKPSC CCE Mains papers by year",s:"Compulsory and optional papers for available years, including 2025, 2024, 2023, 2022, 2021 and 2018.",u:"https://jkpsc.nic.in/static/forms/old_paper_KAS_MAINS.html",k:"JKPSC CCE KAS mains compulsory optional"},
+ {b:"UPSC",t:"UPSC Previous Year Question Papers",s:"Official searchable repository of Civil Services, CDS, NDA, CAPF and other examination papers.",u:"https://www.upsc.gov.in/exam-documents/question-papers/",k:"UPSC civil services prelims mains CDS NDA CAPF"},
+ {b:"UPSC",t:"UPSC Previous Papers Archive",s:"Older examination papers in the official archive.",u:"https://www.upsc.gov.in/archived-exam-documents/question-papers/",k:"UPSC older archived papers"},
+ {b:"NTA",t:"NTA past papers and answer keys",s:"Official preparation resources with past papers and answer keys for supported examinations.",u:"https://nta.gov.in/prepare/",k:"NTA JEE NEET CUET UGC NET papers answer keys"},
+ {b:"JEE Main",t:"JEE Main question papers",s:"Examination-specific question-paper resources on the official JEE Main portal.",u:"https://jeemain.nta.nic.in/",k:"JEE Main physics chemistry mathematics papers"},
+ {b:"SSC",t:"SSC candidate resources",s:"Official examination notices, candidate portal and examination resources. Some response sheets or papers may require candidate login.",u:"https://ssc.gov.in/",k:"SSC CGL CHSL MTS GD CPO question papers"}
+];
+function officialCard(x){const tone=x.tone==="open"?"pill-open":x.tone==="schedule"?"pill-schedule":"pill-new";return '<article class="card update-card '+(x.tone==="schedule"?"urgent":"")+'"><div class="update-head"><span class="tag">'+esc(x.b)+'</span><span class="verified">OFFICIAL SOURCE</span><span class="tag '+tone+'">'+esc(x.status)+'</span></div><div class="update-date">'+esc(x.d)+' · '+esc(x.type)+'</div><h3>'+esc(x.t)+'</h3><p class="update-summary">'+esc(x.s)+'</p><details><summary>Read key details inside StudentOne</summary><div class="detail-body"><ul>'+x.detail.map(z=>'<li>'+esc(z)+'</li>').join("")+'</ul><p><b>Source:</b> '+esc(x.v)+'</p></div></details><div class="source-row"><span class="meta">Verified source · Summary may not include every condition</span>'+lnk(x.u,"Original notice ↗")+'</div></article>'}
+function paperCard(x){return '<div class="card"><span class="tag">'+esc(x.b)+'</span><span class="verified">OFFICIAL SOURCE</span><h3>'+esc(x.t)+'</h3><p>'+esc(x.s)+'</p>'+lnk(x.u,"Open papers ↗")+'</div>'}
+let AUTO_UPDATES=[],updateFilter="all";
+function allUpdates(){const known=new Set(OFFICIAL_UPDATES.map(x=>x.t.trim().toLowerCase()));return [...OFFICIAL_UPDATES,...AUTO_UPDATES.filter(x=>!known.has(x.t.trim().toLowerCase()))].sort((a,b)=>(b.sortDate||"").localeCompare(a.sortDate||""))}
+function renderOfficial(){const q=($("#notifySearch")?.value||"").toLowerCase();const all=allUpdates();const list=all.filter(x=>(updateFilter==="all"||x.tags.includes(updateFilter)||x.type===updateFilter)&&(x.b+" "+x.t+" "+x.s+" "+x.status+" "+x.detail.join(" ")).toLowerCase().includes(q));$("#notifyList").innerHTML=list.map(officialCard).join("")||'<p class="empty-state">No matching updates. Try a broader search.</p>';$("#homeUpdateCount").textContent=String(all.length).padStart(2,"0");const stamp=document.querySelector("#feedUpdated");if(stamp)stamp.textContent="Feed refreshed 26 December 2026 · official sources";const p=($("#paperSearch")?.value||"").toLowerCase();$("#paperList").innerHTML=OFFICIAL_PAPERS.filter(x=>(x.b+" "+x.t+" "+x.s+" "+x.k).toLowerCase().includes(p)).map(paperCard).join("")||'<p class="note">No matching paper repositories. Try another search.</p>';$("#newsList").innerHTML=all.map(officialCard).join("");$("#topNews").innerHTML=all.slice(0,4).map(officialCard).join("");const ticker=all.slice(0,12).map(x=>`<span>${esc(x.t)}</span>`).join("");$("#trk").innerHTML=ticker+ticker}
+$("#notifySearch").addEventListener("input",renderOfficial);$("#paperSearch").addEventListener("input",renderOfficial);document.addEventListener("click",e=>{const f=e.target.closest("[data-uf]");if(f){updateFilter=f.dataset.uf;document.querySelectorAll("[data-uf]").forEach(b=>b.classList.toggle("on",b===f));renderOfficial()}});renderOfficial();AUTO_UPDATES=[{"id":"jkssb-dv-mphw-feed","d":"Latest JKSSB notice listing","sortDate":"2026-12-26","b":"JKSSB","type":"Recruitment","status":"Document verification scheduled","tone":"schedule","t":"Female/Male MPHW: document verification scheduled for 1, 4 and 5 January 2027","s":"JKSSB has listed document verification for candidates falling within the consideration zone for Female MPHW and Male Multi-Purpose Health Worker posts.","detail":["The listed dates are 1 January, 4 January and 5 January 2027.","Candidates must consult the official notice for their name, reporting time, venue and required original documents."],"u":"https://jkssb.nic.in/Whatsnew.html","v":"Official JKSSB What's New","tags":["JKSSB","Recruitment"]},{"id":"jkssb-si-answer-feed","d":"Latest JKSSB notice listing","sortDate":"2026-12-26","b":"JKSSB","type":"Results","status":"Provisional answer key","tone":"new","t":"Sub-Inspector (Telecommunication): provisional answer key for 23 December examination","s":"JKSSB lists a provisional answer key for the OMR written examination held on 23 December 2026.","detail":["Candidates should consult the official notice for the answer-key PDF, objection process and applicable deadlines.","A provisional answer key may be revised after consideration of valid objections."],"u":"https://jkssb.nic.in/Whatsnew.html","v":"Official JKSSB What's New","tags":["JKSSB","Results"]},{"id":"jkssb-constable-reschedule-feed","d":"Latest JKSSB notice listing","sortDate":"2026-12-26","b":"JKSSB","type":"Exams","status":"Rescheduling notice","tone":"schedule","t":"Constable (Telecommunication): OMR examination postponement and rescheduling notice","s":"JKSSB has listed a notice concerning postponement and rescheduling of the OMR written examination under Advertisement Notification No. 15 of 2025.","detail":["Candidates should not rely on previously announced examination dates without checking the latest Board notice.","Use the official notice for the revised date and any updated admit-card instructions."],"u":"https://jkssb.nic.in/Whatsnew.html","v":"Official JKSSB What's New","tags":["JKSSB","Exams"]},{"id":"jkssb-calendar-2027-feed","d":"24 December 2026","sortDate":"2026-12-24","b":"JKSSB","type":"Exams","status":"Annual calendar issued","tone":"schedule","t":"JKSSB Annual Examination Calendar 2027 issued","s":"The Board has issued its tentative calendar for OMR examinations, skill tests, PET and PST during 2027.","detail":["The 2027 calendar is tentative and lists examination activity across several advertised non-gazetted posts.","The Board states that exact date-wise examination schedules will be issued separately.","Candidates should continue checking the Board's latest notices for changes."],"u":"https://jkssb.nic.in/Pdf/Annual_Calendar_2027_24122026.pdf","v":"Official JKSSB calendar PDF","tags":["JKSSB","Exams"]},{"id":"jkssb-advt13-feed","d":"24 December 2026","sortDate":"2026-12-24","b":"JKSSB","type":"Recruitment","status":"409 vacancies · opens 5 Jan","tone":"open","t":"JKSSB Advertisement Notification No. 13 of 2026: 409 posts","s":"A new recruitment advertisement for UT, divisional and district cadre posts across 11 departments.","detail":["Total posts advertised: 409 across 11 departments.","Online application period: 5 January to 3 February 2027.","The advertisement specifies domicile, qualifications, age, fee and post-wise eligibility conditions. Review the complete PDF and corrigenda before applying."],"u":"https://jkssb.nic.in/Pdf/ADVT_13OF2026_24122026.pdf","v":"Official JKSSB advertisement PDF","tags":["JKSSB","Recruitment"]},{"id":"nta-ugcnet-attendance-2026","d":"23 December 2026","sortDate":"2026-12-23","b":"NTA","type":"Results","status":"New notice","tone":"new","t":"UGC-NET December 2026: subject-wise attendance","s":"NTA has published the subject-wise attendance information for the December 2026 UGC-NET examination.","detail":["The notice relates to subject-wise attendance in the UGC-NET December 2026 examination.","Candidates should consult the original NTA notice for the full attendance data and any accompanying details."],"u":"https://examination.nta.gov.in/notices/?exam=ugc-net","v":"Official NTA notice listing","tags":["NTA","Results"]},{"id":"nta-jee-correction-2027","d":"22 December 2026","sortDate":"2026-12-22","b":"NTA","type":"Admissions","status":"Correction window notice","tone":"new","t":"JEE (Main) 2027 Session 1: category correction window reopened for eligible Himachal Pradesh candidates","s":"NTA has published a notice reopening the category-correction window for eligible candidates from Himachal Pradesh.","detail":["This notice is specifically for eligible candidates from Himachal Pradesh; it is not a general correction-window reopening for all candidates.","Read the official notice to confirm the eligibility criteria, dates and procedure."],"u":"https://examination.nta.gov.in/notices/","v":"Official NTA notices","tags":["NTA","Admissions"]},{"id":"nta-cuetpg-2027","d":"21 December 2026","sortDate":"2026-12-21","b":"NTA","type":"Admissions","status":"Applications open","tone":"open","t":"CUET (PG) 2027: applications open for postgraduate admissions","s":"NTA has invited applications for CUET (PG) 2027 for postgraduate programmes at participating universities and institutions.","detail":["Application period: 21 December 2026 to 11 January 2027, up to 11:50 PM.","Late-fee application period: 12–15 January 2027, up to 11:50 PM.","Correction window: 16–18 January 2027.","Examination is scheduled from 2 March 2027 onwards. Exam-city information is scheduled for 10 February and admit-card availability for 23 February 2027.","Check the information bulletin and participating-university eligibility before applying."],"u":"https://nta.gov.in/exams/cuet-pg","v":"Official NTA CUET (PG) page","tags":["NTA","Admissions"]},{"id":"nta-shreshta-city-2027","d":"20 December 2026","sortDate":"2026-12-20","b":"NTA","type":"Exams","status":"Exam city intimation","tone":"new","t":"SHRESHTA (NETS) 2027: advance intimation of examination city","s":"NTA has published advance examination-city intimation for applicants to SHRESHTA (NETS) 2027.","detail":["Candidates should use the official NTA notice and candidate portal for the examination-city information.","City intimation is not the admit card; follow the official instructions for the admit-card release."],"u":"https://examination.nta.gov.in/notices/","v":"Official NTA notices","tags":["NTA","Exams"]},{"id":"nta-cmat-extension-2027","d":"20 December 2026","sortDate":"2026-12-20","b":"NTA","type":"Admissions","status":"Deadline extended","tone":"open","t":"CMAT 2027: last date for online application extended","s":"NTA has issued an extension notice for the submission of online applications for Common Management Admission Test (CMAT) 2027.","detail":["Applicants should consult the extension notice for the revised closing date and fee-payment instructions.","Use the official CMAT/NTA portal to complete or verify an application."],"u":"https://examination.nta.gov.in/notices/","v":"Official NTA notices","tags":["NTA","Admissions"]},{"id":"nta-ugcnet-schedule-2026","d":"18 December 2026","sortDate":"2026-12-18","b":"NTA","type":"Exams","status":"Exam schedule","tone":"schedule","t":"UGC-NET December 2026: schedule for examination on 21 December","s":"NTA issued the subject-wise schedule for the UGC-NET examination to be held on 21 December 2026, including the Rajasthani subject re-examination.","detail":["The public notice is dated 18 December 2026.","Candidates should consult the linked official notice for subject-wise date, shift and examination instructions."],"u":"https://nta.gov.in/cms/uploads/Public_Notice_for_Schedule_of_UGC_NET_December_2026_Examination_to_be_held_on_21_December_2026_V2_cdc52c4a35.pdf","v":"Official NTA public notice","tags":["NTA","Exams"]},{"id":"ssc-si-answer-key-2026","d":"15 December 2026","sortDate":"2026-12-15","b":"SSC","type":"Results","status":"Tentative answer key","tone":"new","t":"Delhi Police and CAPFs Sub-Inspector Examination 2026: Paper-I tentative answer keys and response sheets","s":"SSC uploaded tentative answer keys and candidates' response sheets and invited challenges for Paper-I.","detail":["The notice was published on 15 December 2026.","Candidates should check the official notice board for the challenge window, fee and response-sheet access instructions."],"u":"https://ssc.gov.in/home/notice-board","v":"Official SSC notice board","tags":["SSC","Results"]},{"id":"ssc-typing-exam-march-2027","d":"15 December 2026","sortDate":"2026-12-15","b":"SSC","type":"Exams","status":"Skill test scheduled","tone":"schedule","t":"Departmental Typing and Stenographer Skill Test 2026 scheduled for first week of March 2027","s":"SSC's Western Region notice states that the Annual Departmental Typing and Stenographer Skill Test is to be held in the first week of March 2027.","detail":["The notice covers English/Hindi typing and Stenographer skill tests at 80, 100 and 120 words per minute.","Candidates should check the regional notice for the exact date, venue and instructions."],"u":"https://ssc.gov.in/home/notice-board","v":"Official SSC notice board","tags":["SSC","Exams"]},{"id":"auto-28ed05876b9c","d":"Recently listed","sortDate":"","b":"UPSC","type":"Exams","status":"New official listing","tone":"new","t":"Examination Calendar","s":"New item detected on the official authority page. Open the source for the complete notice and instructions.","detail":["This item is listed on the issuing authority's official page. The complete notice, dates and instructions are available at the source."],"u":"https://upsc.gov.in/examination-calendar/","v":"UPSC official website","tags":["UPSC","Exams"]},{"id":"auto-5fdb0dbf2605","d":"Recently listed","sortDate":"","b":"UPSC","type":"Recruitment","status":"New official listing","tone":"new","t":"Recruitment","s":"New item detected on the official authority page. Open the source for the complete notice and instructions.","detail":["This item is listed on the issuing authority's official page. The complete notice, dates and instructions are available at the source."],"u":"https://upsc.gov.in/whats-new","v":"UPSC official website","tags":["UPSC","Recruitment"]},{"id":"auto-bb3ae6f87492","d":"Recently listed","sortDate":"","b":"UPSC","type":"Recruitment","status":"New official listing","tone":"new","t":"Advertisements","s":"New item detected on the official authority page. Open the source for the complete notice and instructions.","detail":["This item is listed on the issuing authority's official page. The complete notice, dates and instructions are available at the source."],"u":"https://upsc.gov.in/advertisements/","v":"UPSC official website","tags":["UPSC","Recruitment"]},{"id":"auto-5246e7c5c9d6","d":"Recently listed","sortDate":"","b":"UPSC","type":"Recruitment","status":"New official listing","tone":"new","t":"Applicants' List","s":"New item detected on the official authority page. Open the source for the complete notice and instructions.","detail":["This item is listed on the issuing authority's official page. The complete notice, dates and instructions are available at the source."],"u":"https://upsc.gov.in/status-of-lateral-recruitment-cases-advertisement-wise/applicants-list/","v":"UPSC official website","tags":["UPSC","Recruitment"]},{"id":"auto-ce922b1ae814","d":"Recently listed","sortDate":"","b":"UPSC","type":"Recruitment","status":"New official listing","tone":"new","t":"Notices","s":"New item detected on the official authority page. Open the source for the complete notice and instructions.","detail":["This item is listed on the issuing authority's official page. The complete notice, dates and instructions are available at the source."],"u":"https://upsc.gov.in/status-of-lateral-recruitment-cases-advertisement-wise/notices/","v":"UPSC official website","tags":["UPSC","Recruitment"]},{"id":"auto-3f54c12f8f81","d":"Recently listed","sortDate":"","b":"UPSC","type":"Recruitment","status":"New official listing","tone":"new","t":"Corrigendum","s":"New item detected on the official authority page. Open the source for the complete notice and instructions.","detail":["This item is listed on the issuing authority's official page. The complete notice, dates and instructions are available at the source."],"u":"https://upsc.gov.in/status-of-lateral-recruitment-cases-advertisement-wise/corrigendum/","v":"UPSC official website","tags":["UPSC","Recruitment"]},{"id":"auto-c8f0642f3d32","d":"Recently listed","sortDate":"","b":"UPSC","type":"Recruitment","status":"New official listing","tone":"new","t":"Scrutiny","s":"New item detected on the official authority page. Open the source for the complete notice and instructions.","detail":["This item is listed on the issuing authority's official page. The complete notice, dates and instructions are available at the source."],"u":"https://upsc.gov.in/status-of-lateral-recruitment-cases-advertisement-wise/scrutiny/","v":"UPSC official website","tags":["UPSC","Recruitment"]},{"id":"auto-c598a577bf3b","d":"Recently listed","sortDate":"","b":"NTA","type":"Results","status":"New official listing","tone":"new","t":"Results & counselling","s":"New item detected on the official authority page. Open the source for the complete notice and instructions.","detail":["This item is listed on the issuing authority's official page. The complete notice, dates and instructions are available at the source."],"u":"https://examination.nta.gov.in/exams/neet/#results","v":"NTA official website","tags":["NTA","Results"]},{"id":"auto-94e202d7c49b","d":"Recently listed","sortDate":"","b":"NTA","type":"Results","status":"New official listing","tone":"new","t":"Past papers and answer keys","s":"New item detected on the official authority page. Open the source for the complete notice and instructions.","detail":["This item is listed on the issuing authority's official page. The complete notice, dates and instructions are available at the source."],"u":"https://examination.nta.gov.in/documents/?type=answer-key","v":"NTA official website","tags":["NTA","Results"]},{"id":"auto-09abcd8035b1","d":"Recently listed","sortDate":"","b":"NTA","type":"Results","status":"New official listing","tone":"new","t":"Final answer key · PDF (opens in a new window)","s":"New item detected on the official authority page. Open the source for the complete notice and instructions.","detail":["This item is listed on the issuing authority's official page. The complete notice, dates and instructions are available at the source."],"u":"https://nta.ac.in/Download/Notice/Notice_20260403221115.pdf","v":"NTA official website","tags":["NTA","Results"]},{"id":"auto-02c05a1c3dd3","d":"Recently listed","sortDate":"","b":"NTA","type":"Results","status":"New official listing","tone":"new","t":"UGC-NET June 2026: result and cut-offs (Jul 2026)","s":"New item detected on the official authority page. Open the source for the complete notice and instructions.","detail":["This item is listed on the issuing authority's official page. The complete notice, dates and instructions are available at the source."],"u":"https://examination.nta.gov.in/documents/?exam=ugc-net","v":"NTA official website","tags":["NTA","Results"]},{"id":"auto-036917bb60bc","d":"Recently listed","sortDate":"","b":"NTA","type":"Results","status":"New official listing","tone":"new","t":"All 2025 notices, results and answer keys","s":"New item detected on the official authority page. Open the source for the complete notice and instructions.","detail":["This item is listed on the issuing authority's official page. The complete notice, dates and instructions are available at the source."],"u":"https://examination.nta.gov.in/documents/?year=2025","v":"NTA official website","tags":["NTA","Results"]},{"id":"auto-08ebb82276f6","d":"Recently listed","sortDate":"","b":"NTA","type":"Results","status":"New official listing","tone":"new","t":"Results & counselling","s":"New item detected on the official authority page. Open the source for the complete notice and instructions.","detail":["This item is listed on the issuing authority's official page. The complete notice, dates and instructions are available at the source."],"u":"https://nta.gov.in/exams/neet/#results","v":"NTA official website","tags":["NTA","Results"]},{"id":"auto-2d912bfcdeef","d":"Recently listed","sortDate":"","b":"NTA","type":"Results","status":"New official listing","tone":"new","t":"Past papers and answer keys","s":"New item detected on the official authority page. Open the source for the complete notice and instructions.","detail":["This item is listed on the issuing authority's official page. The complete notice, dates and instructions are available at the source."],"u":"https://nta.gov.in/documents/?type=answer-key","v":"NTA official website","tags":["NTA","Results"]},{"id":"auto-b82228e434b6","d":"Recently listed","sortDate":"","b":"NTA","type":"Results","status":"New official listing","tone":"new","t":"UGC-NET June 2026: result and cut-offs (Jul 2026)","s":"New item detected on the official authority page. Open the source for the complete notice and instructions.","detail":["This item is listed on the issuing authority's official page. The complete notice, dates and instructions are available at the source."],"u":"https://nta.gov.in/documents/?exam=ugc-net","v":"NTA official website","tags":["NTA","Results"]},{"id":"auto-e5b41c57ae37","d":"Recently listed","sortDate":"","b":"NTA","type":"Results","status":"New official listing","tone":"new","t":"All 2025 notices, results and answer keys","s":"New item detected on the official authority page. Open the source for the complete notice and instructions.","detail":["This item is listed on the issuing authority's official page. The complete notice, dates and instructions are available at the source."],"u":"https://nta.gov.in/documents/?year=2025","v":"NTA official website","tags":["NTA","Results"]}].filter(x=>x&&x.t&&x.u&&Array.isArray(x.detail)&&Array.isArray(x.tags));renderOfficial();
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+/* StudentOne command-centre enhancement. No credentials or private keys belong in this file. */
+(function(){
+"use strict";
+const $=s=>document.querySelector(s), $=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeText=v=>String(v||"").trim().slice(0,3000);
+const key="studentone-upgrade-v1";
+let data={chapters:[],notes:[]};
+try{Object.assign(data,JSON.parse(localStorage.getItem(key)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(key,JSON.stringify(data))}catch(e){}};
+const has=id=>!!$("#"+id);
+const show=(el,on)=>{if(el)el.hidden=!on};
+
+/* Theme preference */
+const themeBtn=document.createElement("button");
+themeBtn.className="account-top";themeBtn.type="button";themeBtn.id="themeToggle";themeBtn.textContent="◐ Theme";
+$(".top")?.append(themeBtn);
+const storedTheme=localStorage.getItem("studentone-theme");
+if(storedTheme)document.documentElement.dataset.theme=storedTheme;
+themeBtn.addEventListener("click",()=>{const next=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=next;localStorage.setItem("studentone-theme",next);});
+
+/* Stage switcher: explicit tags are used so unrelated content is not silently hidden. */
+let activeStage="all";
+function tagStageCards(){ $(".card").forEach(el=>{const t=(el.textContent||"").toLowerCase();const tags=[];if(/jkbose|cbse|class 9|class 10|class 11|class 12|school|ncert/.test(t))tags.push("school");if(/cuet|university|college|undergraduate|degree|cluster university|kashmir university/.test(t))tags.push("college");if(/jkssb|jkpsc|upsc|ssc|recruitment|competitive|nta/.test(t))tags.push("exam");if(tags.length)el.dataset.stageTags=tags.join(" ");});}
+tagStageCards();
+$(".stage-pill").forEach(b=>b.addEventListener("click",()=>{activeStage=b.dataset.stage;$(".stage-pill").forEach(x=>x.classList.toggle("active",x===b));document.documentElement.dataset.stage=activeStage;$(".card[data-stage-tags]").forEach(x=>x.hidden=activeStage!=="all"&&!x.dataset.stageTags.split(" ").includes(activeStage));}));
+
+/* Global search across existing and new sections. */
+const search=$("#globalSearch"),results=$("#globalResults");
+function searchIndex(q){
+ const terms=q.toLowerCase().split(/\s+/).filter(Boolean),items=[];
+ const sources=[
+  ...$(".update-card").map(el=>({title:el.querySelector("h3")?.textContent||"Official update",desc:el.querySelector(".update-summary")?.textContent||"",tab:el.closest("#v-news")?"news":"notify",el})),
+  ...$("#v-papers .card, #v-academics .card").map(el=>({title:el.querySelector("h3,h2")?.textContent||"Study resource",desc:el.textContent.slice(0,180),tab:el.closest("#v-academics")?"academics":"papers",el})),
+  {title:"Scholarship finder",desc:"Find scholarship resources and eligibility links",tab:"more"},
+  {title:"Photo and signature resizer",desc:"Resize exam application photo and signature",tab:"tools"},
+  {title:"Local coaching directory",desc:"Compare coaching institutes in Jammu and Kashmir",tab:"coaching"}
+ ];
+ sources.forEach(x=>{const hay=(x.title+" "+x.desc).toLowerCase();if(terms.every(t=>hay.includes(t)))items.push(x)});
+ return items.slice(0,8);
+}
+function drawSearch(){if(!search||!results)return;const q=search.value.trim();if(!q){results.hidden=true;return}const found=searchIndex(q);results.hidden=false;results.innerHTML=found.length?found.map((x,i)=>'<button class="search-result" type="button" data-result="'+i+'"><b>'+esc(x.title)+'</b><div class="note">'+esc(x.desc.slice(0,130))+'</div></button>').join(""):'<div class="empty-state">No matching resources. Try a shorter search.</div>';results._items=found}
+search?.addEventListener("input",drawSearch);
+results?.addEventListener("click",e=>{const b=e.target.closest("[data-result]");if(!b)return;const item=results._items?.[+b.dataset.result];if(item){if(typeof tab==="function")tab(item.tab);else document.querySelector('[data-tab="'+item.tab+'"]')?.click();if(item.el?.scrollIntoView)item.el.scrollIntoView({behavior:"smooth",block:"center"});results.hidden=true}});
+$("[data-search]").forEach(b=>b.addEventListener("click",()=>{if(search){search.value=b.dataset.search;drawSearch();search.focus()}}));
+$("[data-util-open]").forEach(b=>b.addEventListener("click",()=>{if(typeof tab==="function")tab("tools");document.querySelector('[data-util="photo"]')?.click()}));
+
+/* Syllabus tracker. Chapter titles are user-entered to avoid publishing invented syllabi. */
+function renderChapters(){const host=$("#chapterList");if(!host)return;host.innerHTML=data.chapters.length?data.chapters.map((c,i)=>'<label class="chapter-row"><input type="checkbox" data-chapter="'+i+'" '+(c.done?"checked":"")+'><span>'+esc(c.board+" · "+c.level+" · "+c.subject+" — "+c.name)+'</span><button type="button" class="btn o" data-remove-chapter="'+i+'">Remove</button></label>').join(""):'<p class="note">No chapters added. Enter chapters from your current official syllabus.</p>'}
+$("#addChapter")?.addEventListener("click",()=>{const name=$("#chapterName").value.trim();if(!name)return;data.chapters.push({board:$("#syllabusBoard").value,level:$("#syllabusClass").value,subject:$("#syllabusSubject").value.trim()||"General",name,done:false});save();$("#chapterName").value="";renderChapters()});
+$("#chapterList")?.addEventListener("change",e=>{const i=e.target.dataset.chapter;if(i!==undefined){data.chapters[+i].done=e.target.checked;save()}});
+$("#chapterList")?.addEventListener("click",e=>{const b=e.target.closest("[data-remove-chapter]");if(b){data.chapters.splice(+b.dataset.removeChapter,1);save();renderChapters()}});
+
+renderChapters();
+
+/* Chapter Learning Studio: validate the learning context and route it to the AI tutor. */
+$("#learnChapterBtn")?.addEventListener("click",()=>{
+ const board=$("#learnBoard")?.value||"JKBOSE";
+ const level=$("#learnClass")?.value||"Class 9";
+ const subject=$("#learnSubject")?.value.trim();
+ const chapter=$("#learnChapter")?.value.trim();
+ const status=$("#learnChapterStatus");
+ if(!subject||!chapter){if(status)status.textContent="Enter both a subject and a chapter title to continue.";return;}
+ const prompt="Teach me the chapter \""+chapter+"\" for "+board+" "+level+", subject "+subject+". Create a complete student lesson with: (1) learning objectives, (2) prerequisite concepts, (3) clear explanation section by section, (4) definitions and key terms, (5) worked examples, (6) important diagrams described in words where relevant, (7) common misconceptions, (8) a concise revision summary, and (9) 10 graded practice questions with answers and explanations. Match the level of "+level+". Do not claim exact syllabus alignment unless verified; clearly flag any uncertainty.";
+ const aiPrompt=$("#aiPrompt");
+ if(typeof tab==="function")tab("ai");
+ if(aiPrompt)aiPrompt.value=prompt;
+ if(status)status.textContent="Opening your "+level+" "+subject+" lesson in StudentOne AI…";
+ if(typeof sendTutorQuestion==="function")sendTutorQuestion(prompt);
+ else if(status)status.textContent="AI Tutor is not available on this page. Please reload and try again.";
+});
+
+
+/* Personal chapter notes workspace. Notes stay in the current browser until a cloud sync is explicitly configured. */
+function drawSavedNotes(){const host=$("#savedStudyNotes");if(!host)return;host.innerHTML=data.notes.length?data.notes.slice().reverse().map((n,rev)=>{const i=data.notes.length-1-rev;return '<article class="chapter-row"><div style="flex:1"><b>'+esc(n.topic)+'</b><p class="note">'+esc(n.board)+' · '+esc(n.level)+' · '+esc(n.subject)+' · '+esc(new Date(n.created).toLocaleDateString())+'</p><p>'+esc(n.content.slice(0,280))+(n.content.length>280?"…":"")+'</p></div><button class="btn o" data-delete-note="'+i+'">Delete</button></article>'}).join(""):'<p class="note">No saved notes yet.</p>'}
+$("#saveStudyNote")?.addEventListener("click",()=>{const topic=$("#noteTopic").value.trim(),content=$("#noteContent").value.trim();if(!topic||!content){toast?.("Enter a chapter and notes before saving.");return}data.notes.push({board:$("#noteBoard").value,level:$("#noteLevel").value,subject:$("#noteSubject").value.trim()||"General",topic,content,created:new Date().toISOString()});save();$("#noteTopic").value="";$("#noteContent").value="";drawSavedNotes()});
+$("#savedStudyNotes")?.addEventListener("click",e=>{const b=e.target.closest("[data-delete-note]");if(b){data.notes.splice(+b.dataset.deleteNote,1);save();drawSavedNotes()}});
+drawSavedNotes();
+
+/* Official paper links: retain source attribution and do not mirror copyrighted papers. */
+const paperSources=[
+ ["JKSSB","All available recruitment papers","Official question-paper repository","https://www.jkssb.nic.in/QP.html"],
+ ["JKPSC","Previous examination papers","Official archive","https://jkpsc.nic.in/static/forms/Old_questionPapers.html"],
+ ["JKPSC","CCE Mains papers by year","Official archive","https://jkpsc.nic.in/static/forms/old_paper_KAS_MAINS.html"],
+ ["JKBOSE","Board examination resources","Official JKBOSE portal; check current availability","https://jkbose.nic.in/"],
+ ["CBSE","Sample question papers and marking schemes","Official CBSE academic resources","https://cbseacademic.nic.in/"],
+ ["CUET","CUET examination resources","Official NTA portal","https://exams.nta.ac.in/"],
+ ["UPSC","Previous-year question papers","Official UPSC repository","https://www.upsc.gov.in/exam-documents/question-papers/"],
+ ["SSC","Candidate resources and notices","Official SSC portal","https://ssc.gov.in/"]
+];
+function drawPapers(){const host=$("#pyqEnhancedList");if(!host)return;const ex=$("#pyqExam")?.value||"JKSSB",q=($("#pyqSubject")?.value||"").toLowerCase(),yr=$("#pyqYear")?.value||"All years";const rows=paperSources.filter(x=>(ex==="JKSSB"?x[0]==="JKSSB":x[0]===ex||ex==="UPSC"&&x[0]==="UPSC")&&(!q||x.join(" ").toLowerCase().includes(q)));host.innerHTML=rows.map(x=>'<div class="chapter-row"><span><b>'+esc(x[1])+'</b><div class="note">'+esc(x[2])+' · '+esc(yr==="All years"?"Year varies by source":yr+" archive availability varies")+'</div></span><a href="'+x[3]+'" target="_blank" rel="noopener">Open official source ↗</a></div>').join("")||'<p class="note">No matching official repository found. Choose another board or exam.</p>'}
+["pyqExam","pyqSubject","pyqYear"].forEach(id=>$("#"+id)?.addEventListener("input",drawPapers));drawPapers();
+
+/* Career pathways are guidance, not admissions or recruitment eligibility guarantees. */
+const roadmaps={
+ "10":[["Class 10","Review interests, marks and subject strengths."],["Choose a stream","Science, Commerce, Arts/Humanities or vocational pathway."],["Build foundations","Communication, mathematics, digital literacy and study habits."],["Explore opportunities","ITI, polytechnic, skill programmes and senior-secondary options."]],
+ "12":[["Science","Explore B.Sc., engineering, medicine and allied health; check entrance and subject prerequisites."],["Commerce","Explore B.Com., BBA, economics, finance, accounting and professional qualifications."],["Arts / Humanities","Explore BA, law, design, social sciences, languages and public-policy pathways."],["Parallel preparation","Compare CUET, university admissions, scholarships and relevant entrance examinations."]],
+ "grad":[["Higher study","Consider postgraduate degrees, professional courses and research pathways."],["Skill development","Build domain skills, digital competence, communication and demonstrable projects."],["Recruitment routes","Review JKSSB, JKPSC, UPSC, SSC and sector-specific notifications."],["Eligibility planning","Track age limits, qualifications, domicile rules, application windows and official corrigenda."]]
+};
+function drawRoadmap(id){const host=$("#roadmapView");if(!host)return;host.innerHTML=(roadmaps[id]||roadmaps["10"]).map((x,i)=>'<div class="road-step"><b>Step '+(i+1)+' · '+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>').join("")}
+$("[data-roadmap]").forEach(b=>b.addEventListener("click",()=>{$("[data-roadmap]").forEach(x=>x.classList.toggle("on",x===b));drawRoadmap(b.dataset.roadmap)}));drawRoadmap("10");
+
+/* Jammu & Kashmir coaching directory. Public directory data; no unsupported fees/faculty claims. */
+let instituteRows=[],compareIds=[];
+const PUBLIC_CENTRES=[
+{id:"j-jobs-adda",name:"Jobs Adda Coaching Institute",district:"Jammu",locality:"Canal Road, opposite GGM Science College",category:"JKSSB / JKPSC",mode:"Offline",courses:["JKSSB","SSC","Banking","Civil Services"],phone:"7006845597",rating:"4.9",reviews:1419},
+{id:"j-career-success",name:"Career Success",district:"Jammu",locality:"Above Creations, Canal Road",category:"JKSSB / JKPSC",mode:"Offline",courses:["JKSSB","JK Police","Banking","SSC","UGC NET"],phone:"9419145317",rating:"4.7",reviews:1722},
+{id:"j-study-norms",name:"Study Norms",district:"Jammu",locality:"M.C. Jain Complex, Canal Road / Krishna Nagar",category:"JKSSB / JKPSC",mode:"Hybrid",courses:["JKSSB","J&K GK","Current Affairs","SSC","Banking","UGC NET"],phone:"9149636808",rating:"4.8",reviews:372},
+{id:"j-wings",name:"Wings Ek Udaan",district:"Jammu",locality:"48 C/C, Greenbelt Park, Gandhi Nagar",category:"JKSSB / JKPSC",mode:"Hybrid",courses:["JKSSB","JKAS","UPSC","Police","Banking"],phone:"9541942393",rating:"4.7",reviews:295},
+{id:"j-sr-college",name:"SR College of Competitions",district:"Jammu",locality:"10 A/C, Gandhi Nagar",category:"UPSC / SSC",mode:"Offline",courses:["UPSC","JKAS","JKSSB"],phone:"1912456098",rating:"4.6",reviews:335},
+{id:"j-ramji",name:"Ramji Classes India",district:"Jammu",locality:"A/C-23, Gandhi Nagar, opposite Women College",category:"UPSC / SSC",mode:"Hybrid",courses:["SSC","Banking","JKSSB","Competitive examinations"],phone:"9906087850",rating:"4.5",reviews:341},
+{id:"j-lakshya",name:"Lakshya Defence Academy",district:"Jammu",locality:"Lane 4, opposite Ved Mandir Road, Karan Nagar",category:"School tuition",mode:"Offline",courses:["Defence entries","NDA","CDS","CAPF","Police"],phone:"9797519939",rating:"4.8",reviews:1788},
+{id:"j-career-focus",name:"Career Focus",district:"Jammu",locality:"288A, Krishna Nagar",category:"JKSSB / JKPSC",mode:"Offline",courses:["Banking","SSC","Government examinations"],phone:"9596732131",rating:"4.9",reviews:919},
+{id:"j-academy",name:"The Academy UPSC IAS JKAS",district:"Jammu",locality:"14 B/C, Green Belt Road, Gandhi Nagar",category:"UPSC / SSC",mode:"Offline",courses:["UPSC","JKAS","Civil Services"],phone:"7889551971",rating:"4.9",reviews:202},
+{id:"j-chanakya",name:"Chanakya IAS Academy",district:"Jammu",locality:"47 C/C, Green Belt Road, Gandhi Nagar",category:"UPSC / SSC",mode:"Offline",courses:["UPSC","JKAS","Civil Services"],phone:"8715823063",rating:"4.6",reviews:840},
+{id:"j-genesis",name:"Genesis by Rahul",district:"Jammu",locality:"8 B/C, Hospital Road, Gandhi Nagar",category:"UPSC / SSC",mode:"Hybrid",courses:["UPSC","JKAS","JKSSB"],phone:"9149619540",rating:"4.9",reviews:40},
+{id:"s-pw-baghat",name:"Physics Wallah Vidyapeeth Srinagar",district:"Srinagar",locality:"VP Baghat, Airport Road, Barzulla",category:"NEET / JEE",mode:"Offline",courses:["NEET","IIT-JEE","Foundation Classes"],phone:"8047491022",rating:"4.8",reviews:3038},
+{id:"s-quint",name:"Quintessence – Classes for IAS",district:"Srinagar",locality:"QCR Tripoint, Gole Market Road, Karan Nagar",category:"UPSC / SSC",mode:"Hybrid",courses:["UPSC","JKAS","JKSSB"],phone:"7006356779",rating:"4.6",reviews:156},
+{id:"s-aakash",name:"Aakash Institute Raj Bagh",district:"Srinagar",locality:"Old Zero Bridge, near Hotel Remano, Raj Bagh",category:"NEET / JEE",mode:"Offline",courses:["NEET","IIT-JEE","Foundation"],phone:"8491047228",rating:"4.2",reviews:1597},
+{id:"a-ink",name:"INK Institute Anantnag",district:"Anantnag",locality:"Railway Station Road",category:"NEET / JEE",mode:"Offline",courses:["NEET","JEE","Science foundation"],phone:"9797107686",rating:"4.6",reviews:156},
+{id:"a-kcsa",name:"Kashmir Civil Services Academy",district:"Anantnag",locality:"KP Road, Nai Basti",category:"UPSC / SSC",mode:"Offline",courses:["JKAS","JKSSB","SSC","Banking"],phone:"7006139419",rating:"4.8",reviews:53},
+{id:"a-iitian",name:"IITian's Academy",district:"Anantnag",locality:"KP Road, Qazi Bagh",category:"NEET / JEE",mode:"Offline",courses:["IIT-JEE","NEET","Science"],phone:"7006723450",rating:"4.7",reviews:113},
+{id:"p-rrc",name:"Reading Room Classes (RRC)",district:"Pulwama",locality:"Ahad's Tower, near District Hospital",category:"School tuition",mode:"Offline",courses:["Classes 9–12","NEET","JEE","JKAS","JKSSB"],phone:"6006600148",rating:"4.7",reviews:15},
+{id:"k-mindspark",name:"Mind Spark Coaching",district:"Kathua",locality:"Near Radio Station Road",category:"JKSSB / JKPSC",mode:"Offline",courses:["Government exams","Competitive examinations","Computer skills"],phone:"9622112300",rating:"4.8",reviews:72},
+{id:"k-ibt",name:"IBT Kathua",district:"Kathua",locality:"2nd Floor, Dayal House Bakery, opposite Bhagat Singh Park",category:"UPSC / SSC",mode:"Offline",courses:["Banking","SSC","Government recruitment"],phone:"9419111024",rating:"4.8",reviews:126},
+{id:"k-excel",name:"Excel Net Coaching Institute",district:"Kathua",locality:"Near Sigma Lab, Saheedi Chowk",category:"Skill / computer",mode:"Offline",courses:["Computer training","Banking","SSC","JKSSB"],phone:"7006209373",rating:"4.8",reviews:180},
+{id:"u-panacea",name:"Panacea Classes",district:"Udhampur",locality:"Gole Mela, Kahsado Tran",category:"JKSSB / JKPSC",mode:"Offline",courses:["JKSSB","JK Police","Government examinations"],phone:"9796661126",rating:"4.9",reviews:154},
+{id:"u-cognisive",name:"Cognisive Educational Institute",district:"Udhampur",locality:"Adarsh Colony",category:"School tuition",mode:"Hybrid",courses:["Classes 9–12","NEET","JEE","JKSSB","SSC","Banking"],phone:"9419216142",rating:"4.8",reviews:96},
+{id:"b-aakash",name:"Aakash Institute Baramulla",district:"Baramulla",locality:"Ground Floor, Green Town, Sopore Bypass Road, near Zaroon Filling Station",category:"NEET / JEE",mode:"Offline",courses:["NEET","IIT-JEE","Foundation Classes"],phone:"8899003339",website:"https://centers.aakash.ac.in/aakash-institute-baramulla-coaching-center-sopore-bypass-road-baramulla-298365/Home"},
+{id:"b-bansal",name:"Bansal Classes Baramulla",district:"Baramulla",locality:"Baramulla; call to confirm exact branch location",category:"NEET / JEE",mode:"Offline",courses:["IIT-JEE","NEET"],phone:"9773343246",website:"https://bansal.ac.in/centres/baramulla"},
+{id:"bd-aakash",name:"Aakash Institute Budgam (Rawalpora)",district:"Budgam",locality:"Chanpora Bypass Road, NH 1, Rawalpora, adjacent to Indus Towers",category:"NEET / JEE",mode:"Offline",courses:["NEET","IIT-JEE","Foundation Classes"],phone:"6006750448",website:"https://centers.aakash.ac.in/aakash-institute-rawalpora-coaching-center-rawalpora-budgam-99667/Home"},
+{id:"bd-meer",name:"Meer Sir Academy Kashmir",district:"Budgam",locality:"C3, 3rd Floor, Crescent City Centre, near Bus Stand, Budgam",category:"School tuition",mode:"Hybrid",courses:["Classes 8–12","JKBOSE","CBSE","NEET","JEE","CUET","JKSSB","JKPSC"],phone:"6006688498",website:"https://www.meersir.com/meer-sir-academy-kashmir/"},
+{id:"skie-srinagar",name:"SKIE Classes – Parraypora Campus",district:"Srinagar",locality:"Bismillah Colony, Parraypora",category:"NEET / JEE",mode:"Offline",courses:["NEET","JEE","Foundation","School academics"],phone:"8082834363",website:"https://skie.live/uri"},
+{id:"skie-rajbagh",name:"SKIE Classes – Rajbagh Campus",district:"Srinagar",locality:"Near Samci Riviera Restaurant, Rajbagh",category:"NEET / JEE",mode:"Offline",courses:["NEET","JEE","Foundation"],phone:"7889820153",website:"https://skie.live/uri"},
+{id:"skie-soura",name:"SKIE Classes – Soura Campus",district:"Srinagar",locality:"Main Road, Soura, near SKIMS",category:"NEET / JEE",mode:"Offline",courses:["NEET","JEE","Foundation"],phone:"9070331617",website:"https://skie.live/uri"},
+{id:"skie-anantnag",name:"SKIE Classes – Anantnag Campus",district:"Anantnag",locality:"KP Road, opposite General Bus Stand, near SMega Mart",category:"NEET / JEE",mode:"Offline",courses:["NEET","JEE","Foundation"],phone:"9541220383",website:"https://skie.live/uri"},
+{id:"skie-sopore",name:"SKIE Classes – Sopore Campus",district:"Baramulla",locality:"Bypass Road, Noorbagh, Sopore",category:"NEET / JEE",mode:"Offline",courses:["NEET","JEE","Foundation"],phone:"8899992234",website:"https://skie.live/uri"},
+{id:"skie-kangan",name:"SKIE Classes – Kangan Campus",district:"Ganderbal",locality:"Opposite SDM Office, Kangan",category:"NEET / JEE",mode:"Offline",courses:["NEET","JEE","Foundation"],phone:"9103467835",website:"https://skie.live/uri"},
+{id:"skie-boniyar",name:"SKIE Classes – Boniyar Campus",district:"Baramulla",locality:"Main Market, near J&K Bank, Boniyar",category:"NEET / JEE",mode:"Offline",courses:["NEET","JEE","Foundation"],phone:"9682548833",website:"https://skie.live/uri"},
+{id:"skie-kupwara",name:"SKIE Classes – Kupwara Campus",district:"Kupwara",locality:"Al-Habib Complex, Lolab Parallel Bypass Road, opposite Boys HSS",category:"NEET / JEE",mode:"Offline",courses:["Classes 6–10","NEET foundation","JEE foundation"],phone:"9541929846",website:"https://skie.live/@kupwara"},
+{id:"skie-handwara",name:"SKIE Classes – Handwara Campus",district:"Kupwara",locality:"Bus Stand Road, near GMC Handwara",category:"NEET / JEE",mode:"Offline",courses:["School academics","NEET foundation","JEE foundation"],phone:"9541929848",website:"https://skie.live/uri"},
+{id:"skie-chadoora",name:"SKIE Classes – Chadoora Campus",district:"Budgam",locality:"Near Srinagar Chungi, Chadoora",category:"NEET / JEE",mode:"Offline",courses:["School academics","NEET foundation","JEE foundation"],phone:"9186243105",website:"https://skie.live/uri"},
+{id:"skie-uri",name:"SKIE Classes – Uri Campus",district:"Baramulla",locality:"Ward 6, Amloq Colony, Uri",category:"NEET / JEE",mode:"Offline",courses:["School academics","NEET foundation","JEE foundation"],phone:"9797773781",website:"https://skie.live/uri"},
+{id:"j-career-making",name:"Career Making Institute",district:"Jammu",locality:"Treat Well Street, opposite Commerce College, Jewel",category:"School tuition",mode:"Offline",courses:["School academics","Humanities","Political Science"],phone:"9682554546",rating:"4.9",reviews:327},
+{id:"j-mahendras",name:"Mahendra's",district:"Jammu",locality:"Lajpat Nagar, opposite Irrigation Office, Canal Road",category:"UPSC / SSC",mode:"Offline",courses:["SSC CGL","SSC CHSL","SSC MTS","Banking"],phone:"9005950829",rating:"4.4",reviews:843},
+{id:"j-spark",name:"Spark Institute",district:"Jammu",locality:"H.No. 274, Canal Road, opposite Science College",category:"JKSSB / JKPSC",mode:"Offline",courses:["JKSSB","SSC","Banking","Railway"],phone:"6006010082",rating:"4.7",reviews:350},
+{id:"j-apni-jobs",name:"Apni Jobs Academy",district:"Jammu",locality:"Rehari Chungi, near SHS Memorial Hospital",category:"JKSSB / JKPSC",mode:"Hybrid",courses:["JKSSB Junior Assistant","JKSSB MTS","SSC GD","Police"],phone:"9682107604",rating:"4.9",reviews:192},
+{id:"s-star-educators",name:"Star Educators",district:"Srinagar",locality:"Baghat, Srinagar",category:"JKSSB / JKPSC",mode:"Hybrid",courses:["JKAS","JKSSB","SSC","Banking"],phone:"7006868663",rating:"4.9",reviews:168},
+{id:"s-exceptional-ias",name:"Exceptional IAS JKAS Academy",district:"Srinagar",locality:"Parray Pora, near Hotel Ginger",category:"UPSC / SSC",mode:"Hybrid",courses:["UPSC","JKAS","JKPSC"],phone:"9906666707",rating:"4.8",reviews:218},
+{id:"s-pathfinder",name:"Pathfinder A Civil Service Academy",district:"Srinagar",locality:"Near 14th Avenue, Parray Pora",category:"UPSC / SSC",mode:"Offline",courses:["UPSC","JKPSC","JKAS"],phone:"9797010699",rating:"4.9",reviews:155},
+]; 
+const directoryMap=x=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(x.name+" "+x.locality+" "+x.district+" Jammu and Kashmir");
+function drawCoaching(){
+ const host=$("#coachingList");if(!host)return;
+ const district=$("#coachDistrict")?.value||"all",category=$("#coachCategory")?.value||"all",mode=$("#coachMode")?.value||"all",query=($("#coachSearch")?.value||"").trim().toLowerCase();
+ const rows=instituteRows.filter(x=>{const hay=[x.name,x.district,x.locality,x.category,x.mode,...(x.courses||[])].join(" ").toLowerCase();return (district==="all"||x.district===district)&&(category==="all"||x.category===category)&&(mode==="all"||x.mode===mode)&&(!query||query.split(/\s+/).every(term=>hay.includes(term)))});
+ $("#coachCount").textContent=rows.length+" centres · "+new Set(rows.map(x=>x.district)).size+" districts";
+ host.innerHTML=rows.length?rows.map(x=>'<article class="directory-card"><div><div class="directory-meta"><span>'+esc(x.district)+'</span><span>'+esc(x.category)+'</span><span>'+esc(x.mode)+'</span></div><h3>'+esc(x.name)+'</h3><p>'+esc(x.locality)+' · '+esc(x.district)+', J&K</p><p><b>Courses:</b> '+esc((x.courses||[]).join(" · "))+'</p><p><b>Public listing rating:</b> '+(x.rating?esc(x.rating)+"/5 ("+esc(x.reviews||"")+" reviews)":"Not available")+'</p><p><b>Contact:</b> '+(x.phone?'<a href="tel:+91'+esc(x.phone)+'">+91 '+esc(x.phone)+'</a>':'Not publicly listed')+'</p>'+(x.website?'<p><a href="'+esc(x.website)+'" target="_blank" rel="noopener">Centre website / source ↗</a></p>':'')+'<p class="note">Call to confirm current batches, fees, timings and course availability. Listing details may change.</p><label style="display:flex;align-items:center;gap:7px"><input type="checkbox" style="width:18px" data-compare="'+esc(x.id)+'" '+(compareIds.includes(x.id)?"checked":"")+'> Compare</label></div><div class="directory-actions">'+(x.phone?'<a href="tel:+91'+esc(x.phone)+'">Call centre</a>':'')+'<a href="'+directoryMap(x)+'" target="_blank" rel="noopener">Map & directions ↗</a></div></article>').join(""):'<p class="empty-state">No centres match those terms and filters. Clear the search or select “All districts”.</p>';
+ const selected=instituteRows.filter(x=>compareIds.includes(x.id)),comp=$("#coachCompare");
+ if(comp)comp.innerHTML=selected.length?'<div style="overflow:auto"><table><thead><tr><th>Attribute</th>'+selected.map(x=>'<th>'+esc(x.name)+'</th>').join("")+'</tr></thead><tbody>'+[["District",x=>x.district],["Courses",x=>(x.courses||[]).join(", ")],["Mode",x=>x.mode],["Contact",x=>x.phone?"+91 "+x.phone:"Not listed"],["Public rating",x=>x.rating||"Not available"]].map(row=>'<tr><th>'+row[0]+'</th>'+selected.map(x=>'<td>'+esc(row[1](x))+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>':'Select up to three centres to compare.';
+}
+async function loadCoaching(){
+ const host=$("#coachingList");if(!host)return;
+ instituteRows=PUBLIC_CENTRES.slice();
+ drawCoaching(); // Render the built-in directory immediately; no network request is required.
+ if(typeof supabaseClient!=="undefined"&&supabaseClient){
+  try{const result=await Promise.race([supabaseClient.from("coaching_institutes").select("*").eq("verified",true).order("name"),new Promise(resolve=>setTimeout(()=>resolve({timeout:true}),2200))]);if(!result.timeout&&!result.error&&Array.isArray(result.data)){const existing=new Set(instituteRows.map(x=>x.name.toLowerCase()));result.data.forEach(x=>{if(!existing.has(String(x.name||"").toLowerCase()))instituteRows.push({...x,id:x.id||x.name})});drawCoaching()}}catch(e){}
+ }
+}
+["coachDistrict","coachCategory","coachMode","coachSearch"].forEach(id=>$("#"+id)?.addEventListener(id==="coachSearch"?"input":"change",drawCoaching));
+$("#coachingList")?.addEventListener("change",e=>{const b=e.target.closest("[data-compare]");if(!b)return;const id=b.dataset.compare;if(b.checked){if(compareIds.length>=3){b.checked=false;$("#coachCompare").textContent="You can compare a maximum of three centres.";return}compareIds.push(id)}else compareIds=compareIds.filter(x=>x!==id);drawCoaching()});
+$("#submitInstitute")?.addEventListener("click",async()=>{const status=$("#coachStatus");if(!$("#suggestName").value.trim()||!$("#suggestDistrict").value.trim()||!$("#suggestCourses").value.trim()){status.textContent="Enter the institute name, district and courses.";return}if(typeof supabaseClient==="undefined"||!supabaseClient){status.textContent="Connect Supabase and install coaching.sql before submitting.";return}const {data:{user}}=await supabaseClient.auth.getUser();if(!user){status.textContent="Sign in before suggesting an institute.";return}const {error}=await supabaseClient.from("institute_suggestions").insert({submitted_by:user.id,name:$("#suggestName").value.trim(),district_locality:$("#suggestDistrict").value.trim(),courses:$("#suggestCourses").value.trim(),fee_range:$("#suggestFees").value.trim(),public_source:$("#suggestSource").value.trim()});status.textContent=error?"Submission failed. Check coaching.sql and try again.":"Submitted for administrator verification.";});
+loadCoaching();
+
+/* Browser-only image resizing. Iteratively lowers JPEG quality; exact KB limits cannot be guaranteed for every image. */
+$("#resizePhoto")?.addEventListener("click",async()=>{const file=$("#photoFile").files[0],status=$("#photoStatus"),link=$("#photoDownload");if(!file){status.textContent="Select an image first.";return}try{const img=new Image(),url=URL.createObjectURL(file);await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url});const w=Math.max(100,Math.min(3000,+$("#photoWidth").value||300)),h=Math.round(img.height*w/img.width),canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;canvas.getContext("2d").drawImage(img,0,0,w,h);const type=$("#photoType").value,max=+$("#photoKB").value*1024;let blob=null;for(let q=.92;q>=.25;q-=.07){blob=await new Promise(r=>canvas.toBlob(r,type,q));if(blob&&blob.size<=max)break}if(!blob)throw new Error("Image conversion failed");const out=URL.createObjectURL(blob);link.href=out;link.download=type==="image/png"?"studentone-resized.png":"studentone-resized.jpg";link.hidden=false;status.textContent="Output: "+(blob.size/1024).toFixed(1)+" KB · "+w+" × "+h+" px"+(blob.size>max?" · Target size not reached; reduce dimensions and retry.":" · Within selected size limit.");URL.revokeObjectURL(url)}catch(e){status.textContent="Unable to process this image. Try a JPG or PNG file."}});
+
+/* Home dashboard controls mirror the existing Pomodoro state; no duplicate timer is created. */
+$("#homeFocusGo")?.addEventListener("click",()=>$("#pmGo")?.click());
+$("#homeFocusReset")?.addEventListener("click",()=>$("#pmReset")?.click());
+function syncHomeFocus(){
+ if(typeof pm!=="undefined"&&$("#homeFocusTime")){
+  const r=pm.run?Math.max(0,Math.round((pm.end-Date.now())/1000)):pm.rem;
+  $("#homeFocusTime").textContent=String(Math.floor(r/60)).padStart(2,"0")+":"+String(r%60).padStart(2,"0");
+  $("#homeFocusMode").textContent=pm.mode==="focus"?"FOCUS":"BREAK";
+  $("#homeFocusGo").textContent=pm.run?"Pause":"Start focus";
+ }
+ if($("#homeGoalText")&&$("#goalTxt"))$("#homeGoalText").textContent=$("#goalTxt").textContent+" focus minutes today";
+ if($("#homeGoalBar")&&$("#goalBar"))$("#homeGoalBar").style.width=$("#goalBar").style.width;
+ if($("#homeStreak")&&$("#sStr"))$("#homeStreak").textContent=$("#sStr").textContent+"-day streak";
+}
+setInterval(syncHomeFocus,500);syncHomeFocus();
+
+/* Exact calendar age at the selected cutoff date. */
+$("#calculateAge")?.addEventListener("click",()=>{const a=$("#birthDate").value,b=$("#cutoffDate").value,out=$("#ageResult");if(!a||!b){out.textContent="Enter both dates.";return}let start=new Date(a+"T00:00:00"),end=new Date(b+"T00:00:00");if(!Number.isFinite(start.getTime())||!Number.isFinite(end.getTime())||end<start){out.textContent="The cutoff date must be on or after the date of birth.";return}let y=end.getFullYear()-start.getFullYear(),m=end.getMonth()-start.getMonth(),d=end.getDate()-start.getDate();if(d<0){m--;d+=new Date(end.getFullYear(),end.getMonth(),0).getDate()}if(m<0){y--;m+=12}out.textContent=y+" years, "+m+" months, "+d+" days.";});
+
+/* CBSE formula is an estimate only; institutions may prescribe a different formula. */
+$("#convertCgpa")?.addEventListener("click",()=>{const c=$("#cgpaValue").value,p=$("#percentValue").value,out=$("#cgpaResult");if(c!==""&&p!==""){out.textContent="Enter either CGPA or percentage, not both.";return}if(c!==""){const n=+c;if(n<0||n>10){out.textContent="Enter CGPA from 0 to 10.";return}out.textContent="CBSE indicative percentage: "+(n*9.5).toFixed(2)+"%. Check your institution's conversion rule."}else if(p!==""){const n=+p;if(n<0||n>100){out.textContent="Enter percentage from 0 to 100.";return}out.textContent="CBSE indicative CGPA: "+(n/9.5).toFixed(2)+" (approximate). Check your institution's conversion rule."}else out.textContent="Enter a CGPA or percentage."});
+
+/* Optional image-based PDF compression. It runs entirely in the browser and rasterises pages. */
+$("#compressPdf")?.addEventListener("click",async()=>{
+ const file=$("#pdfFiles")?.files?.[0],status=$("#pdfStatus");if(!file){status.textContent="Select one PDF file first.";return}
+ if(!window.PDFLib||!window.pdfjsLib){status.textContent="PDF libraries could not load. Check your connection and retry.";return}
+ const target=(+$("#pdfTarget")?.value||1024)*1024;status.textContent="Compressing locally. Large documents may take time…";
+ try{
+  pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+  let output=null,chosenScale=1,chosenQuality=.62;
+  for(const scale of [1,.82,.65,.5]){
+   for(const quality of [.68,.52,.38]){
+    const doc=await PDFLib.PDFDocument.create();
+    for(let n=1;n<=pdf.numPages;n++){
+     const page=await pdf.getPage(n),viewport=page.getViewport({scale});
+     const canvas=document.createElement("canvas");canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+     await page.render({canvasContext:canvas.getContext("2d"),viewport}).promise;
+     const encoded=canvas.toDataURL("image/jpeg",quality).split(",")[1],jpg=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+     const image=await doc.embedJpg(jpg),p=doc.addPage([viewport.width,viewport.height]);p.drawImage(image,{x:0,y:0,width:viewport.width,height:viewport.height});
+     canvas.width=canvas.height=1;
+    }
+    output=await doc.save({useObjectStreams:true});chosenScale=scale;chosenQuality=quality;
+    if(output.byteLength<=target)break;
+   }
+   if(output&&output.byteLength<=target)break;
+  }
+  const blob=new Blob([output],{type:"application/pdf"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="studentone-compressed.pdf";a.click();status.textContent="Compressed output: "+(blob.size/1024).toFixed(0)+" KB at "+chosenScale+"× scale, JPEG quality "+chosenQuality+". "+(blob.size<=target?"Selected target reached.":"Target not reached; try a lower target only if legibility remains acceptable.")+" Pages are rasterised; text selection/search and accessibility may be reduced. Keep the original.";
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+ }catch(e){status.textContent="Compression failed. The PDF may be encrypted, damaged or too large for this device."}
+});
+
+/* Local PDF merge. It does not claim to compress the resulting PDF. */
+$("#mergePdf")?.addEventListener("click",async()=>{const files=[...($("#pdfFiles")?.files||[])],status=$("#pdfStatus");if(files.length<2){status.textContent="Select at least two PDF files.";return}if(!window.PDFLib){status.textContent="PDF library could not load. Check your connection and retry.";return}try{const merged=await PDFLib.PDFDocument.create();for(const file of files){const src=await PDFLib.PDFDocument.load(await file.arrayBuffer());const pages=await merged.copyPages(src,src.getPageIndices());pages.forEach(p=>merged.addPage(p))}const bytes=await merged.save({useObjectStreams:true}),blob=new Blob([bytes],{type:"application/pdf"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="studentone-merged.pdf";a.click();status.textContent="Merged "+files.length+" PDFs · "+(blob.size/1024).toFixed(1)+" KB. Check your target portal's size limit.";setTimeout(()=>URL.revokeObjectURL(url),30000)}catch(e){status.textContent="Could not merge these PDFs. Check that each file is a valid, unencrypted PDF."}});
+
+/* Utilities panels */
+$("[data-util]").forEach(b=>b.addEventListener("click",()=>{$("[data-util]").forEach(x=>x.classList.toggle("on",x===b));$(".util-panel").forEach(x=>x.hidden=x.id!=="util-"+b.dataset.util)}));
+
+/* Supabase forum. Requires forum schema from supabase/forum.sql and configured Auth. */
+async function loadForum(){
+ const host=$("#forumList");if(!host)return;
+ if(typeof supabaseClient==="undefined"||!supabaseClient){host.textContent="Forum database is not connected yet.";return}
+ try{
+  const {data:rows,error}=await supabaseClient.from("forum_posts").select("id,title,body,category,created_at,author_id,forum_votes(count)").eq("status","approved").order("created_at",{ascending:false}).limit(60);
+  if(error)throw error;
+  const ids=(rows||[]).map(x=>x.id);let replies=[];
+  
+  if(ids.length){const res=await supabaseClient.from("forum_replies").select("id,post_id,body,created_at,author_id,forum_reply_votes(count)").in("post_id",ids).eq("status","approved").order("created_at");if(res.error)throw res.error;replies=res.data||[]}
+  host.innerHTML=rows?.length?rows.map(p=>'<article class="card forum-post"><span class="tag">'+esc(p.category)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.body)+'</p><small class="note">'+new Date(p.created_at).toLocaleString()+'</small><div class="row"><button class="btn o" data-vote="'+p.id+'">▲ '+(p.forum_votes?.[0]?.count||0)+' question votes</button></div><div class="forum-replies">'+replies.filter(r=>r.post_id===p.id).map(r=>'<div class="road-step"><p>'+esc(r.body)+'</p><small class="note">'+new Date(r.created_at).toLocaleString()+'</small> <button class="btn o" data-reply-vote="'+r.id+'">▲ '+(r.forum_reply_votes?.[0]?.count||0)+' helpful</button></div>').join("")+'</div><label>Write an answer</label><textarea rows="2" maxlength="2000" data-reply-text="'+p.id+'" placeholder="Share a helpful answer…"></textarea><button class="btn o" data-reply-post="'+p.id+'">Submit answer</button></article>').join(""):'<p class="empty-state">No approved questions yet. Be the first to contribute.</p>';
+ }catch(e){host.textContent="Forum setup is incomplete. Run supabase/forum.sql in Supabase, then refresh."}
+}
+$("#forumRefresh")?.addEventListener("click",loadForum);
+$("#forumPost")?.addEventListener("click",async()=>{const status=$("#forumStatus");if(typeof supabaseClient==="undefined"||!supabaseClient){status.textContent="Connect Supabase and sign in before posting.";return}const {data:{user}}=await supabaseClient.auth.getUser();if(!user){status.textContent="Sign in to publish a question.";return}const title=safeText($("#forumTitle").value),body=safeText($("#forumBody").value);if(!title||!body){status.textContent="Enter a title and question details.";return}const {error}=await supabaseClient.from("forum_posts").insert({author_id:user.id,title,body,category:$("#forumTag").value});status.textContent=error?"Unable to submit. Check that forum.sql has been installed.":"Submitted for moderator approval.";if(!error){$("#forumTitle").value="";$("#forumBody").value="";loadForum()}});
+$("#forumList")?.addEventListener("click",async e=>{
+ const b=e.target.closest("[data-vote],[data-reply-post],[data-reply-vote]");if(!b||typeof supabaseClient==="undefined"||!supabaseClient)return;
+ const {data:{user}}=await supabaseClient.auth.getUser();if(!user){$("#forumStatus").textContent="Sign in to contribute or vote.";return}
+ let error=null;
+ if(b.dataset.vote){({error}=await supabaseClient.from("forum_votes").insert({post_id:b.dataset.vote,user_id:user.id}));}
+ if(b.dataset.replyPost){const field=$('[data-reply-text="'+b.dataset.replyPost+'"]');const body=safeText(field?.value);if(!body){$("#forumStatus").textContent="Write an answer first.";return}({error}=await supabaseClient.from("forum_replies").insert({post_id:b.dataset.replyPost,author_id:user.id,body}));if(!error)$("#forumStatus").textContent="Answer submitted for moderator approval."}
+ if(b.dataset.replyVote){({error}=await supabaseClient.from("forum_reply_votes").insert({reply_id:b.dataset.replyVote,user_id:user.id}));}
+ if(error)$("#forumStatus").textContent=error.code==="23505"?"You have already voted for this item.":"Action unavailable. Check forum.sql and its database policies.";else loadForum();
+});
+
+/* Single-file build: service-worker registration is intentionally omitted. */
+</script>
+<script>
+/* StudentOne GK and Current Affairs module. Dated source links; no unverified live claims. */
+(function(){
+"use strict";
+const $=s=>document.querySelector(s),$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const news=[
+
+{region:"jk",category:"Education",date:"24 Dec 2026",source:"JKSSB · official notice",title:"JKSSB issues tentative Annual Examination Calendar for 2027",summary:"The Board has published a tentative advance calendar covering written examinations, skill tests, PET and PST for various advertised posts. Exact date-wise schedules will be notified separately; candidates should monitor the official portal.",url:"https://jkssb.nic.in/Pdf/Annual_Calendar_2027_24122026.pdf",exam:"Examination planning · Recruitment calendar · 2027"},
+{region:"jk",category:"Education",date:"24 Dec 2026",source:"JKSSB · official notices",title:"JKSSB advertises 409 Junior Assistant and Junior Secretariat Assistant vacancies",summary:"Advertisement Notification No. 13 of 2026 covers 409 posts across 11 departments. The application window is scheduled for 5 January to 3 February 2027; candidates must verify eligibility and category-wise details in the official notice.",url:"https://jkssb.nic.in/Pdf/ADVT_13OF2026_24122026.pdf",exam:"Recruitment · Junior Assistant · 2026–27"},
+{region:"jk",category:"Governance",date:"24 Dec 2026",source:"JKSSB · official notices",title:"JKSSB reopens applications for 288 Warder vacancies",summary:"The reported application window runs from 24 December 2026 to 22 January 2027 under Advertisement Notification No. 05 of 2026. Confirm the live application link and conditions on the Board's official portal.",url:"https://jkssb.nic.in/Pdf/Online_Applications_Warder_23122026.pdf",exam:"Recruitment · Warder · 2026–27"},
+{region:"jk",category:"Governance",date:"05 Dec 2026",source:"Press Information Bureau · J&K",title:"Union Minister reviews welfare-scheme implementation in Jammu & Kashmir",summary:"A PIB release reported scheme implementation figures for J&K, including Jan Dhan accounts, Mudra loans, PM-JAY beneficiaries and rural housing progress.",url:"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345994&lang=2&reg=48",exam:"Governance · Welfare schemes"},
+{region:"jk",category:"Science",date:"08 Dec 2026",source:"GKToday · J&K current affairs",title:"Advanced microwave radiometer inaugurated in Jammu",summary:"A December current-affairs report describes an IMD microwave radiometer and solar radiation station at Bantalab, Jammu, for atmospheric observations and improved weather forecasting.",url:"https://www.gktoday.in/state-current-affairs/jammu-and-kashmir/",exam:"Science · Meteorology"},
+{region:"jk",category:"Governance",date:"24 Dec 2026",source:"JKSSB",title:"JKSSB publishes its tentative Annual Examination Calendar 2027",summary:"The calendar is a planning document; individual date-wise examination schedules are to be notified separately by the Board.",url:"https://jkssb.nic.in/Pdf/Annual_Calendar_2027_24122026.pdf",exam:"Recruitment · Examination"},
+{region:"jk",category:"Economy",date:"05 Dec 2026",source:"Press Information Bureau · J&K",title:"PIB reports J&K figures for financial inclusion and self-employment schemes",summary:"The PIB review included reported coverage under PMJDY, PMMY and Ujjwala. Treat figures as those stated in the dated release, not as a live dashboard.",url:"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345994&lang=2&reg=48",exam:"Economy · Government schemes"},
+{region:"india",category:"Governance",date:"December 2026",source:"Press Information Bureau",title:"National government releases: December 2026",summary:"Use the PIB release index to review ministry announcements, Cabinet decisions, policy updates and official programme information.",url:"https://www.pib.gov.in/AllRelease.aspx?MenuId=314&lang=1&reg=48",exam:"National affairs · Government"},
+{region:"india",category:"Education",date:"21 Dec 2026",source:"National Testing Agency",title:"CUET (PG) 2027: application and examination information",summary:"NTA's official notice provides the application window, correction period and examination schedule. Candidates should read the complete notice and participating-university eligibility criteria.",url:"https://nta.ac.in/Download/Notice/Notice_20261221224400.pdf",exam:"Education · Entrance examinations"},
+{region:"india",category:"Governance",date:"December 2026",source:"India.gov.in",title:"National Portal of India: government policies, schemes and services",summary:"The national portal provides official links to ministries, citizen services, policies and public programmes for further verification.",url:"https://www.india.gov.in/",exam:"Governance · Public administration"}
+];
+const capsules={
+jkgeo:{title:"Jammu & Kashmir Geography",facts:[["Administrative structure","Jammu & Kashmir is a Union Territory with a legislature. It is distinct from the Union Territory of Ladakh."],["Major river system","The Jhelum is a major river of the Kashmir Valley. The Chenab, Ravi, Tawi and Ujh are important rivers in the wider J&K region."],["Major lakes","Dal, Wular, Manasbal, Anchar and Mansar are among the well-known lakes and water bodies of the region."],["Mountain systems","The Pir Panjal range separates the Kashmir Valley from the Jammu region; the Greater Himalaya forms a major high-altitude barrier to the north and east."],["Climate relevance","Western Disturbances are an important source of winter precipitation and snowfall in the western Himalaya. Consult IMD bulletins for current forecasts."]]},
+jkhistory:{title:"J&K History",facts:[["Ancient historical source","Kalhana's Rajatarangini, composed in the 12th century, is a major chronicle of Kashmir's rulers and political history."],["Dogra rule","The Treaty of Amritsar (1846) is central to the establishment of Dogra rule under Maharaja Gulab Singh."],["Accession","The princely state of Jammu and Kashmir acceded to India in October 1947; the Instrument of Accession is a key primary document."],["Constitutional change","The Jammu and Kashmir Reorganisation Act, 2019 reorganised the former state into the Union Territories of Jammu and Kashmir and Ladakh, effective 31 October 2019."]]},
+jkpolity:{title:"J&K Polity & Administration",facts:[["Reorganisation","The Jammu and Kashmir Reorganisation Act, 2019 provides the legal framework for the present Union Territory structure."],["Legislature","Jammu and Kashmir is a Union Territory with a Legislative Assembly; its constitutional and statutory framework differs from a state."],["High Court","The High Court of Jammu & Kashmir and Ladakh serves both Union Territories."],["Recruitment bodies","JKSSB conducts recruitment for specified non-gazetted posts; JKPSC conducts recruitment and examinations within its statutory remit. Always consult the relevant recruitment rules and notifications."]]},
+india:{title:"Indian General Knowledge",facts:[["Constitution","The Constitution of India was adopted on 26 November 1949 and came into force on 26 January 1950."],["Parliament","India's Parliament consists of the President and two Houses: Rajya Sabha and Lok Sabha."],["Fundamental Rights","Part III of the Constitution contains Fundamental Rights; Part IV contains Directive Principles of State Policy."],["Finance Commission","The Finance Commission is constituted under Article 280 of the Constitution."],["Election Commission","The Election Commission of India derives its constitutional basis from Article 324."]]},
+culture:{title:"J&K Culture & Heritage",facts:[["Languages","Kashmiri, Dogri, Urdu, Gojri, Pahari, Punjabi and other languages are used across the region; official-language status is governed by the relevant law."],["Literary heritage","Lal Ded and Sheikh Noor-ud-Din Noorani (Nund Rishi) are central figures in Kashmir's spiritual and literary traditions."],["Craft traditions","Pashmina, kani shawl weaving, papier-mâché, walnut wood carving and carpet weaving are recognised craft traditions associated with Kashmir."],["Festivals and seasons","Herath, Eid, Navreh, Baisakhi and seasonal agricultural observances reflect the region's diverse communities and traditions."]]}
+};
+const questions=[
+{q:"Which river is most closely associated with the Kashmir Valley?",o:["Jhelum","Godavari","Narmada","Mahanadi"],a:0,e:"The Jhelum is the principal river flowing through the Kashmir Valley."},
+{q:"Rajatarangini is traditionally attributed to which historian?",o:["Kalhana","Bilhana","Banabhatta","Abul Fazl"],a:0,e:"Kalhana composed the Rajatarangini in the 12th century."},
+{q:"The Treaty of Amritsar central to Dogra rule was signed in which year?",o:["1819","1846","1857","1947"],a:1,e:"The Treaty of Amritsar was concluded in 1846."},
+{q:"The Constitution of India came into force on:",o:["15 August 1947","26 November 1949","26 January 1950","2 October 1950"],a:2,e:"The Constitution came into force on 26 January 1950."},
+{q:"Which Article provides for the Finance Commission?",o:["Article 110","Article 280","Article 324","Article 356"],a:1,e:"Article 280 provides for the Finance Commission."},
+{q:"Which body conducts recruitment for specified non-gazetted posts in J&K?",o:["UPSC","JKSSB","NTA","UGC"],a:1,e:"JKSSB conducts recruitment for posts within its notified statutory remit."},
+{q:"Which range lies between the Kashmir Valley and the Jammu region?",o:["Aravalli","Satpura","Pir Panjal","Vindhya"],a:2,e:"The Pir Panjal range is a major mountain barrier south-west of the Kashmir Valley."},
+{q:"The Election Commission of India is provided for under:",o:["Article 324","Article 280","Article 21","Article 368"],a:0,e:"Article 324 vests superintendence, direction and control of elections in the Election Commission."},
+{q:"The Jammu and Kashmir Reorganisation Act took effect on:",o:["5 August 2019","31 October 2019","26 January 2020","15 August 2020"],a:1,e:"The reorganisation took effect on 31 October 2019."},
+{q:"Western Disturbances are particularly important for which seasonal weather in J&K?",o:["Summer monsoon only","Winter precipitation and snowfall","Cyclones","Sea-breeze rainfall"],a:1,e:"Western Disturbances bring important winter precipitation to the western Himalaya."},
+{q:"The IMD advanced microwave radiometer and solar radiation station reported in December 2026 were inaugurated at which Jammu location?",o:["Bantalab","Pahalgam","Katra","Akhnoor"],a:0,e:"The December 2026 current-affairs report identifies the IMD Regional Meteorological Centre at Bantalab, Jammu."},
+{q:"JKSSB's Annual Examination Calendar 2027 is best understood as:",o:["A final date sheet for every examination","A tentative advance planning calendar","A recruitment advertisement","A result notification"],a:1,e:"The Board states that exact date-wise examination schedules will be notified separately."},
+{q:"According to the NTA notice reported in December 2026, CUET (PG) 2027 examinations were scheduled to begin from:",o:["2 February 2027","2 March 2027","15 March 2027","1 April 2027"],a:1,e:"The NTA notice states that CUET (PG) 2027 examinations are scheduled from 2 March 2027 onwards."}
+];
+let topic="jkgeo",idx=0,score=0,answered=false;
+function renderNews(){const host=$("#gkNewsList");if(!host)return;const region=$("#gkRegion").value,cat=$("#gkCategory").value,q=$("#gkSearch").value.toLowerCase();const rows=news.filter(n=>(region==="all"||n.region===region)&&(cat==="all"||n.category===cat)&&(n.title+" "+n.summary+" "+n.source+" "+n.exam).toLowerCase().includes(q));host.innerHTML=rows.map(n=>'<article class="card"><div class="gk-kicker">'+(n.region==="jk"?"JAMMU & KASHMIR":"INDIA")+' · '+esc(n.category)+'</div><p class="meta">'+esc(n.date)+' · '+esc(n.source)+'</p><h3>'+esc(n.title)+'</h3><p>'+esc(n.summary)+'</p><p class="note">Exam relevance: '+esc(n.exam)+'</p><a href="'+esc(n.url)+'" target="_blank" rel="noopener">Read publisher / official source ↗</a></article>').join("")||'<p class="empty-state">No stories match these filters.</p>'}
+function renderCapsule(){const c=capsules[topic];$("#gkCapsule").innerHTML='<h2>'+esc(c.title)+'</h2>'+c.facts.map(f=>'<div class="gk-fact"><b>'+esc(f[0])+'</b>'+esc(f[1])+'</div>').join("")+'<p class="note">Revision capsule. Verify legal and administrative facts against current primary sources.</p>'}
+function renderQuiz(){const q=questions[idx];answered=false;$("#gkQuiz").innerHTML='<div class="meta">QUESTION '+(idx+1)+' / '+questions.length+'</div><h3>'+esc(q.q)+'</h3>'+q.o.map((o,i)=>'<button class="gk-option" data-gkanswer="'+i+'">'+String.fromCharCode(65+i)+'. '+esc(o)+'</button>').join("")+'<p id="gkExplain" class="note"></p>';$("#gkScore").textContent='Question '+(idx+1)+' of '+questions.length+' · Score '+score}
+$("#gkRegion")?.addEventListener("change",renderNews);$("#gkCategory")?.addEventListener("change",renderNews);$("#gkSearch")?.addEventListener("input",renderNews);
+$("#gkTopicTabs")?.addEventListener("click",e=>{const b=e.target.closest("[data-gktopic]");if(!b)return;topic=b.dataset.gktopic;$("[data-gktopic]").forEach(x=>x.classList.toggle("on",x===b));renderCapsule()});
+$("#gkQuiz")?.addEventListener("click",e=>{const b=e.target.closest("[data-gkanswer]");if(!b||answered)return;answered=true;const q=questions[idx],pick=+b.dataset.gkanswer;$("[data-gkanswer]").forEach((x,i)=>{if(i===q.a)x.classList.add("correct");else if(i===pick)x.classList.add("wrong");x.disabled=true});if(pick===q.a)score++;$("#gkExplain").textContent=(pick===q.a?"Correct. ":"Incorrect. ")+q.e;$("#gkScore").textContent='Question '+(idx+1)+' of '+questions.length+' · Score '+score});
+$("#gkNext")?.addEventListener("click",()=>{idx=(idx+1)%questions.length;if(idx===0)score=0;renderQuiz()});
+$("#gkRestart")?.addEventListener("click",()=>{idx=0;score=0;renderQuiz()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-gk-jump]");if(b){if(typeof tab==="function")tab("gk");(b.dataset.gkJump==="quiz"?$("#gkQuiz"):$("#gkNewsList"))?.scrollIntoView({behavior:"smooth",block:"start"})}});
+renderNews();renderCapsule();renderQuiz();
+})();
+
+</script>
+<script>
+/* Defensive navigation and mobile interaction fixes. */
+(function(){
+"use strict";
+function activate(id){
+ const target=document.getElementById("v-"+id);
+ if(!target)return;
+ document.querySelectorAll(".view").forEach(v=>{v.hidden=v!==target;});
+ document.querySelectorAll(".bot [data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===id));
+ window.scrollTo({top:0,behavior:"instant"});
+}
+document.addEventListener("click",e=>{
+ const control=e.target.closest("[data-tab]");
+ if(control){const id=control.dataset.tab;setTimeout(()=>activate(id),0);}
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){
+  const panel=document.getElementById("globalResults");
+  if(panel)panel.hidden=true;
+ }
+});
+})();
+
+</script>
+</body></html>
