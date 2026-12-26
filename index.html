@@ -137,20 +137,90 @@ input,select,textarea{background:#0b1325;border-color:#2b3854;color:#edf3ff;bord
 @media(max-width:520px){main{padding:15px 12px 26px}.hero{padding:22px 18px;min-height:unset}.hero h1{font-size:34px}.stat{padding:13px}.stat b{font-size:23px}.grid3{gap:7px}.top{padding:10px 12px}.brand small{font-size:10px}.account-top{padding:8px 9px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
+
+/* StudentOne comprehensive command-centre upgrade */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+:root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--pri:#4f46e5;--ok:#10b981;--warn:#f59e0b;color-scheme:light}
+:root[data-theme="dark"]{--bg:#0f172a;--card:#1e293b;--ink:#f1f5f9;--mut:#94a3b8;--line:#334155;--pri:#818cf8;--ok:#10b981;--warn:#fbbf24;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+h1,h2,h3,.brand b{font-family:"Plus Jakarta Sans",Inter,sans-serif}
+.top{position:sticky;top:0;background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--ink);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.brand small,.clock small{color:var(--mut)}.account-top{color:var(--ink);border-color:var(--line);background:var(--card)}
+.stage-wrap{position:sticky;top:60px;z-index:8;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);padding:9px 14px;border-bottom:1px solid var(--line)}
+.stage-pills{display:flex;gap:7px;max-width:1180px;margin:auto;overflow:auto;scrollbar-width:none}
+.stage-pill{white-space:nowrap;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--mut);padding:8px 14px;font-size:12px;font-weight:700}
+.stage-pill.active{background:var(--pri);color:#fff;border-color:var(--pri)}
+.hero{background:linear-gradient(130deg,#172554,#312e81 58%,#4f46e5);border-radius:22px}
+.hero h1{font-family:"Plus Jakarta Sans",sans-serif}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 12px #0f172a08;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-2px);box-shadow:0 12px 30px #0f172a12}
+.btn{background:var(--pri);box-shadow:none}.verified{color:var(--ok);border-color:var(--ok)}
+.global-search{margin-top:19px;max-width:760px}.global-search label{color:#e0e7ff}.global-search input{background:#fff;color:#0f172a;border:1px solid #c7d2fe;font-size:14px;padding:15px;border-radius:14px}
+.quick-filters{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.quick-filters .chip{background:#ffffff18;color:#fff;border-color:#ffffff35}
+.search-results{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:8px;max-height:280px;overflow:auto}
+.search-result{display:block;padding:10px;border-bottom:1px solid var(--line);color:var(--ink);cursor:pointer}.search-result:last-child{border:0}
+.section-head{display:flex;justify-content:space-between;gap:14px;align-items:end;margin:5px 0 18px}.section-head h1{font-size:clamp(25px,4vw,36px);margin:6px 0}.section-head p{color:var(--mut);margin:0;max-width:680px}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.stack-list{display:grid;gap:8px;margin-top:12px}.chapter-row{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px}.chapter-row input{width:auto}.chapter-row span{flex:1}
+.roadmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.road-step{border:1px solid var(--line);border-radius:13px;padding:13px;background:var(--bg)}.road-step b{display:block;color:var(--pri);margin-bottom:5px}.util-panel{padding:8px 0}.empty-state{color:var(--mut);padding:20px;text-align:center}
+.bot{background:color-mix(in srgb,var(--card) 92%,transparent);border-color:var(--line);backdrop-filter:blur(16px)}
+.notice-banner{border-radius:12px}.update-card{background:var(--card)}
+@media(min-width:900px){.home-grid{grid-template-columns:2fr 1fr}.hero{padding:36px}.stage-wrap{top:62px}}
+@media(max-width:600px){.stage-wrap{top:56px}.stage-pill{padding:7px 11px}.section-head{display:block}.global-search input{font-size:13px}.bot button{flex-basis:65px}}
+
 </style></head>
 <body>
 <header class="top"><div class="brand"><div class="mark">S1</div><div><b>StudentOne</b><small>Learn · Prepare · Progress</small></div></div><div class="clock"><span class="live"><i></i>LIVE</span><b id="clk">--:--</b><small id="dt"></small></div><button class="account-top" data-tab="account" aria-label="Student account">◉ <span id="accountLabel">Sign in</span></button></header>
+
+<!-- StudentOne stage navigation -->
+<div class="stage-wrap" id="stageWrap">
+ <div class="stage-pills" role="group" aria-label="Choose student stage">
+  <button class="stage-pill active" data-stage="all">All Stages</button>
+  <button class="stage-pill" data-stage="school">School (9–12)</button>
+  <button class="stage-pill" data-stage="college">College</button>
+  <button class="stage-pill" data-stage="exam">Exam Aspirant</button>
+ </div>
+</div>
 <div class="ticker" aria-label="Headlines"><div class="track" id="trk"></div></div>
 <main>
 <section id="v-home" class="view">
  <div class="hero">
   <div class="update-hero"><div><div class="eyebrow">Your student command centre · J&K + India</div><p id="greet">Welcome</p><h1>Everything that matters to your next opportunity.</h1><p>Recruitment notices, examination schedules, results, scholarships and study tools — organised in one place.</p></div><div class="update-count"><b id="homeUpdateCount">06</b><span>verified updates</span></div></div>
-  <div class="hero-actions"><button data-tab="notify">Explore latest updates →</button><button data-tab="papers">Previous-year papers</button></div>
+  <div class="global-search"><label for="globalSearch">Find your next step</label><input id="globalSearch" type="search" placeholder="Search JKSSB jobs, Class 12 notes, PYQs, or coaching near you..."><div class="quick-filters"><button class="chip" data-search="JKSSB 2026">JKSSB 2026</button><button class="chip" data-search="JKBOSE Notes">JKBOSE Notes</button><button class="chip" data-search="Scholarships">Scholarships</button><button class="chip" data-tab="coaching">Local Coaching</button><button class="chip" data-tab="tools" data-util-open="photo">Photo Resizer</button></div><div id="globalResults" class="search-results" hidden></div></div><div class="hero-actions"><button data-tab="notify">Explore latest updates →</button><button data-tab="papers">Previous-year papers</button></div>
   <div class="cd" id="nextCd"></div>
  </div>
  <div class="grid3"><div class="stat"><b id="sMin">0</b><small>focus min today</small></div><div class="stat"><b id="sStr">0</b><small>day streak</small></div><div class="stat"><b id="sSav">0</b><small>saved deadlines</small></div></div>
  <div class="home-grid"><div><h2>Latest verified updates <button class="btn o" data-tab="notify">View all</button></h2><div id="topNews"></div></div><div><h2>Coming up <button class="btn o" data-tab="dead">Deadlines</button></h2><div id="topDead"></div><div class="notice-banner"><b>Source policy</b><br>StudentOne summaries are based on official notices. Always check the notice itself for eligibility, amendments and final instructions.</div></div></div>
 </section>
+
+<section id="v-academics" class="view" hidden>
+ <div class="section-head"><div><div class="eyebrow">Academics & study hub</div><h1>Learn systematically. Track every chapter.</h1><p>Starter syllabus trackers and verified paper directories. Confirm the latest syllabus with your board or university.</p></div></div>
+ <div class="card">
+  <h2>Chapter-wise syllabus tracker</h2>
+  <div class="tool-grid">
+   <div><label for="syllabusBoard">Board / institution</label><select id="syllabusBoard"><option value="jkbose">JKBOSE</option><option value="cbse">CBSE</option><option value="cuet">CUET UG</option><option value="kashmir">University of Kashmir</option><option value="cluster">Cluster University Srinagar</option></select></div>
+   <div><label for="syllabusClass">Class / level</label><select id="syllabusClass"><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>Undergraduate</option></select></div>
+   <div><label for="syllabusSubject">Subject</label><input id="syllabusSubject" placeholder="e.g. Mathematics"></div>
+  </div>
+  <p class="note">Add chapters from your current official syllabus. Your checklist is saved in this browser; cloud sync can be added after the database is connected.</p>
+  <div class="row"><input id="chapterName" placeholder="Chapter / unit name"><button class="btn" id="addChapter">Add chapter</button></div>
+  <div id="chapterList" class="stack-list"></div>
+ </div>
+ <div class="card"><h2>Previous-year paper repository</h2><div class="tool-grid"><div><label for="pyqExam">Exam / board</label><select id="pyqExam"><option>JKSSB</option><option>JKPSC</option><option>JKBOSE</option><option>CBSE</option><option>CUET</option><option>UPSC</option><option>SSC</option></select></div><div><label for="pyqSubject">Subject</label><input id="pyqSubject" placeholder="Any subject"></div><div><label for="pyqYear">Year</label><select id="pyqYear"><option>All years</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option></select></div></div><div id="pyqEnhancedList"></div><p class="note">Only official repositories are linked. Availability of individual papers and answer keys depends on the issuing authority.</p></div>
+ <div class="card"><h2>Career roadmaps</h2><div class="chips"><button class="chip on" data-roadmap="10">After Class 10</button><button class="chip" data-roadmap="12">After Class 12</button><button class="chip" data-roadmap="grad">After Graduation</button></div><div id="roadmapView" class="roadmap"></div></div>
+</section>
+<section id="v-coaching" class="view" hidden>
+ <div class="section-head"><div><div class="eyebrow">Jammu & Kashmir directory</div><h1>Find and compare learning centres.</h1><p>Search verified institute listings by district, course and learning mode.</p></div></div>
+ <div class="notice-banner">StudentOne does not yet have verified institute listings. We will not invent institute names, fees, ratings or faculty claims. Listings should be published only after verification.</div>
+ <div class="card"><div class="tool-grid"><div><label for="coachDistrict">District</label><select id="coachDistrict"><option value="all">All districts</option><option>Srinagar</option><option>Anantnag</option><option>Kulgam</option><option>Baramulla</option><option>Jammu</option><option>Pulwama</option><option>Budgam</option><option>Shopian</option><option>Bandipora</option><option>Ganderbal</option><option>Kupwara</option><option>Udhampur</option><option>Other</option></select></div><div><label for="coachCategory">Category</label><select id="coachCategory"><option value="all">All categories</option><option>NEET / JEE</option><option>JKSSB / JKPSC</option><option>UPSC / SSC</option><option>School tuition</option><option>Skill / computer</option><option>Library / reading room</option></select></div><div><label for="coachMode">Mode</label><select id="coachMode"><option value="all">Any mode</option><option>Offline</option><option>Hybrid</option><option>Online</option></select></div></div><div id="coachingList" class="empty-state">No institute listings have been verified and published yet.</div></div>
+ <div class="card"><h2>Suggest an institute</h2><p class="note">Submissions require moderation before publication. Contact details and fee claims must be checked independently.</p><div class="tool-grid"><div><label for="suggestName">Institute name</label><input id="suggestName"></div><div><label for="suggestDistrict">District / locality</label><input id="suggestDistrict"></div><div><label for="suggestCourses">Courses offered</label><input id="suggestCourses"></div><div><label for="suggestFees">Approximate fee range (₹)</label><input id="suggestFees"></div></div><label for="suggestSource">Website / public source</label><input id="suggestSource" placeholder="https://..."><button class="btn" id="submitInstitute">Submit for review</button><p class="note" id="coachStatus">Directory submissions are not yet connected to a moderation database.</p></div>
+</section>
+<section id="v-forum" class="view" hidden>
+ <div class="section-head"><div><div class="eyebrow">Student community</div><h1>Ask. Share. Help each other.</h1><p>A moderated question board for academic and application support.</p></div></div>
+ <div class="card"><div class="tool-grid"><div><label for="forumTag">Category</label><select id="forumTag"><option>Exam Doubts</option><option>Study Tips</option><option>Form Help</option><option>Coaching Reviews</option></select></div><div><label for="forumTitle">Question title</label><input id="forumTitle" maxlength="140" placeholder="State your question clearly"></div></div><label for="forumBody">Details</label><textarea id="forumBody" rows="4" maxlength="3000" placeholder="Provide context. Do not post personal documents or sensitive information."></textarea><button class="btn" id="forumPost">Publish question</button><p class="note" id="forumStatus">Sign in to publish. Community features activate after the forum database schema is installed.</p></div>
+ <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Community questions</h2><button class="btn o" id="forumRefresh">Refresh</button></div><div id="forumList" class="empty-state">Forum service is awaiting database setup.</div></div>
+</section>
+
 <section id="v-ai" class="view" hidden>
  <div class="hero"><div class="eyebrow">StudentOne intelligence · AI study mentor</div><h1>Your personal AI learning companion.</h1><p>Ask questions, understand difficult concepts, generate revision notes, practise MCQs and build a structured study plan.</p><div class="hero-actions"><button data-ai-preset="Create 10 exam-standard MCQs with answers and explanations on Indian Polity.">Generate MCQs</button><button data-ai-preset="Create concise revision notes on the topic I provide, with definitions, examples and common mistakes.">Revision notes</button></div></div>
  <div class="ai-shell"><div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Ask StudentOne AI</h2><span class="verified">AI TUTOR</span></div><label for="aiExam">Your examination context</label><select id="aiExam"><option>JKSSB / J&K recruitment</option><option>JKPSC / Civil Services</option><option>UPSC</option><option>SSC</option><option>NEET / JEE</option><option>CUET / University</option><option>General studies</option></select><div id="aiTranscript" class="ai-transcript" aria-live="polite"><div class="ai-bubble assistant">I am StudentOne AI. Ask me to explain a concept, prepare revision material or test your understanding. I will distinguish general knowledge from current facts that require official verification.</div></div><label for="aiPrompt">Your question</label><textarea id="aiPrompt" rows="3" maxlength="4000" placeholder="For example: Explain the difference between fundamental rights and directive principles."></textarea><div class="row" style="margin-top:10px"><button class="btn" id="aiSend">Ask AI mentor</button><button class="btn o" id="aiClear">Clear conversation</button></div><p class="ai-status" id="aiStatus">AI service requires the secure backend deployment described in the setup guide.</p></div>
@@ -203,13 +273,22 @@ input,select,textarea{background:#0b1325;border-color:#2b3854;color:#edf3ff;bord
  <p class="note">Search official question-paper repositories. Availability varies by examination and year; some portals publish scanned papers or answer keys separately.</p>
  <input class="searchbox" id="paperSearch" type="search" placeholder="Search exam or subject…" aria-label="Search previous papers">
  <div id="paperList"></div>
+
+<div class="card" id="studentUtilities">
+ <h2>Application form utilities</h2>
+ <div class="chips"><button class="chip on" data-util="photo">Photo & signature</button><button class="chip" data-util="age">Age calculator</button><button class="chip" data-util="cgpa">Percentage / CGPA</button><button class="chip" data-util="pdf">PDF merger</button></div>
+ <div id="util-photo" class="util-panel"><p class="note">Resize images locally in your browser. Choose a target file-size range; actual output depends on image content and dimensions.</p><div class="tool-grid"><div><label for="photoFile">Select JPG / PNG</label><input id="photoFile" type="file" accept="image/jpeg,image/png"></div><div><label for="photoType">Output type</label><select id="photoType"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></div><div><label for="photoKB">Maximum size (KB)</label><select id="photoKB"><option value="50">50 KB</option><option value="20">20 KB</option><option value="30">30 KB</option><option value="100">100 KB</option></select></div><div><label for="photoWidth">Width (pixels)</label><input id="photoWidth" type="number" min="100" max="3000" value="300"></div></div><button class="btn" id="resizePhoto">Resize & compress</button><p class="note" id="photoStatus">Files remain on your device; nothing is uploaded.</p><a id="photoDownload" hidden download="studentone-resized.jpg">Download resized image</a></div>
+ <div id="util-age" class="util-panel" hidden><div class="tool-grid"><div><label for="birthDate">Date of birth</label><input id="birthDate" type="date"></div><div><label for="cutoffDate">Age calculation date</label><input id="cutoffDate" type="date" value="2026-01-01"></div></div><button class="btn" id="calculateAge">Calculate exact age</button><h3 id="ageResult"></h3></div>
+ <div id="util-cgpa" class="util-panel" hidden><div class="tool-grid"><div><label for="cgpaValue">CGPA (0–10)</label><input id="cgpaValue" type="number" min="0" max="10" step="0.01" placeholder="e.g. 8.2"></div><div><label for="percentValue">Percentage</label><input id="percentValue" type="number" min="0" max="100" step="0.01" placeholder="e.g. 78.0"></div></div><button class="btn" id="convertCgpa">Convert</button><p class="note" id="cgpaResult">CBSE's commonly used conversion is CGPA × 9.5. University conversion rules vary; follow the issuing institution's regulation.</p></div>
+ <div id="util-pdf" class="util-panel" hidden><p class="note">Merge PDF documents locally. The tool does not upload files. Compression is not guaranteed; verify the final file size and portal limit.</p><label for="pdfFiles">Select PDF files (in required order)</label><input id="pdfFiles" type="file" accept="application/pdf" multiple><button class="btn" id="mergePdf">Merge PDFs</button><p class="note" id="pdfStatus"></p></div>
+</div>
 </section>
 <section id="v-more" class="view" hidden>
  <h2>Official portals &amp; directory</h2><div class="chips" id="dchips"></div><div id="dir"></div>
 </section>
 </main>
 <footer class="credit">Developed by <b>Danish Mehr</b></footer>
-<nav class="bot"><button class="on" data-tab="home"><span>⌂</span>Home</button><button data-tab="ai"><span>✦</span>AI Tutor</button><button data-tab="notify"><span>📢</span>Updates</button><button data-tab="papers"><span>📚</span>Papers</button><button data-tab="news"><span>📰</span>News</button><button data-tab="dead"><span>⏰</span>Deadlines</button><button data-tab="study"><span>🎯</span>Study</button><button data-tab="tools"><span>🧰</span>Tools</button><button data-tab="more"><span>◈</span>Explore</button><button data-tab="account"><span>◉</span>Account</button></nav>
+<nav class="bot"><button class="on" data-tab="home"><span>⌂</span>Home</button><button data-tab="notify"><span>◉</span>Updates</button><button data-tab="academics"><span>▤</span>Academics</button><button data-tab="coaching"><span>⌖</span>Coaching</button><button data-tab="tools"><span>⚒</span>Tools</button><button data-tab="ai"><span>✦</span>AI Tutor</button><button data-tab="forum"><span>☷</span>Community</button><button data-tab="account"><span>◉</span>Account</button><button data-tab="more"><span>＋</span>More</button></nav>
 <div class="toast" id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -433,4 +512,7 @@ function allUpdates(){const known=new Set(OFFICIAL_UPDATES.map(x=>x.t.trim().toL
 function renderOfficial(){const q=($("#notifySearch")?.value||"").toLowerCase();const all=allUpdates();const list=all.filter(x=>(updateFilter==="all"||x.tags.includes(updateFilter)||x.type===updateFilter)&&(x.b+" "+x.t+" "+x.s+" "+x.status+" "+x.detail.join(" ")).toLowerCase().includes(q));$("#notifyList").innerHTML=list.map(officialCard).join("")||'<p class="empty-state">No matching updates. Try a broader search.</p>';$("#homeUpdateCount").textContent=String(all.length).padStart(2,"0");const stamp=document.querySelector("#feedUpdated");if(stamp)stamp.textContent="Feed refreshed 26 December 2026 · official sources";const p=($("#paperSearch")?.value||"").toLowerCase();$("#paperList").innerHTML=OFFICIAL_PAPERS.filter(x=>(x.b+" "+x.t+" "+x.s+" "+x.k).toLowerCase().includes(p)).map(paperCard).join("")||'<p class="note">No matching paper repositories. Try another search.</p>';$("#newsList").innerHTML=all.map(officialCard).join("");$("#topNews").innerHTML=all.slice(0,4).map(officialCard).join("");const ticker=all.slice(0,12).map(x=>`<span>${esc(x.t)}</span>`).join("");$("#trk").innerHTML=ticker+ticker}
 $("#notifySearch").addEventListener("input",renderOfficial);$("#paperSearch").addEventListener("input",renderOfficial);document.addEventListener("click",e=>{const f=e.target.closest("[data-uf]");if(f){updateFilter=f.dataset.uf;document.querySelectorAll("[data-uf]").forEach(b=>b.classList.toggle("on",b===f));renderOfficial()}});renderOfficial();fetch("auto_updates.json?v=20261226-2",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("feed unavailable");return r.json()}).then(data=>{if(Array.isArray(data)){AUTO_UPDATES=data.filter(x=>x&&x.t&&x.u&&Array.isArray(x.detail)&&Array.isArray(x.tags));renderOfficial()}}).catch(()=>{});
 
-</script></body></html>
+</script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="studentone-upgrade.js"></script>
+</body></html>
