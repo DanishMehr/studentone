@@ -483,7 +483,492 @@ input:focus,select:focus,textarea:focus{border-color:#7778ee;box-shadow:0 0 0 4p
 <div class="card" id="studentUtilities">
  <h2>Application form utilities</h2>
  <div class="chips"><button class="chip on" data-util="photo">Photo & signature</button><button class="chip" data-util="age">Age calculator</button><button class="chip" data-util="cgpa">Percentage / CGPA</button><button class="chip" data-util="pdf">PDF merger</button></div>
- <div id="util-photo" class="util-panel"><p class="note">Resize images locally in your browser. Choose a target file-size range; actual output depends on image content and dimensions.</p><div class="tool-grid"><div><label for="photoFile">Select JPG / PNG</label><input id="photoFile" type="file" accept="image/jpeg,image/png"></div><div><label for="photoType">Output type</label><select id="photoType"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></div><div><label for="photoKB">Maximum size (KB)</label><select id="photoKB"><option value="50">50 KB</option><option value="20">20 KB</option><option value="10">10 KB</option><option value="30">30 KB</option><option value="100">100 KB</option></select></div><div><label for="photoWidth">Width (pixels)</label><input id="vaultPhotoWidth" type="number" min="100" max="3000" value="300"></div></div><button class="btn" id="resizePhoto">Resize & compress</button><p class="note" id="photoStatus">Files remain on your device; nothing is uploaded.</p><a id="photoDownload" hidden download="studentone-resized.jpg">Download resized image</a></div>
+ <div id="util-photo" class="util-panel"><p class="note">Resize images locally in your browser. Choose a target file-size range; actual output depends on image content and dimensions.</p><div class="tool-grid"><div><label for="photoFile">Select JPG / PNG</label><input id="photoFile" type="file" accept="image/jpeg,image/png"></div><div><label for="photoType">Output type</label><select id="photoType"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></div><div><label for="photoKB">Maximum size (KB)</label><select id="photoKB"><option value="50">50 KB</option><option value="20">20 KB</option><option value="10">10 KB</option><option value="30">30 KB</option><option value="100">100 KB</option></select></div><div><label for="photoWidth">Width (pixels)</label><input <!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StudentOne — Student Success Platform</title>
+<meta name="description" content="Free student app for India: exam and scholarship news, deadline countdowns, focus timer, study planner, flashcards and a scholarship finder. Includes J&K exam links.">
+<meta name="theme-color" content="#0f172a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<meta property="og:title" content="StudentOne — Student Success Platform">
+<meta property="og:description" content="Free student app for India: exam and scholarship news, deadline countdowns, focus timer, study planner, flashcards and a scholarship finder. Includes J&K exam links.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23123b72'/%3E%3Crect x='96' y='96' width='320' height='320' rx='72' fill='white'/%3E%3Ctext x='256' y='300' text-anchor='middle' font-family='Arial' font-weight='900' font-size='170' fill='%23123b72'%3ES1%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#14213d;--mut:#5b6b82;--line:#e1e7f0;--pri:#1d5fbf;--navy:#123b72;--sky:#e8f1ff;--ok:#0a8a5f;--warn:#b45309;--bad:#c92a2a;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1322;--card:#16213a;--ink:#e8eefc;--mut:#9db0cf;--line:#26344f;--pri:#6aa6ff;--navy:#0a1a36;--sky:#1b2c4d;--ok:#35c28f;--warn:#f0a43c;--bad:#ff7b7b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1322;--card:#16213a;--ink:#e8eefc;--mut:#9db0cf;--line:#26344f;--pri:#6aa6ff;--navy:#0a1a36;--sky:#1b2c4d;--ok:#35c28f;--warn:#f0a43c;--bad:#ff7b7b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:10}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}a{color:var(--pri);font-weight:650;text-decoration:none}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 16px}
+.brand{display:flex;align-items:center;gap:10px}.mark{width:38px;height:38px;border-radius:11px;background:#fff;color:#123b72;display:grid;place-items:center;font-weight:900}.brand b{display:block;font-size:17px;line-height:1.1}.brand small{color:#bcd3f5;font-size:11px}
+.clock{text-align:right;font-variant-numeric:tabular-nums}.clock b{font-size:17px;display:block;line-height:1.1}.clock small{color:#bcd3f5;font-size:11px}
+.live{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;letter-spacing:1px;color:#a8f0cd}.live i{width:7px;height:7px;border-radius:50%;background:#3ad69a;animation:none}@keyframes pulse{50%{opacity:.25}}
+.ticker{background:var(--sky);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;font-size:12.5px;color:var(--ink)}.track{display:inline-block;padding:8px 0;animation:tk 70s linear infinite}.track span{margin:0 22px}.track span::before{content:"●";color:var(--pri);margin-right:8px;font-size:8px;vertical-align:middle}@keyframes tk{to{transform:translateX(-50%)}}
+main{max-width:860px;margin:0 auto;padding:14px 14px 0}
+.hero{background:linear-gradient(135deg,#123b72,#2a72d6);color:#fff;border-radius:20px;padding:20px;position:relative;overflow:hidden}.hero h1{margin:2px 0 4px;font-size:24px;line-height:1.15}.hero p{margin:0;color:#d6e6ff;font-size:13px}
+.cd{display:flex;align-items:center;gap:14px;margin-top:16px;background:#ffffff1f;border:1px solid #ffffff40;border-radius:14px;padding:12px}.cd .n{font-size:40px;font-weight:900;line-height:1;min-width:64px;text-align:center}.cd small{display:block;color:#cfe2ff;font-size:11px}.cd b{font-size:14px;line-height:1.25;display:block}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}.stat b{display:block;font-size:22px;color:var(--pri)}.stat small{color:var(--mut);font-size:11px}
+h2{font-size:19px;margin:20px 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}h2 button{font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:10px}.card h3{margin:6px 0 4px;font-size:15.5px;line-height:1.3}.card p{margin:3px 0;color:var(--mut);font-size:13px}.meta{font-size:11.5px;color:var(--mut)}
+.tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:var(--sky);color:var(--pri);margin-right:5px}.tag.l{background:#ffe3e3;color:#c92a2a}
+.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:650;white-space:nowrap;color:var(--mut)}.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn{border:0;border-radius:11px;background:var(--pri);color:#fff;padding:11px 16px;font-weight:700;font-size:13.5px;min-height:44px}.btn.o{background:transparent;color:var(--pri);border:1px solid var(--pri)}.btn.g{background:var(--ok)}.btn:disabled{opacity:.55}
+.row{display:flex;gap:8px;flex-wrap:wrap}.dl{display:flex;gap:12px;align-items:center}.dl .d{min-width:58px;text-align:center;border-radius:12px;padding:8px 4px;background:var(--sky)}.dl .d b{font-size:22px;display:block;line-height:1}.dl .d small{font-size:10px;color:var(--mut)}.dl .d.u{background:#ffe9d6;color:#9a4a00}.dl .d.x{opacity:.55}.dl .t{flex:1;min-width:0}.star{background:none;border:0;font-size:22px;color:var(--mut)}.star.on{color:#f59f00}
+label{display:block;font-size:12px;font-weight:700;margin:10px 0 5px}input,select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:11px}
+.timer{display:grid;place-items:center;padding:6px 0}.ring{--p:0deg;width:170px;height:170px;border-radius:50%;background:conic-gradient(var(--pri) var(--p),var(--line) 0);display:grid;place-items:center}.ring div{width:142px;height:142px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center}.ring b{font-size:34px;font-variant-numeric:tabular-nums;display:block;line-height:1}.ring small{color:var(--mut);font-weight:700;letter-spacing:1px;font-size:11px}
+.bar{height:9px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s}
+.out{white-space:pre-wrap;font-size:14px;line-height:1.6}.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;margin:6px 0}.opt.ok{border-color:var(--ok);background:#0a8a5f22}.opt.no{border-color:var(--bad);background:#c92a2a22}
+nav.bot{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}.bot button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10.5px;font-weight:700;color:var(--mut);padding:4px 0;min-height:48px}.bot button span{font-size:20px}.bot button.on{color:var(--pri)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:#142b49;color:#fff;padding:10px 15px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:20;max-width:90%}.toast.show{opacity:1;transform:translate(-50%,0)}
+.note{font-size:11.5px;color:var(--mut);margin:6px 0 12px}
+.credit{text-align:center;color:var(--mut);font-size:12.5px;padding:18px 14px 4px}.credit b{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.track,.live i{animation:none}.track{white-space:normal}}
+@media(min-width:700px){.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}}
+
+/* StudentOne 2027 modules */
+.bot{overflow-x:auto;justify-content:flex-start}.bot button{flex:0 0 64px;min-width:64px}
+.searchbox{margin:8px 0 12px}.source{font-size:11px;color:var(--mut);margin-top:7px}.verified{display:inline-block;border:1px solid var(--ok);color:var(--ok);border-radius:99px;padding:2px 7px;font-size:10px;font-weight:800}
+
+/* StudentOne visual refresh — 26 Dec 2026 */
+:root{--bg:#f4f7fc;--card:#fff;--ink:#14233f;--mut:#65748b;--line:#e5eaf2;--pri:#315ee8;--navy:#101f42;--sky:#edf2ff;--ok:#07845e;--warn:#b96a13}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 90% -10%,#dfe9ff 0,transparent 38%),var(--bg)}
+.top{background:#101f42;padding:12px max(16px,calc((100vw - 1040px)/2));box-shadow:0 8px 30px #10244b24}
+.mark{border-radius:13px;background:linear-gradient(135deg,#fff,#dce7ff);box-shadow:0 5px 18px #0002}
+main{max-width:1040px;padding:18px 16px 28px}
+.hero{border-radius:26px;padding:25px;background:linear-gradient(120deg,#111f43 0%,#1d3e86 55%,#426bf0 100%);box-shadow:0 18px 45px #172c6428}
+.hero h1{font-size:clamp(26px,5vw,38px);letter-spacing:-1.2px;max-width:640px;margin:9px 0}
+.hero p{font-size:14px}
+.hero .eyebrow{font-size:11px;letter-spacing:1.5px;font-weight:850;color:#a9c5ff;text-transform:uppercase}
+.hero .hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.hero .hero-actions button{border:1px solid #ffffff50;border-radius:12px;background:#ffffff17;color:white;padding:10px 14px;font-weight:750}
+.hero .hero-actions button:first-child{background:white;color:#17336d}
+.grid3{gap:10px;margin:14px 0}
+.stat{border-radius:17px;padding:14px;box-shadow:0 5px 20px #172c6408}
+.stat b{font-size:25px}
+h2{font-size:20px;letter-spacing:-.35px;margin:23px 0 12px}
+.card{border-radius:18px;padding:16px;margin-bottom:11px;box-shadow:0 5px 22px #172c6408}
+.card h3{font-size:16px;letter-spacing:-.2px}
+.tag{letter-spacing:.4px}
+.btn{border-radius:12px}
+.chips{scrollbar-width:none}
+.chip{padding:8px 14px;border-radius:12px}
+.bot{background:#fff;box-shadow:0 -8px 28px #14264b10;border-top:1px solid #e8edf5;justify-content:space-around}
+.bot button{flex:1 0 64px;max-width:110px;font-size:10px}
+.bot button span{font-size:19px}
+.update-hero{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.update-count{background:#ffffff18;border:1px solid #ffffff35;border-radius:14px;padding:10px 13px;color:white;min-width:116px}
+.update-count b{font-size:24px;display:block;line-height:1.1}
+.update-card{position:relative;overflow:hidden;border:1px solid var(--line)}
+.update-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--pri)}
+.update-card.urgent:before{background:#e28b28}
+.update-card .update-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.update-card .update-date{font-size:11px;color:var(--mut);font-weight:700}
+.update-card .update-summary{font-size:13px;line-height:1.55;color:var(--mut);margin:7px 0}
+.update-card details{margin-top:10px;border-top:1px solid var(--line);padding-top:9px}
+.update-card summary{font-size:12px;font-weight:800;color:var(--pri);cursor:pointer}
+.update-card .detail-body{font-size:12.5px;line-height:1.6;color:var(--ink);padding-top:8px}
+.update-card .detail-body ul{padding-left:18px;margin:6px 0}
+.update-card .source-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px}
+.source-row a{font-size:12px}
+.pill-open{background:#e3f7ef;color:#08744f}
+.pill-new{background:#e9efff;color:#315ee8}
+.pill-schedule{background:#fff1df;color:#9b5a0a}
+.notice-banner{padding:12px 14px;border-radius:14px;background:var(--sky);color:var(--ink);font-size:12px;line-height:1.5;margin:10px 0}
+.feed-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.feed-tools .chip{flex:0 0 auto}
+.empty-state{padding:24px;text-align:center;color:var(--mut)}
+#v-home .card{margin-bottom:10px}
+@media(min-width:760px){main{padding-top:24px}.home-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:14px;align-items:start}.home-grid>div{min-width:0}}
+
+
+/* StudentOne Aurora UI — modern responsive design */
+:root{--bg:#080d1b;--card:#111a2e;--ink:#edf3ff;--mut:#9aa9c4;--line:#26334d;--pri:#8b7cff;--navy:#090f20;--sky:#1a2440;--ok:#46d6a2;--warn:#ffbd69;color-scheme:dark}
+body{background:radial-gradient(ellipse at 12% 0%,#34256b66 0,transparent 32%),radial-gradient(ellipse at 94% 16%,#155a7650 0,transparent 28%),linear-gradient(160deg,#080d1b,#0b1224 55%,#0a1020);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.01em}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;background-image:radial-gradient(#9aa9c4 0.55px,transparent .55px);background-size:23px 23px}
+.top{background:#0b1224dd;backdrop-filter:blur(20px);border-bottom:1px solid #ffffff12;padding:12px max(16px,calc((100vw - 1180px)/2));box-shadow:0 10px 40px #0003}
+.mark{background:linear-gradient(135deg,#a69aff,#57d9cb);color:#0b1224;border-radius:14px;box-shadow:0 0 24px #8b7cff55}
+.brand b{font-size:18px;letter-spacing:-.5px}.brand small{color:#aebbe0}
+.clock{display:none}.account-top{display:inline-flex;align-items:center;gap:7px;border:1px solid #ffffff28;background:#ffffff0c;color:#eef2ff;border-radius:13px;padding:9px 12px;font-weight:750;font-size:12px}
+.ticker{background:#111a2eaa;border-color:#ffffff12;color:#dbe5ff}.track span::before{color:#53ddc1}
+main{max-width:1180px;padding:24px 18px 34px}
+.hero{min-height:290px;border:1px solid #ffffff20;border-radius:30px;padding:clamp(22px,4vw,42px);background:radial-gradient(circle at 84% 20%,#6f5bff88,transparent 25%),radial-gradient(circle at 74% 100%,#16b8b080,transparent 30%),linear-gradient(125deg,#121d3b,#1b2850 52%,#29356d);box-shadow:0 28px 80px #0005}
+.hero:after{content:"";position:absolute;width:280px;height:280px;right:-70px;top:-95px;border:1px solid #ffffff28;border-radius:50%;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05;pointer-events:none}
+.hero h1{font-size:clamp(30px,5vw,54px);line-height:1.03;letter-spacing:-2.3px;max-width:720px;margin:12px 0}.hero p{font-size:14px;max-width:650px;color:#d3dcf8}
+.hero .eyebrow{color:#8be7dd;letter-spacing:2px}.hero-actions button{border-radius:14px!important;padding:12px 17px!important;transition:transform .2s,background .2s}.hero-actions button:hover{transform:translateY(-2px)}
+.cd{background:#ffffff10;border-color:#ffffff28;border-radius:17px;max-width:460px}
+.grid3{gap:13px;margin:17px 0}.stat{background:linear-gradient(145deg,#151f36,#10182b);border:1px solid #ffffff12;border-radius:20px;padding:18px;text-align:left;box-shadow:0 12px 35px #0002}.stat b{font-size:29px;color:#a99cff}.stat small{font-size:11px;color:#a9b7d1}
+h2{font-size:22px;letter-spacing:-.7px;margin:27px 0 14px}.card{background:linear-gradient(145deg,#141f35ed,#10182bed);border:1px solid #ffffff13;border-radius:21px;padding:18px;box-shadow:0 12px 35px #0002;transition:border-color .2s,transform .2s}.card:hover{border-color:#8b7cff55}
+.card h3{font-size:16px;line-height:1.35}.card p{color:#aab8d0}.meta,.note{color:#92a1bd}
+.tag{background:#27244a;color:#b9afff}.verified{border-color:#36c99a;color:#5de0b3}
+.btn{background:linear-gradient(135deg,#8b7cff,#5f75f5);border-radius:13px;box-shadow:0 8px 22px #6d67ef30;transition:transform .18s,filter .18s}.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}.btn.o{background:#ffffff09;border-color:#ffffff30;color:#d8dfff;box-shadow:none}.btn.g{background:linear-gradient(135deg,#19b88b,#0b8e80)}
+.chip{background:#121c31;border-color:#ffffff18;color:#aab8d0;border-radius:13px}.chip.on{background:#7569ed;border-color:#9a91ff;color:white}
+input,select,textarea{background:#0b1325;border-color:#2b3854;color:#edf3ff;border-radius:13px;padding:13px}input:focus,select:focus,textarea:focus{outline:2px solid #8b7cff77;border-color:#9d91ff}
+.bot{background:#0b1224eF;border-top:1px solid #ffffff16;backdrop-filter:blur(20px);box-shadow:0 -12px 40px #0004;justify-content:flex-start;gap:3px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+.bot button{flex:0 0 69px;min-width:69px;max-width:100px;border-radius:13px;color:#8f9db8;transition:background .2s,color .2s}.bot button.on{color:#c5bcff;background:#8b7cff1b}.bot button span{font-size:18px}
+.update-card:before{background:linear-gradient(#9b8cff,#54d8c5)}.update-card.urgent:before{background:#ffbd69}.update-card details{border-color:#ffffff17}.update-card .detail-body{color:#dce5f7}.notice-banner{background:#18233c;border:1px solid #ffffff14;color:#cbd6ed}
+.update-count{background:#ffffff12;border-color:#ffffff25}.pill-open{background:#123b35;color:#6be0b7}.pill-new{background:#27244a;color:#c3b9ff}.pill-schedule{background:#3c2b1c;color:#ffd08c}
+.out{color:#e6edff}.opt{background:#0c1528;border-color:#2b3854;color:#edf3ff}
+.ring{background:conic-gradient(#9b8cff var(--p),#293650 0)}.ring div{background:#111a2e}
+.toast{background:#e9edff;color:#111a2e;box-shadow:0 12px 35px #0005}
+.credit{color:#8291ae}.credit b{color:#eaf0ff}
+.live{color:#73e8c5}.live i{background:#4be0b3;box-shadow:0 0 12px #4be0b3}
+.account-grid{display:grid;grid-template-columns:1fr;gap:14px}.ai-shell{display:grid;grid-template-columns:1fr;gap:14px}.ai-transcript{min-height:220px;max-height:52vh;overflow:auto;padding:15px;background:#0b1325;border:1px solid #293650;border-radius:17px}.ai-bubble{padding:12px 14px;border-radius:15px;margin:9px 0;white-space:pre-wrap;line-height:1.6;font-size:13px}.ai-bubble.user{background:#29254c;margin-left:10%}.ai-bubble.assistant{background:#17243b;margin-right:7%}.ai-status{font-size:12px;color:#9eadd0}
+@media(min-width:800px){.account-grid{grid-template-columns:1fr 1fr}.ai-shell{grid-template-columns:minmax(0,1.5fr) minmax(240px,.7fr)}}
+@media(max-width:520px){main{padding:15px 12px 26px}.hero{padding:22px 18px;min-height:unset}.hero h1{font-size:34px}.stat{padding:13px}.stat b{font-size:23px}.grid3{gap:7px}.top{padding:10px 12px}.brand small{font-size:10px}.account-top{padding:8px 9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+
+/* StudentOne comprehensive command-centre upgrade */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+:root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--pri:#4f46e5;--ok:#10b981;--warn:#f59e0b;color-scheme:light}
+:root[data-theme="dark"]{--bg:#0f172a;--card:#1e293b;--ink:#f1f5f9;--mut:#94a3b8;--line:#334155;--pri:#818cf8;--ok:#10b981;--warn:#fbbf24;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+h1,h2,h3,.brand b{font-family:"Plus Jakarta Sans",Inter,sans-serif}
+.top{position:sticky;top:0;background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--ink);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.brand small,.clock small{color:var(--mut)}.account-top{color:var(--ink);border-color:var(--line);background:var(--card)}
+.stage-wrap{position:sticky;top:60px;z-index:8;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);padding:9px 14px;border-bottom:1px solid var(--line)}
+.stage-pills{display:flex;gap:7px;max-width:1180px;margin:auto;overflow:auto;scrollbar-width:none}
+.stage-pill{white-space:nowrap;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--mut);padding:8px 14px;font-size:12px;font-weight:700}
+.stage-pill.active{background:var(--pri);color:#fff;border-color:var(--pri)}
+.hero{background:linear-gradient(130deg,#172554,#312e81 58%,#4f46e5);border-radius:22px}
+.hero h1{font-family:"Plus Jakarta Sans",sans-serif}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 12px #0f172a08;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-2px);box-shadow:0 12px 30px #0f172a12}
+.btn{background:var(--pri);box-shadow:none}.verified{color:var(--ok);border-color:var(--ok)}
+.global-search{margin-top:19px;max-width:760px}.global-search label{color:#e0e7ff}.global-search input{background:#fff;color:#0f172a;border:1px solid #c7d2fe;font-size:14px;padding:15px;border-radius:14px}
+.quick-filters{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.quick-filters .chip{background:#ffffff18;color:#fff;border-color:#ffffff35}
+.search-results{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:8px;max-height:280px;overflow:auto}
+.search-result{display:block;padding:10px;border-bottom:1px solid var(--line);color:var(--ink);cursor:pointer}.search-result:last-child{border:0}
+.section-head{display:flex;justify-content:space-between;gap:14px;align-items:end;margin:5px 0 18px}.section-head h1{font-size:clamp(25px,4vw,36px);margin:6px 0}.section-head p{color:var(--mut);margin:0;max-width:680px}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.stack-list{display:grid;gap:8px;margin-top:12px}.chapter-row{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px}.chapter-row input{width:auto}.chapter-row span{flex:1}
+.roadmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.road-step{border:1px solid var(--line);border-radius:13px;padding:13px;background:var(--bg)}.road-step b{display:block;color:var(--pri);margin-bottom:5px}.util-panel{padding:8px 0}.empty-state{color:var(--mut);padding:20px;text-align:center}
+.bot{background:color-mix(in srgb,var(--card) 92%,transparent);border-color:var(--line);backdrop-filter:blur(16px)}
+.notice-banner{border-radius:12px}.update-card{background:var(--card)}
+@media(min-width:900px){.home-grid{grid-template-columns:2fr 1fr}.hero{padding:36px}.stage-wrap{top:62px}}
+@media(max-width:600px){.stage-wrap{top:56px}.stage-pill{padding:7px 11px}.section-head{display:block}.global-search input{font-size:13px}.bot button{flex-basis:65px}}
+
+.home-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;align-items:start}.home-grid>div:first-child{grid-column:span 8;min-width:0}.home-grid>div:last-child{grid-column:span 4;min-width:0}.home-bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:14px}.home-bento>.card{grid-column:span 6;margin:0}.focus-home-main{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0}.focus-home-main>div:first-child{display:flex;flex-direction:column}.focus-home-main b{font-size:38px;letter-spacing:-2px;font-variant-numeric:tabular-nums}.focus-home-main small{color:var(--mut);font-weight:700;letter-spacing:1px}.focus-home-actions{display:flex;gap:7px;flex-wrap:wrap}.ai-quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.ai-quick-grid button{white-space:normal;min-height:48px}@media(max-width:760px){.home-grid>div:first-child,.home-grid>div:last-child,.home-bento>.card{grid-column:1/-1}.home-grid{grid-template-columns:1fr}.home-bento{grid-template-columns:1fr}}
+/* StudentOne 2027 Aurora glass redesign */
+:root{--bg:#080c1a;--card:#111a30;--ink:#f2f5ff;--mut:#a3b0cc;--line:#293653;--pri:#9b8cff;--sky:#202747;--ok:#50d9ae;--warn:#ffc477;color-scheme:dark}
+body{background:radial-gradient(ellipse at 8% 4%,#6747c755 0,transparent 30%),radial-gradient(ellipse at 90% 5%,#0ba9a044 0,transparent 27%),radial-gradient(ellipse at 50% 100%,#263e8050 0,transparent 38%),linear-gradient(145deg,#070b18 0%,#0d1530 48%,#090f20 100%);background-attachment:fixed}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.14;background-image:linear-gradient(#b5c5ff10 1px,transparent 1px),linear-gradient(90deg,#b5c5ff10 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(to bottom,#000,transparent 88%)}
+.top{background:#090f20d9;border-bottom:1px solid #aabaff20;backdrop-filter:blur(22px);box-shadow:0 12px 45px #0005}
+.mark{background:linear-gradient(135deg,#b5aaff,#53e2ce);box-shadow:0 0 32px #8878ff65}
+.hero{background:radial-gradient(circle at 82% 16%,#a58bff66,transparent 24%),radial-gradient(circle at 78% 100%,#24d7c055,transparent 32%),linear-gradient(125deg,#151d3d 0%,#202c59 54%,#303b7b 100%);border:1px solid #ffffff25;box-shadow:0 28px 90px #0006,inset 0 1px #ffffff18}
+.card,.stat{backdrop-filter:blur(14px);background:linear-gradient(145deg,#17223bee,#10182bed);border-color:#aebdff20;box-shadow:0 15px 45px #0003,inset 0 1px #ffffff08}
+.card:hover{transform:translateY(-2px);box-shadow:0 20px 50px #0005;border-color:#9b8cff70}
+.stat{background:linear-gradient(140deg,#1c2947,#111a30)}
+.stat b{color:#b7aaff}
+h1,h2,h3,.brand b{font-family:"Plus Jakarta Sans",Inter,sans-serif}
+.btn{background:linear-gradient(120deg,#9a83ff,#647cf7);color:#fff}
+.btn.o{background:#ffffff0a;border-color:#ffffff35;color:#e1e7ff}
+.chip{background:#141f38;border-color:#ffffff20}
+.chip.on{background:linear-gradient(120deg,#7666e8,#4b82ec)}
+input,select,textarea{background:#0a1225;border-color:#344365}
+.bot{background:#090f20eF;border-top-color:#ffffff20;backdrop-filter:blur(24px)}
+.bot button{flex:0 0 72px;max-width:108px}
+.bot button.on{background:linear-gradient(140deg,#8c7bff26,#50d9ae16);color:#c9c0ff}
+.section-head h1{letter-spacing:-1.3px}
+.directory-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:17px;border:1px solid #aabaff22;border-radius:18px;background:linear-gradient(145deg,#17233ded,#10182bed);margin:10px 0;box-shadow:0 12px 35px #0003}
+.directory-card h3{margin:5px 0}.directory-card p{margin:4px 0;color:var(--mut);font-size:12px}.directory-actions{display:flex;flex-direction:column;gap:7px;min-width:105px}.directory-actions a{text-align:center;padding:9px 11px;border-radius:11px;background:#ffffff0b;border:1px solid #ffffff25;font-size:12px}
+.directory-meta{display:flex;gap:7px;flex-wrap:wrap}.directory-meta span{font-size:10px;padding:4px 8px;border-radius:99px;background:#252747;color:#d6d1ff}
+.gk-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);gap:14px}.gk-news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gk-news .card{margin:0}.gk-news .card h3{font-size:16px}.gk-kicker{font-size:10px;font-weight:850;letter-spacing:1.4px;text-transform:uppercase;color:#75dfd0}.gk-fact{padding:13px;border:1px solid #ffffff18;border-radius:14px;background:#ffffff06;margin:8px 0}.gk-fact b{display:block;color:#c3baff;margin-bottom:4px}.gk-option{display:block;width:100%;text-align:left;padding:11px 12px;margin:7px 0;border-radius:12px;border:1px solid #ffffff20;background:#0b1428;color:var(--ink)}.gk-option.correct{border-color:#50d9ae;background:#103b36}.gk-option.wrong{border-color:#ff8c8c;background:#421f32}
+@media(max-width:760px){.gk-layout{grid-template-columns:1fr}.gk-news{grid-template-columns:1fr}.directory-card{grid-template-columns:1fr}.directory-actions{flex-direction:row}.directory-actions a{flex:1}.bot button{flex-basis:66px}}
+
+
+:root[data-theme="light"]{--bg:#f4f7ff;--card:#fff;--ink:#17213b;--mut:#65728a;--line:#dfe6f2;--pri:#5c55d9;--sky:#edf0ff;--ok:#07845e;--warn:#a65d0b;color-scheme:light}
+:root[data-theme="light"] body{background:radial-gradient(ellipse at 8% 4%,#d8d0ff 0,transparent 30%),radial-gradient(ellipse at 90% 5%,#c9f4ed 0,transparent 27%),linear-gradient(145deg,#f8faff,#edf2ff)}
+:root[data-theme="light"] .top{background:#ffffffdc;border-bottom-color:#dce3f1;color:#17213b}
+:root[data-theme="light"] .brand small{color:#66748e}
+:root[data-theme="light"] .mark{color:#17213b}
+:root[data-theme="light"] .hero{background:radial-gradient(circle at 82% 16%,#a58bff55,transparent 24%),radial-gradient(circle at 78% 100%,#24d7c044,transparent 32%),linear-gradient(125deg,#19284e,#334e91 58%,#5266bd);color:#fff}
+:root[data-theme="light"] .card,:root[data-theme="light"] .stat{background:linear-gradient(145deg,#fff,#f6f8ff);border-color:#dce4f2;color:#17213b}
+:root[data-theme="light"] .stat b{color:#5d54d8}
+:root[data-theme="light"] .directory-card{background:linear-gradient(145deg,#fff,#f6f8ff);border-color:#dce4f2}
+:root[data-theme="light"] .directory-meta span{background:#ecebff;color:#5148bc}
+:root[data-theme="light"] input,:root[data-theme="light"] select,:root[data-theme="light"] textarea{background:#fff;border-color:#d6deed;color:#17213b}
+:root[data-theme="light"] .chip{background:#fff;border-color:#d6deed;color:#596780}
+:root[data-theme="light"] .chip.on{background:#5d54d8;color:#fff}
+:root[data-theme="light"] .bot{background:#ffffffed;border-top-color:#dce3f1}
+:root[data-theme="light"] .bot button{color:#65728a}
+:root[data-theme="light"] .bot button.on{color:#5148bc;background:#eeecff}
+:root[data-theme="light"] .gk-fact{background:#f6f7ff;border-color:#dfe4f1;color:#273450}
+:root[data-theme="light"] .gk-option{background:#fff;border-color:#d7deed;color:#17213b}
+:root[data-theme="light"] .notice-banner{background:#f0f2ff;color:#293653;border-color:#dce2f3}
+
+
+/* StudentOne Resource Vault */
+#v-vault{max-width:1180px;margin:0 auto}.vault-hero{padding:clamp(24px,5vw,48px);border-radius:28px;background:radial-gradient(circle at 88% 12%,#a78bfa55,transparent 26%),radial-gradient(circle at 70% 100%,#14b8a655,transparent 34%),linear-gradient(125deg,#10172f,#25245a 58%,#164e63);border:1px solid #ffffff20;box-shadow:0 25px 70px #0005}.vault-kicker{font-size:11px;letter-spacing:2px;font-weight:900;color:#7ce7d3}.vault-hero h1{font-size:clamp(32px,6vw,58px);line-height:1.04;letter-spacing:-2px;margin:13px 0;max-width:760px}.vault-hero p{max-width:720px;color:#d2ddf5;font-size:14px}.vault-search{max-width:650px;margin-top:22px}.vault-search input{background:#ffffff16;border:1px solid #ffffff35;color:white;font-size:15px}.vault-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.vault-pills span{font-size:11px;border:1px solid #ffffff30;border-radius:99px;padding:6px 10px;color:#e3eaff}.vault-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.vault-stats>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px}.vault-stats b{display:block;font-size:24px;color:var(--pri)}.vault-stats small{font-size:11px;color:var(--mut)}.vault-warning{border:1px solid #e7a94d55;background:#9b6a171c;padding:13px 15px;border-radius:14px;font-size:12px;line-height:1.6;margin:14px 0;color:var(--ink)}.vault-tabs{display:flex;gap:7px;overflow-x:auto;padding:5px 0 12px;scrollbar-width:none}.vault-tab{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:99px;padding:9px 13px;font-weight:750;font-size:12px}.vault-tab.active{background:var(--pri);border-color:var(--pri);color:white}.vault-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}.vault-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;min-height:180px;box-shadow:0 8px 25px #0000000b}.vault-card .vtag{font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:900;color:var(--pri)}.vault-card h3{font-size:16px;margin:8px 0 5px}.vault-card p{font-size:12px;color:var(--mut);line-height:1.55;flex:1}.vault-card a{font-size:12px;font-weight:850}.vault-section-title{margin-top:32px}.vault-subtitle{font-size:13px;color:var(--mut);margin-top:-6px}.vault-toolgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}.vault-tool{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:17px;display:flex;flex-direction:column;gap:8px}.vault-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#8b7cff22;color:var(--pri);font-size:23px}.vault-tool h3{margin:3px 0}.vault-tool p,.vault-tool small{font-size:12px;color:var(--mut);line-height:1.55}.vault-tool label{font-size:11px;color:var(--mut);margin:5px 0 0}.vault-action{display:inline-flex;justify-content:center;align-items:center;border:0;border-radius:12px;background:linear-gradient(135deg,#8173ff,#4f75e9);color:white;padding:11px 14px;font-size:12px;font-weight:850;text-decoration:none;margin-top:5px;cursor:pointer}.vault-secondary{font-size:12px;margin-top:4px}.vault-result{font-size:12px;color:var(--ok);line-height:1.5;overflow-wrap:anywhere}.vault-footnote{font-size:11px;color:var(--mut);line-height:1.6;margin:14px 0 30px}.vault-empty{grid-column:1/-1;padding:24px;text-align:center;color:var(--mut)}@media(max-width:520px){.vault-hero{border-radius:21px;padding:23px 18px}.vault-hero h1{font-size:36px}.vault-stats{gap:6px}.vault-stats>div{padding:10px}.vault-stats b{font-size:20px}.vault-card{min-height:unset}}
+</style><style>
+/* StudentOne premium visual system — v7 */
+:root{--bg:#f7f7ff;--card:#fff;--ink:#17203d;--mut:#68738d;--line:#e7e6f4;--pri:#6b4eff;--navy:#25145f;--sky:#eeeaff;--ok:#0a9b79;--warn:#b66a13;color-scheme:light}
+:root[data-theme="dark"]{--bg:#0d1022;--card:#171b35;--ink:#f4f1ff;--mut:#b0b3cf;--line:#303455;--pri:#a797ff;--navy:#100d27;--sky:#292347;--ok:#4cdbb2;--warn:#ffd18a;color-scheme:dark}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 7% 4%,#ffe1f1 0,transparent 26%),radial-gradient(ellipse at 93% 11%,#d8f5ff 0,transparent 27%),linear-gradient(135deg,#f8f7ff,#f5fbff 52%,#fff7f1)!important;color:var(--ink);font-family:Inter,"Plus Jakarta Sans",system-ui,sans-serif}
+:root[data-theme="dark"] body{background:radial-gradient(ellipse at 8% 0%,#4a2d7950,transparent 30%),radial-gradient(ellipse at 94% 10%,#0c657050,transparent 26%),linear-gradient(145deg,#0d1022,#11172c 60%,#171226)!important}
+.top{background:linear-gradient(105deg,#26135f,#5734b8 52%,#137e91)!important;border:0;box-shadow:0 10px 35px #34227b30;padding-top:14px;padding-bottom:14px}
+.mark{background:linear-gradient(135deg,#fff,#ffdbf0 55%,#c9fff2)!important;color:#34206f!important;box-shadow:0 5px 18px #10052d45}
+.brand b{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:800;letter-spacing:-.6px}
+.brand small{color:#e3ddff}
+.account-top{border-color:#ffffff45;background:#ffffff1b;color:#fff}
+.ticker{background:linear-gradient(90deg,#fff0f7,#e8faff,#f1edff);border-color:#e6defc;color:#3a315d}
+.track span::before{color:#ef4e9b}
+main{max-width:1200px;padding:26px 20px 42px}
+.hero{isolation:isolate;min-height:unset;border:1px solid #ffffff6b;border-radius:30px;padding:clamp(24px,4vw,44px);background:radial-gradient(circle at 88% 15%,#ffb7ddaa,transparent 22%),radial-gradient(circle at 74% 100%,#4ce4d0a8,transparent 28%),linear-gradient(118deg,#29155f 0%,#5735bd 48%,#168a9c 100%)!important;box-shadow:0 22px 65px #45318c35}
+.hero h1{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:clamp(32px,5.2vw,56px);line-height:1.02;letter-spacing:-2.2px}
+.hero p{color:#f0eaff;max-width:700px}
+.hero .eyebrow{color:#aef8eb;font-weight:850;letter-spacing:2px}
+.hero .hero-actions button{border:1px solid #ffffff66;background:#ffffff1c;color:#fff;border-radius:14px;padding:12px 17px}
+.hero .hero-actions button:first-child{background:#fff;color:#3b267c}
+.cd{background:#ffffff1d;border-color:#ffffff4c;backdrop-filter:blur(10px)}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif}
+h2{font-size:clamp(20px,2vw,25px);letter-spacing:-.7px}
+.card{background:linear-gradient(145deg,#ffffffef,#fffaffef)!important;border:1px solid #e8e2fa!important;border-radius:22px!important;box-shadow:0 12px 34px #392a7610!important;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);border-color:#c8baff!important;box-shadow:0 17px 38px #392a761b!important}
+:root[data-theme="dark"] .card{background:linear-gradient(145deg,#1b2040,#171a32)!important;border-color:#35365a!important}
+:root[data-theme="dark"] .card:hover{border-color:#8574e8!important}
+.stat{background:linear-gradient(140deg,#fff,#f5efff)!important;border:1px solid #e9defe!important;border-radius:20px!important}
+.stat:nth-child(2){background:linear-gradient(140deg,#fff,#e9fbf8)!important}
+.stat:nth-child(3){background:linear-gradient(140deg,#fff,#fff0f6)!important}
+.stat b{color:#704fe8!important}
+:root[data-theme="dark"] .stat{background:linear-gradient(140deg,#1d2342,#262044)!important;border-color:#3a365f!important}
+.btn{background:linear-gradient(110deg,#7049ef,#a14fe0 58%,#ed579f)!important;border:0!important;border-radius:13px!important;box-shadow:0 8px 22px #8754df35!important}
+.btn.o{background:#fff!important;color:#6544c6!important;border:1px solid #cfc3f8!important;box-shadow:none!important}
+.btn.g{background:linear-gradient(110deg,#0eae88,#26b9c2)!important;color:#fff!important}
+:root[data-theme="dark"] .btn.o{background:#211f40!important;color:#d4caff!important;border-color:#5a4e8e!important}
+.chip{border-radius:14px!important;background:#fff!important;border:1px solid #e2dcf7!important;color:#625b7b!important}
+.chip.on{background:linear-gradient(110deg,#6f4ce7,#a54bd6)!important;color:#fff!important;border-color:transparent!important}
+:root[data-theme="dark"] .chip{background:#1a1e38!important;border-color:#34375b!important;color:#c4c4df!important}
+input,select,textarea{border-radius:13px!important;border-color:#ded8f2!important;background:#fff!important;color:#20203d!important}
+:root[data-theme="dark"] input,:root[data-theme="dark"] select,:root[data-theme="dark"] textarea{background:#10162c!important;border-color:#383b60!important;color:#f3f0ff!important}
+input:focus,select:focus,textarea:focus{outline:3px solid #a18aff55!important;border-color:#8767ef!important}
+.bot{background:#24145beF!important;border-top:1px solid #ffffff24!important;box-shadow:0 -10px 35px #25145f25!important}
+.bot button{color:#d0c8f2!important;border-radius:13px}
+.bot button.on{background:linear-gradient(135deg,#ffffff2a,#f06ab72e)!important;color:#fff!important}
+.bot button span{filter:drop-shadow(0 2px 3px #0003)}
+.stage-wrap{background:transparent}
+.stage-pills{background:#fff9;border:1px solid #e8e0fa;border-radius:18px;padding:7px;box-shadow:0 8px 24px #392a7610}
+.stage-pill{border-radius:12px!important}
+.stage-pill.active{background:linear-gradient(110deg,#7049ef,#bd54c8)!important;color:#fff!important}
+.directory-card{background:linear-gradient(135deg,#fff,#fbf8ff);border:1px solid #e5def8;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 8px 22px #392a760d}
+.directory-card:nth-child(4n+2){background:linear-gradient(135deg,#fff,#f0fbff)}
+.directory-card:nth-child(4n+3){background:linear-gradient(135deg,#fff,#fff3f8)}
+.directory-card:nth-child(4n+4){background:linear-gradient(135deg,#fff,#f0fbf5)}
+:root[data-theme="dark"] .directory-card{background:linear-gradient(135deg,#1c2240,#22203e);border-color:#3b3b60}
+.directory-meta span{background:#eee9ff;color:#6346bd;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:750}
+.directory-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.directory-actions a{display:inline-flex;align-items:center;padding:9px 12px;border-radius:11px;background:#efeaff;color:#5c3cb5;font-size:12px;font-weight:800}
+:root[data-theme="dark"] .directory-actions a{background:#302a54;color:#d8ceff}
+.notice-banner{background:linear-gradient(110deg,#f1eaff,#e9fbff)!important;border:1px solid #e2d9ff!important;border-radius:16px!important;color:#45396d!important}
+:root[data-theme="dark"] .notice-banner{background:linear-gradient(110deg,#282244,#16333d)!important;border-color:#49416c!important;color:#e6e0ff!important}
+.update-card:before{background:linear-gradient(#ed5b9e,#8a63f4,#2cc5b6)!important}
+.pill-open{background:#dff8ee!important;color:#08785b!important}.pill-new{background:#eee9ff!important;color:#6545c5!important}.pill-schedule{background:#fff0d9!important;color:#9c5b0a!important}
+.verified{border-color:#17a985!important;color:#0b9876!important}
+.search-result{border-radius:13px!important}
+.toast{background:#28175f!important;color:#fff!important}
+.credit{padding-bottom:22px}
+@media(min-width:850px){.bot{position:sticky!important;top:0;bottom:auto!important;z-index:8;justify-content:center!important;gap:8px!important;padding:10px!important}.bot button{flex:0 1 112px!important;max-width:140px!important}.bot button.on{background:#ffffff20!important}}
+@media(max-width:600px){main{padding:16px 13px 28px}.hero{border-radius:24px}.hero h1{font-size:34px;letter-spacing:-1.4px}.top{padding-left:13px;padding-right:13px}.stage-pills{overflow-x:auto;display:flex;gap:5px}.stage-pill{white-space:nowrap;flex:0 0 auto}.bot{gap:1px!important;padding-left:4px!important;padding-right:4px!important}.bot button{min-width:62px!important;flex-basis:62px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+
+
+/* StudentOne premium interface system — learning studio refresh */
+:root{--bg:#f5f7fb;--card:#fff;--ink:#111b32;--mut:#68758b;--line:#e6eaf1;--pri:#5b5ce2;--navy:#10172b;--sky:#f0f0ff;--ok:#087e65}
+body{background:linear-gradient(180deg,#f7f8ff 0,#f4f6fb 42%,#f7f8fc 100%);color:var(--ink);letter-spacing:-.01em}
+.top{background:rgba(15,23,42,.96);backdrop-filter:blur(18px);border-bottom:1px solid #ffffff18}
+.mark{background:linear-gradient(145deg,#fff 0%,#dfe3ff 100%);color:#3435a8;border-radius:14px;font-size:15px}
+.brand b{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.5px}
+main{max-width:1120px;padding:22px 18px 34px}
+.hero{background:radial-gradient(circle at 85% 15%,#7778ff 0,transparent 28%),linear-gradient(125deg,#10172b 0%,#20275a 52%,#4c4fca 100%);border:1px solid #ffffff1c;border-radius:28px;padding:clamp(22px,4vw,38px);box-shadow:0 22px 60px #252a6824}
+.hero h1{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:clamp(29px,5vw,46px);line-height:1.08;letter-spacing:-1.8px;max-width:760px}
+.hero p{max-width:680px;line-height:1.65}
+.card,.stat{border:1px solid #e8ebf3;border-radius:20px;box-shadow:0 8px 30px #1c28520a}
+.card{padding:19px;margin-bottom:14px}
+h2{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.65px;font-size:21px}
+.card h3{font-family:"Plus Jakarta Sans",Inter,sans-serif}
+input,select,textarea{background:#fbfcff;border:1px solid #dfe4ef;border-radius:13px;min-height:46px;padding:12px 13px;outline:none;transition:border-color .18s,box-shadow .18s}
+input:focus,select:focus,textarea:focus{border-color:#7778ee;box-shadow:0 0 0 4px #7778ee18}
+.btn{background:linear-gradient(135deg,#5558db,#7474f4);box-shadow:0 7px 18px #5659dc26;border-radius:13px;min-height:46px;padding:12px 17px}
+.btn.o{background:#fff;color:#4d50c8;border:1px solid #d9dcfb;box-shadow:none}
+.chip{border-radius:13px;background:#fff;border-color:#e2e6f0;color:#4d5870}
+.chip.on,.stage-pill.active{background:#5558db;color:#fff;border-color:#5558db}
+.stage-wrap{background:#fff;border-bottom:1px solid #e8ebf2}
+.stage-pills{max-width:1120px;margin:auto;padding:10px 16px}
+.stage-pill{border-radius:12px;padding:9px 14px;font-weight:750}
+.bot{background:rgba(255,255,255,.96);backdrop-filter:blur(18px);border-top:1px solid #e5e8f0;box-shadow:0 -10px 35px #17204412;padding-top:8px}
+.bot button{font-weight:750}
+.bot button.on{color:#5558db}
+.learning-launcher{position:relative;overflow:hidden;background:linear-gradient(135deg,#171d3a 0%,#292c70 62%,#5658d8 100%);color:#fff;border:1px solid #ffffff20;box-shadow:0 18px 48px #292c7026;padding:clamp(20px,4vw,30px)}
+.learning-launcher:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff20;border-radius:50%;right:-65px;top:-90px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05;pointer-events:none}
+.learning-launcher h2{font-size:clamp(23px,4vw,30px);margin:8px 0;color:#fff}
+.learning-launcher .note,.learning-launcher .learning-hint{color:#d6d9ff;line-height:1.6}
+.learning-launcher label{color:#e4e6ff}
+.learning-launcher input,.learning-launcher select{background:#ffffff;color:#17203c;border-color:#ffffff70}
+.learning-kicker{font-size:10px;letter-spacing:1.8px;font-weight:900;color:#bfc3ff}
+.learning-submit{background:#fff;color:#3337a8;box-shadow:none;margin-top:15px}
+.learning-submit:disabled{opacity:.65}
+.learning-hint{font-size:12px;margin:12px 0 0}
+@media(min-width:760px){.learning-launcher .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){main{padding:14px 12px 28px}.hero{border-radius:22px;padding:22px 18px}.card{padding:15px;border-radius:17px}.stage-pills{padding-left:12px;padding-right:12px}.bot button{min-width:62px}.learning-launcher{padding:20px 16px}}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><div class="mark">S1</div><div><b>StudentOne</b><small>Learn · Prepare · Progress</small></div></div><div class="clock"><span class="live"><i></i>LIVE</span><b id="clk">--:--</b><small id="dt"></small></div><button class="account-top" data-tab="account" aria-label="Student account">◉ <span id="accountLabel">Sign in</span></button></header>
+
+<!-- StudentOne stage navigation -->
+<div class="stage-wrap" id="stageWrap">
+ <div class="stage-pills" role="group" aria-label="Choose student stage">
+  <button class="stage-pill active" data-stage="all">All Stages</button>
+  <button class="stage-pill" data-stage="school">School (6–12)</button>
+  <button class="stage-pill" data-stage="college">College</button>
+  <button class="stage-pill" data-stage="exam">Exam Aspirant</button>
+ </div>
+</div>
+<div class="ticker" aria-label="Headlines"><div class="track" id="trk"></div></div>
+<main>
+<section id="v-home" class="view">
+ <div class="hero">
+  <div class="update-hero"><div><div class="eyebrow">Your student command centre · J&K + India</div><p id="greet">Welcome</p><h1>Everything that matters to your next opportunity.</h1><p>JKBOSE/CBSE notes, college resources, JKSSB/UPSC job alerts, local coaching centres, and AI study tools — organised in one place.</p></div><div class="update-count"><b id="homeUpdateCount">06</b><span>verified updates</span></div></div>
+  <div class="global-search"><label for="globalSearch">Find your next step</label><input id="globalSearch" type="search" placeholder="Search JKSSB jobs, Class 12 notes, PYQs, or coaching near you..."><div class="quick-filters"><button class="chip" data-search="JKSSB 2026">JKSSB 2026</button><button class="chip" data-search="JKBOSE Notes">JKBOSE Notes</button><button class="chip" data-search="Scholarships">Scholarships</button><button class="chip" data-tab="gk">GK + Current Affairs</button><button class="chip" data-tab="coaching">Local Coaching</button><button class="chip" data-tab="tools" data-util-open="photo">Photo Resizer</button></div><div id="globalResults" class="search-results" hidden></div></div><div class="hero-actions"><button data-tab="notify">Explore latest updates →</button><button data-tab="papers">Previous-year papers</button></div>
+  <div class="cd" id="nextCd"></div>
+ </div>
+ <div class="grid3"><div class="stat"><b id="sMin">0</b><small>focus min today</small></div><div class="stat"><b id="sStr">0</b><small>day streak</small></div><div class="stat"><b id="sSav">0</b><small>saved deadlines</small></div></div>
+ <div class="home-grid"><div><h2>Latest verified updates <button class="btn o" data-tab="notify">View all</button></h2><div id="topNews"></div></div><div><h2>Coming up <button class="btn o" data-tab="dead">Deadlines</button></h2><div id="topDead"></div><div class="notice-banner"><b>Source policy</b><br>StudentOne summaries are based on official notices. Always verify eligibility and dates on the issuing authority's portal.</div></div></div>
+
+ <div class="home-bento">
+  <div class="card focus-home"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Study streak & focus</h2><span class="verified">POMODORO</span></div>
+   <div class="focus-home-main"><div><b id="homeFocusTime">25:00</b><small id="homeFocusMode">FOCUS</small></div><div class="focus-home-actions"><button class="btn" id="homeFocusGo">Start focus</button><button class="btn o" id="homeFocusReset">Reset</button></div></div>
+   <div class="bar"><i id="homeGoalBar"></i></div><div class="row" style="justify-content:space-between"><span class="note" id="homeGoalText">0 / 100 focus minutes today</span><b id="homeStreak">0-day streak</b></div>
+  </div>
+  <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">StudentOne AI quick launch</h2><span class="tag">AI STUDY MENTOR</span></div><p class="note">Generate targeted study material in one step.</p>
+   <div class="ai-quick-grid"><button class="btn" data-ai-preset="Generate 10 exam-standard MCQs with four options, correct answers and explanations. Ask me for the topic if it is not specified.">Generate 10 MCQs</button><button class="btn o" data-ai-preset="Prepare concise, structured revision notes for my chosen topic. Ask me for the topic if it is not specified.">Revision notes</button><button class="btn o" data-ai-preset="Create a practical 7-day study plan with daily targets, revision and practice tests. Ask me for my exam and available study hours.">7-day study plan</button><button class="btn o" data-ai-preset="Teach me a topic step by step, beginning with fundamentals and checking my understanding. Ask me which topic.">Teach a topic</button></div>
+  </div>
+ </div>
+</section>
+
+<section id="v-academics" class="view" hidden>
+ <div class="section-head"><div><div class="eyebrow">Academics & study hub</div><h1>Learn systematically. Track every chapter.</h1><p>Starter syllabus trackers and verified paper directories. Confirm the latest syllabus with your board or university.</p></div></div>
+ <div class="card">
+  <h2>Chapter-wise syllabus tracker</h2>
+  <div class="tool-grid">
+   <div><label for="syllabusBoard">Board / institution</label><select id="syllabusBoard"><option value="jkbose">JKBOSE</option><option value="cbse">CBSE</option><option value="cuet">CUET UG</option><option value="kashmir">University of Kashmir</option><option value="cluster">Cluster University Srinagar</option></select></div>
+   <div><label for="syllabusClass">Class / level</label><select id="syllabusClass"><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>Undergraduate</option></select></div>
+   <div><label for="syllabusSubject">Subject</label><input id="syllabusSubject" placeholder="e.g. Mathematics"></div>
+  </div>
+  <p class="note">Add chapters from your current official syllabus. Your checklist is saved in this browser; cloud sync can be added after the database is connected.</p>
+  <div class="row"><input id="chapterName" placeholder="Chapter / unit name"><button class="btn" id="addChapter">Add chapter</button></div>
+  <div id="chapterList" class="stack-list"></div>
+ </div>
+ <div class="card learning-launcher" id="chapterLearning">
+  <div class="learning-kicker">STUDENTONE LEARNING STUDIO</div>
+  <h2>Learn any chapter, step by step.</h2>
+  <p class="note">Choose your class, board and subject. StudentOne AI will prepare a structured lesson, worked examples and practice questions when the secure AI service is connected.</p>
+  <div class="tool-grid">
+   <div><label for="learnBoard">Board</label><select id="learnBoard"><option>JKBOSE</option><option>CBSE</option><option>NCERT</option></select></div>
+   <div><label for="learnClass">Class</label><select id="learnClass"><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option></select></div>
+   <div><label for="learnSubject">Subject</label><input id="learnSubject" placeholder="e.g. Mathematics"></div>
+   <div><label for="learnChapter">Chapter name</label><input id="learnChapter" placeholder="Enter the exact chapter title"></div>
+  </div>
+  <button class="btn learning-submit" id="learnChapterBtn" type="button">Open chapter lesson <span aria-hidden="true">→</span></button>
+  <p class="learning-hint" id="learnChapterStatus" aria-live="polite">Your lesson will open in the AI Tutor.</p>
+ </div>
+ <div class="card"><h2>Chapter notes workspace</h2><p class="note">Create and organise your own notes by board, class, subject and chapter. Starter notes are stored locally in this browser.</p><div class="tool-grid"><div><label for="noteBoard">Board / institution</label><select id="noteBoard"><option>JKBOSE</option><option>CBSE</option><option>University of Kashmir</option><option>Cluster University</option><option>CUET UG</option></select></div><div><label for="noteLevel">Class / level</label><select id="noteLevel"><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>Undergraduate</option></select></div><div><label for="noteSubject">Subject</label><input id="noteSubject" placeholder="Subject"></div><div><label for="noteTopic">Chapter / topic</label><input id="noteTopic" placeholder="Chapter title"></div></div><label for="noteContent">Your notes</label><textarea id="noteContent" rows="5" maxlength="12000" placeholder="Write definitions, key concepts, examples and questions…"></textarea><button class="btn" id="saveStudyNote">Save notes</button><div id="savedStudyNotes" class="stack-list"></div></div>
+ <div class="card"><h2>Official syllabus and learning portals</h2><div class="tool-grid"><div><b>JKBOSE</b><p class="note">Board notices, syllabus and academic resources.</p><a href="https://jkbose.nic.in/" target="_blank" rel="noopener">Open JKBOSE ↗</a></div><div><b>CBSE Academic</b><p class="note">Curriculum, sample papers and marking schemes.</p><a href="https://cbseacademic.nic.in/" target="_blank" rel="noopener">Open CBSE Academic ↗</a></div><div><b>NCERT</b><p class="note">Official textbooks and learning material.</p><a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener">Open NCERT textbooks ↗</a></div><div><b>University of Kashmir</b><p class="note">University notices and academic information.</p><a href="https://kashmiruniversity.net/" target="_blank" rel="noopener">Open University portal ↗</a></div><div><b>Cluster University Srinagar</b><p class="note">Admissions and academic notices.</p><a href="https://cusrinagar.edu.in/" target="_blank" rel="noopener">Open Cluster University ↗</a></div><div><b>CUET</b><p class="note">National Testing Agency examination resources.</p><a href="https://exams.nta.ac.in/CUET-UG/" target="_blank" rel="noopener">Open CUET UG ↗</a></div></div></div>
+ <div class="card"><h2>Previous-year paper repository</h2><div class="tool-grid"><div><label for="pyqExam">Exam / board</label><select id="pyqExam"><option>JKSSB</option><option>JKPSC</option><option>JKBOSE</option><option>CBSE</option><option>CUET</option><option>UPSC</option><option>SSC</option></select></div><div><label for="pyqSubject">Subject</label><input id="pyqSubject" placeholder="Any subject"></div><div><label for="pyqYear">Year</label><select id="pyqYear"><option>All years</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option></select></div></div><div id="pyqEnhancedList"></div><p class="note">Only official repositories are linked. Availability of individual papers and answer keys depends on the issuing authority.</p></div>
+ <div class="card"><h2>Career roadmaps</h2><div class="chips"><button class="chip on" data-roadmap="10">After Class 10</button><button class="chip" data-roadmap="12">After Class 12</button><button class="chip" data-roadmap="grad">After Graduation</button></div><div id="roadmapView" class="roadmap"></div></div>
+</section>
+<section id="v-coaching" class="view" hidden>
+ <div class="section-head"><div><div class="eyebrow">Jammu & Kashmir directory</div><h1>Find coaching centres across Jammu & Kashmir.</h1><p>Explore a regional directory with public contact details, district filters, call links, maps and side-by-side comparison.</p></div></div>
+ <div class="notice-banner"><b>Directory transparency:</b> These are public directory listings and official centre details, not StudentOne endorsements. Contact numbers, addresses, ratings and course availability can change. Call the centre and confirm current batches, fees, timings and location before visiting. No fee or faculty claims are inferred where a source does not publish them.</div>
+ <div class="card"><label for="coachSearch">Search coaching centres</label><input id="coachSearch" type="search" placeholder="Search by institute, district, locality or course (e.g. JKSSB, Srinagar, NEET)…" autocomplete="off"><p class="note">Search works instantly on the preloaded directory. No external search or sign-in is required.</p><div class="tool-grid"><div><label for="coachDistrict">District</label><select id="coachDistrict"><option value="all">All districts</option><option>Srinagar</option><option>Anantnag</option><option>Kulgam</option><option>Baramulla</option><option>Jammu</option><option>Pulwama</option><option>Budgam</option><option>Shopian</option><option>Bandipora</option><option>Ganderbal</option><option>Kupwara</option><option>Udhampur</option><option>Kathua</option><option>Other</option></select></div><div><label for="coachCategory">Category</label><select id="coachCategory"><option value="all">All categories</option><option>NEET / JEE</option><option>JKSSB / JKPSC</option><option>UPSC / SSC</option><option>School tuition</option><option>Skill / computer</option><option>Library / reading room</option></select></div><div><label for="coachMode">Mode</label><select id="coachMode"><option value="all">Any mode</option><option>Offline</option><option>Hybrid</option><option>Online</option></select></div></div><div class="row" style="justify-content:space-between;align-items:center;margin:12px 0"><span class="verified">J&K PUBLIC DIRECTORY</span><span class="note" id="coachCount">Loading centres…</span></div><div id="coachingList" class="empty-state">Loading local coaching directory…</div><h3>Compare selected centres</h3><div id="coachCompare" class="note">Select up to three verified centres to compare.</div></div>
+ <div class="card"><h2>Suggest an institute</h2><p class="note">Submissions require moderation before publication. Contact details and fee claims must be checked independently.</p><div class="tool-grid"><div><label for="suggestName">Institute name</label><input id="suggestName"></div><div><label for="suggestDistrict">District / locality</label><input id="suggestDistrict"></div><div><label for="suggestCourses">Courses offered</label><input id="suggestCourses"></div><div><label for="suggestFees">Approximate fee range (₹)</label><input id="suggestFees"></div></div><label for="suggestSource">Website / public source</label><input id="suggestSource" placeholder="https://..."><button class="btn" id="submitInstitute">Submit for review</button><p class="note" id="coachStatus">Directory submissions are not yet connected to a moderation database.</p></div>
+</section>
+<section id="v-gk" class="view" hidden>
+ <div class="hero"><div class="eyebrow">StudentOne knowledge desk · J&K + India</div><h1>General Knowledge. Current Affairs. Exam readiness.</h1><p>A dedicated news-style current-affairs desk and a structured GK revision library for JKSSB, JKPSC, UPSC, SSC, CUET and school learners.</p><div class="hero-actions"><button data-gk-jump="current">Read current affairs</button><button data-gk-jump="quiz">Start GK quiz</button></div></div>
+ <div class="section-head"><div><div class="gk-kicker">Daily briefing</div><h1>Current Affairs Desk</h1><p>News cards are organised by region and subject. Each item links to its publisher or official source; check the original report for full context.</p></div></div>
+ <div class="tool-grid"><div><label for="gkRegion">Region</label><select id="gkRegion"><option value="all">J&K + India</option><option value="jk">Jammu & Kashmir</option><option value="india">India</option></select></div><div><label for="gkCategory">Category</label><select id="gkCategory"><option value="all">All categories</option><option value="Governance">Governance</option><option value="Economy">Economy</option><option value="Science">Science & Technology</option><option value="Education">Education</option><option value="Geography">Geography & Environment</option></select></div></div>
+ <input id="gkSearch" class="searchbox" type="search" placeholder="Search current affairs, schemes, J&K, economy…" aria-label="Search current affairs">
+ <div class="gk-news" id="gkNewsList"></div>
+ <div class="notice-banner">Editorial policy: current affairs are dated and linked to their source. StudentOne summaries are study aids, not official government instructions. A live news feed requires source/API integration; this page includes a maintained starter digest and authoritative source links.</div>
+ <div class="section-head" style="margin-top:30px"><div><div class="gk-kicker">Static knowledge bank</div><h1>General Knowledge Library</h1><p>Concise reference capsules with a Jammu & Kashmir emphasis.</p></div></div>
+ <div class="chips" id="gkTopicTabs"><button class="chip on" data-gktopic="jkgeo">J&K Geography</button><button class="chip" data-gktopic="jkhistory">J&K History</button><button class="chip" data-gktopic="jkpolity">J&K Polity</button><button class="chip" data-gktopic="india">Indian GK</button><button class="chip" data-gktopic="culture">Culture</button></div>
+ <div class="card" id="gkCapsule"></div>
+ <div class="gk-layout" style="margin-top:14px"><div class="card"><div class="gk-kicker">Practice mode</div><h2 style="margin-top:5px">GK & Current Affairs Quiz</h2><p class="note">Answer the question, read the explanation and proceed to the next item.</p><div id="gkQuiz"></div><div class="row"><button class="btn" id="gkNext">Next question</button><button class="btn o" id="gkRestart">Restart quiz</button></div><p class="note" id="gkScore">Question 1 of 10 · Score 0</p></div>
+ <div class="card"><div class="gk-kicker">Primary sources</div><h2 style="margin-top:5px">Official information desks</h2><div class="gk-fact"><b>J&K recruitment & examinations</b><a href="https://jkssb.nic.in/Whatsnew.html" target="_blank" rel="noopener">JKSSB latest notices ↗</a></div><div class="gk-fact"><b>J&K government news</b><a href="https://dipr.jk.gov.in/" target="_blank" rel="noopener">Department of Information & Public Relations ↗</a></div><div class="gk-fact"><b>National government releases</b><a href="https://pib.gov.in/" target="_blank" rel="noopener">Press Information Bureau ↗</a></div><div class="gk-fact"><b>National policy & data</b><a href="https://www.india.gov.in/" target="_blank" rel="noopener">National Portal of India ↗</a></div><div class="gk-fact"><b>Weather & climate</b><a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener">India Meteorological Department ↗</a></div></div></div>
+</section>
+<section id="v-forum" class="view" hidden>
+ <div class="section-head"><div><div class="eyebrow">Student community</div><h1>Ask. Share. Help each other.</h1><p>A moderated question board for academic and application support.</p></div></div>
+ <div class="card"><div class="tool-grid"><div><label for="forumTag">Category</label><select id="forumTag"><option>Exam Doubts</option><option>Study Tips</option><option>Form Help</option><option>Coaching Reviews</option></select></div><div><label for="forumTitle">Question title</label><input id="forumTitle" maxlength="140" placeholder="State your question clearly"></div></div><label for="forumBody">Details</label><textarea id="forumBody" rows="4" maxlength="3000" placeholder="Provide context. Do not post personal documents or sensitive information."></textarea><button class="btn" id="forumPost">Publish question</button><p class="note" id="forumStatus">Sign in to publish. Community features activate after the forum database schema is installed.</p></div>
+ <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Community questions</h2><button class="btn o" id="forumRefresh">Refresh</button></div><div id="forumList" class="empty-state">Forum service is awaiting database setup.</div></div>
+</section>
+
+<section id="v-ai" class="view" hidden>
+ <div class="hero"><div class="eyebrow">StudentOne intelligence · AI study mentor</div><h1>Your personal AI learning companion.</h1><p>Ask questions, understand difficult concepts, generate revision notes, practise MCQs and build a structured study plan.</p><div class="hero-actions"><button data-ai-preset="Create 10 exam-standard MCQs with answers and explanations on Indian Polity.">Generate MCQs</button><button data-ai-preset="Create concise revision notes on the topic I provide, with definitions, examples and common mistakes.">Revision notes</button></div></div>
+ <div class="ai-shell"><div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Ask StudentOne AI</h2><span class="verified">AI TUTOR</span></div><label for="aiExam">Your examination context</label><select id="aiExam"><option>JKSSB / J&K recruitment</option><option>JKPSC / Civil Services</option><option>UPSC</option><option>SSC</option><option>NEET / JEE</option><option>CUET / University</option><option>General studies</option></select><div id="aiTranscript" class="ai-transcript" aria-live="polite"><div class="ai-bubble assistant">I am StudentOne AI. Ask me to explain a concept, prepare revision material or test your understanding. I will distinguish general knowledge from current facts that require official verification.</div></div><label for="aiPrompt">Your question</label><textarea id="aiPrompt" rows="3" maxlength="4000" placeholder="For example: Explain the difference between fundamental rights and directive principles."></textarea><div class="row" style="margin-top:10px"><button class="btn" id="aiSend">Ask AI mentor</button><button class="btn o" id="aiClear">Clear conversation</button></div><p class="ai-status" id="aiStatus">AI service requires the secure backend deployment described in the setup guide.</p></div>
+ <div><div class="card"><b>Study shortcuts</b><p>Generate focused material for your examination.</p><div class="row"><button class="btn o" data-ai-preset="Create 10 exam-standard multiple-choice questions with four options, answer key and explanations on: ">10 MCQs</button><button class="btn o" data-ai-preset="Prepare comprehensive but concise revision notes with definitions, examples, key facts and common misconceptions on: ">Revision notes</button><button class="btn o" data-ai-preset="Create a realistic 7-day study timetable with daily targets, revision and mock tests for my selected examination.">7-day study plan</button><button class="btn o" data-ai-preset="Explain this topic from first principles, then provide two worked examples and five practice questions: ">Teach a topic</button></div></div><div class="card"><b>Academic integrity</b><p>AI-generated explanations can contain errors. Verify legal, examination, recruitment and scholarship information against the relevant official source before acting.</p></div></div></div>
+</section>
+<section id="v-account" class="view" hidden>
+ <div class="hero"><div class="eyebrow">StudentOne identity</div><h1>Your learning journey, in one place.</h1><p>Create an account to establish a student profile. Once authentication is configured, you can sign in securely with your email address.</p></div>
+ <div class="account-grid"><div class="card"><h2 style="margin-top:0">Student sign in</h2><label for="authName">Full name (for registration)</label><input id="authName" autocomplete="name" placeholder="Your name"><label for="authEmail">Email address</label><input id="authEmail" type="email" autocomplete="email" placeholder="student@example.com"><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"><div class="row" style="margin-top:14px"><button class="btn" id="authSignIn">Sign in</button><button class="btn o" id="authSignUp">Create account</button><button class="btn o" id="authSignOut" hidden>Sign out</button></div><p class="ai-status" id="authStatus">Authentication setup is required before student accounts can be activated.</p><div id="authProfile" class="notice-banner" hidden></div></div>
+ <div class="card"><h2 style="margin-top:0">Account infrastructure</h2><p>StudentOne uses Supabase Auth for email/password authentication. The public website must be connected to a Supabase project before account creation and sign-in can operate.</p><ol><li>Create a Supabase project.</li><li>Enable email authentication and configure the allowed website URL.</li><li>Add the project URL and public anon key to the configuration in the website source.</li><li>Deploy and test registration, email confirmation and sign-in.</li></ol><p class="note">Never place a service-role key, database password or other private credential in this website.</p></div></div>
+</section>
+<section id="v-news" class="view" hidden>
+ <h2>Latest education updates</h2>
+ <p class="note" id="newsNote">Verified notices and examination updates, prioritising JKSSB, JKPSC, NTA, UPSC and SSC. Last checked: 26 December 2026.</p>
+ <div class="chips" id="chips"></div><div id="newsList"></div>
+</section>
+<section id="v-dead" class="view" hidden>
+ <h2>Deadline tracker</h2><p class="note">Dates are taken from the linked reports and can change. Tap ★ to save one. Verify on the official portal (for example scholarships.gov.in) before applying.</p><div id="deadList"></div>
+</section>
+<section id="v-study" class="view" hidden>
+ <h2>Focus timer</h2>
+ <div class="card"><div class="timer"><div class="ring" id="pmRing"><div><span><b id="pmTime">25:00</b><small id="pmMode">FOCUS</small></span></div></div></div>
+  <div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="pmGo">Start</button><button class="btn o" id="pmReset">Reset</button><button class="btn o" id="pmSkip">Break</button></div>
+  <label>Daily goal: <span id="goalTxt">0 / 100 min</span></label><div class="bar"><i id="goalBar"></i></div></div>
+ <h2>Revision checklist</h2>
+ <div class="card"><label for="exam">Exam or goal</label><select id="exam"><option>JKSSB / JKPSC</option><option>UPSC / SSC</option><option>NEET / JEE</option><option>CUET / CLAT / CAT</option><option>College / University</option><option>General learning</option></select>
+  <label for="topic">Topic or chapter</label><textarea id="topic" rows="2" placeholder="e.g. Fundamental Rights in the Indian Constitution"></textarea>
+  <div class="row" style="margin-top:12px"><button class="btn" id="aiNotes" hidden>✦ AI revision notes</button><button class="btn g" id="aiQuiz" hidden>✦ AI quiz (5 MCQs)</button><button class="btn o" id="tpl">Offline checklist</button></div>
+  <p class="note">A simple template to structure your revision. Check facts against textbooks and official notifications.</p></div>
+ <div class="card out" id="out" hidden></div><div id="quiz"></div>
+</section>
+<section id="v-tools" class="view" hidden>
+ <h2>Student tools</h2>
+ <div class="chips"><button class="chip on" data-sub="ex">Exam countdown</button><button class="chip" data-sub="pl">Planner</button><button class="chip" data-sub="fc">Flashcards</button><button class="chip" data-sub="el">Scholarship finder</button></div>
+ <div class="sub" id="t-ex"><div class="card"><label for="exT">Exam name</label><input id="exT" maxlength="60" placeholder="e.g. JKSSB Constable"><label for="exD">Exam date</label><input id="exD" type="date"><div class="row" style="margin-top:12px"><button class="btn" id="exAdd">Add countdown</button></div></div><div id="exList"></div></div>
+ <div class="sub" id="t-pl" hidden><div class="card"><label for="plT">What will you study?</label><input id="plT" maxlength="80" placeholder="e.g. Polity: Fundamental Rights"><label for="plD">Day</label><select id="plD"><option value="0">Monday</option><option value="1">Tuesday</option><option value="2">Wednesday</option><option value="3">Thursday</option><option value="4">Friday</option><option value="5">Saturday</option><option value="6">Sunday</option></select><div class="row" style="margin-top:12px"><button class="btn" id="plAdd">Add task</button></div><label id="plTxt">0 of 0 done</label><div class="bar"><i id="plBar"></i></div></div><div id="plList"></div></div>
+ <div class="sub" id="t-fc" hidden><div class="card"><span class="tag" id="fcInfo">0 due</span><div id="fcRev" style="margin-top:8px"></div></div><div class="card"><label for="fcF">Front (question or term)</label><input id="fcF" maxlength="200"><label for="fcB">Back (answer)</label><textarea id="fcB" rows="2" maxlength="400"></textarea><div class="row" style="margin-top:12px"><button class="btn" id="fcAdd">Add card</button></div><label for="fcT">Topic for AI flashcards</label><input id="fcT" maxlength="160" placeholder="e.g. Fundamental Rights, Indian economy, J&amp;K geography"><div class="row" style="margin-top:12px"><button class="btn g" id="fcAi" hidden>✦ Make 6 cards with AI</button></div><p class="note">Cards you get right come back after 1, 3, 7, 14 and 30 days. Cards you miss come back soon.</p></div></div>
+ <div class="sub" id="t-el" hidden><div class="card"><label for="elL">Your level</label><select id="elL"><option value="0">Class 9–10</option><option value="1">Class 11–12</option><option value="2">Undergraduate</option><option value="3">Postgraduate</option></select><label for="elC">Category</label><select id="elC"><option>General</option><option>OBC</option><option>EWS</option><option>SC</option><option>ST</option><option>Minority</option></select><label for="elG">Gender</label><select id="elG"><option value="F">Female</option><option value="M">Male</option><option value="O">Prefer not to say</option></select><div class="dl" style="margin-top:12px"><input id="elJ" type="checkbox" style="width:22px;height:22px"><label for="elJ" style="margin:0">I have J&amp;K domicile</label></div><div class="row" style="margin-top:12px"><button class="btn" id="elGo">Find schemes to check</button></div></div><div id="elOut"></div></div>
+</section>
+
+<section id="v-notify" class="view" hidden>
+ <h2>Updates Centre</h2>
+ <p class="note">Read the key information here. Open the original official notice only when you need the complete PDF, application form or detailed instructions. Updated: 26 December 2026.</p>
+ <div class="notice-banner"><b>Important:</b> Dates and schedules may be revised. StudentOne does not replace the issuing authority's notification.</div>
+ <input class="searchbox" id="notifySearch" type="search" placeholder="Search JKSSB, JKPSC, NTA, results, answer keys…" aria-label="Search notifications">
+ <div class="feed-tools" id="updateFilters"><button class="chip on" data-uf="all">All</button><button class="chip" data-uf="JKSSB">JKSSB & JKPSC</button><button class="chip" data-uf="NTA">NTA & CUET</button><button class="chip" data-uf="SSC">SSC & UPSC</button><button class="chip" data-uf="Results">Results</button></div>
+ <p class="note" id="feedUpdated">Feed refreshed 26 December 2026 · official sources</p><div id="notifyList"></div>
+</section>
+<section id="v-papers" class="view" hidden>
+ <h2>Previous-year question papers</h2>
+ <p class="note">Search official question-paper repositories. Availability varies by examination and year; some portals publish scanned papers or answer keys separately.</p>
+ <input class="searchbox" id="paperSearch" type="search" placeholder="Search exam or subject…" aria-label="Search previous papers">
+ <div id="paperList"></div>
+
+<div class="card" id="studentUtilities">
+ <h2>Application form utilities</h2>
+ <div class="chips"><button class="chip on" data-util="photo">Photo & signature</button><button class="chip" data-util="age">Age calculator</button><button class="chip" data-util="cgpa">Percentage / CGPA</button><button class="chip" data-util="pdf">PDF merger</button></div>
+ <div id="util-photo" class="util-panel"><p class="note">Resize images locally in your browser. Choose a target file-size range; actual output depends on image content and dimensions.</p><div class="tool-grid"><div><label for="photoFile">Select JPG / PNG</label><input id="photoFile" type="file" accept="image/jpeg,image/png"></div><div><label for="photoType">Output type</label><select id="photoType"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></div><div><label for="photoKB">Maximum size (KB)</label><select id="photoKB"><option value="50">50 KB</option><option value="20">20 KB</option><option value="10">10 KB</option><option value="30">30 KB</option><option value="100">100 KB</option></select></div><div><label for="photoWidth">Width (pixels)</label><input id="photoWidth" type="number" min="100" max="3000" value="300"></div></div><button class="btn" id="resizePhoto">Resize & compress</button><p class="note" id="photoStatus">Files remain on your device; nothing is uploaded.</p><a id="photoDownload" hidden download="studentone-resized.jpg">Download resized image</a></div>
  <div id="util-age" class="util-panel" hidden><div class="tool-grid"><div><label for="birthDate">Date of birth</label><input id="birthDate" type="date"></div><div><label for="cutoffDate">Age calculation date</label><input id="cutoffDate" type="date" value="2026-01-01"></div></div><button class="btn" id="calculateAge">Calculate exact age</button><h3 id="ageResult"></h3></div>
  <div id="util-cgpa" class="util-panel" hidden><div class="tool-grid"><div><label for="cgpaValue">CGPA (0–10)</label><input id="cgpaValue" type="number" min="0" max="10" step="0.01" placeholder="e.g. 8.2"></div><div><label for="percentValue">Percentage</label><input id="percentValue" type="number" min="0" max="100" step="0.01" placeholder="e.g. 78.0"></div></div><button class="btn" id="convertCgpa">Convert</button><p class="note" id="cgpaResult">CBSE's commonly used conversion is CGPA × 9.5. University conversion rules vary; follow the issuing institution's regulation.</p></div>
  <div id="util-pdf" class="util-panel" hidden><p class="note">Merge PDF documents locally. The tool does not upload files. Compression is not guaranteed; verify the final file size and portal limit.</p><label for="pdfFiles">Select PDF files (in required order)</label><input id="pdfFiles" type="file" accept="application/pdf" multiple><div class="row"><button class="btn" id="mergePdf">Merge & optimise PDFs</button><button class="btn o" id="compressPdf">Compress selected PDF</button></div><label for="pdfTarget">Compression target</label><select id="pdfTarget"><option value="1024">Under 1 MB</option><option value="512">Under 512 KB</option><option value="2048">Under 2 MB</option></select><p class="note" id="pdfStatus">Compression uses image-based page reconstruction and can reduce text searchability. Keep the original document.</p></div>
