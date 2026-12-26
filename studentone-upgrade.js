@@ -98,6 +98,22 @@ loadCoaching();
 /* Browser-only image resizing. Iteratively lowers JPEG quality; exact KB limits cannot be guaranteed for every image. */
 $("#resizePhoto")?.addEventListener("click",async()=>{const file=$("#photoFile").files[0],status=$("#photoStatus"),link=$("#photoDownload");if(!file){status.textContent="Select an image first.";return}try{const img=new Image(),url=URL.createObjectURL(file);await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url});const w=Math.max(100,Math.min(3000,+$("#photoWidth").value||300)),h=Math.round(img.height*w/img.width),canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;canvas.getContext("2d").drawImage(img,0,0,w,h);const type=$("#photoType").value,max=+$("#photoKB").value*1024;let blob=null;for(let q=.92;q>=.25;q-=.07){blob=await new Promise(r=>canvas.toBlob(r,type,q));if(blob&&blob.size<=max)break}if(!blob)throw new Error("Image conversion failed");const out=URL.createObjectURL(blob);link.href=out;link.download=type==="image/png"?"studentone-resized.png":"studentone-resized.jpg";link.hidden=false;status.textContent="Output: "+(blob.size/1024).toFixed(1)+" KB · "+w+" × "+h+" px"+(blob.size>max?" · Target size not reached; reduce dimensions and retry.":" · Within selected size limit.");URL.revokeObjectURL(url)}catch(e){status.textContent="Unable to process this image. Try a JPG or PNG file."}});
 
+/* Home dashboard controls mirror the existing Pomodoro state; no duplicate timer is created. */
+$("#homeFocusGo")?.addEventListener("click",()=>$("#pmGo")?.click());
+$("#homeFocusReset")?.addEventListener("click",()=>$("#pmReset")?.click());
+function syncHomeFocus(){
+ if(typeof pm!=="undefined"&&$("#homeFocusTime")){
+  const r=pm.run?Math.max(0,Math.round((pm.end-Date.now())/1000)):pm.rem;
+  $("#homeFocusTime").textContent=String(Math.floor(r/60)).padStart(2,"0")+":"+String(r%60).padStart(2,"0");
+  $("#homeFocusMode").textContent=pm.mode==="focus"?"FOCUS":"BREAK";
+  $("#homeFocusGo").textContent=pm.run?"Pause":"Start focus";
+ }
+ if($("#homeGoalText")&&$("#goalTxt"))$("#homeGoalText").textContent=$("#goalTxt").textContent+" focus minutes today";
+ if($("#homeGoalBar")&&$("#goalBar"))$("#homeGoalBar").style.width=$("#goalBar").style.width;
+ if($("#homeStreak")&&$("#sStr"))$("#homeStreak").textContent=$("#sStr").textContent+"-day streak";
+}
+setInterval(syncHomeFocus,500);syncHomeFocus();
+
 /* Exact calendar age at the selected cutoff date. */
 $("#calculateAge")?.addEventListener("click",()=>{const a=$("#birthDate").value,b=$("#cutoffDate").value,out=$("#ageResult");if(!a||!b){out.textContent="Enter both dates.";return}let start=new Date(a+"T00:00:00"),end=new Date(b+"T00:00:00");if(!Number.isFinite(start.getTime())||!Number.isFinite(end.getTime())||end<start){out.textContent="The cutoff date must be on or after the date of birth.";return}let y=end.getFullYear()-start.getFullYear(),m=end.getMonth()-start.getMonth(),d=end.getDate()-start.getDate();if(d<0){m--;d+=new Date(end.getFullYear(),end.getMonth(),0).getDate()}if(m<0){y--;m+=12}out.textContent=y+" years, "+m+" months, "+d+" days.";});
 
