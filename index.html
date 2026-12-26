@@ -172,7 +172,7 @@ h1,h2,h3,.brand b{font-family:"Plus Jakarta Sans",Inter,sans-serif}
 @media(min-width:900px){.home-grid{grid-template-columns:2fr 1fr}.hero{padding:36px}.stage-wrap{top:62px}}
 @media(max-width:600px){.stage-wrap{top:56px}.stage-pill{padding:7px 11px}.section-head{display:block}.global-search input{font-size:13px}.bot button{flex-basis:65px}}
 
-</style></head>
+.home-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;align-items:start}.home-grid>div:first-child{grid-column:span 8;min-width:0}.home-grid>div:last-child{grid-column:span 4;min-width:0}.home-bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:14px}.home-bento>.card{grid-column:span 6;margin:0}.focus-home-main{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0}.focus-home-main>div:first-child{display:flex;flex-direction:column}.focus-home-main b{font-size:38px;letter-spacing:-2px;font-variant-numeric:tabular-nums}.focus-home-main small{color:var(--mut);font-weight:700;letter-spacing:1px}.focus-home-actions{display:flex;gap:7px;flex-wrap:wrap}.ai-quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.ai-quick-grid button{white-space:normal;min-height:48px}@media(max-width:760px){.home-grid>div:first-child,.home-grid>div:last-child,.home-bento>.card{grid-column:1/-1}.home-grid{grid-template-columns:1fr}.home-bento{grid-template-columns:1fr}}</style></head>
 <body>
 <header class="top"><div class="brand"><div class="mark">S1</div><div><b>StudentOne</b><small>Learn · Prepare · Progress</small></div></div><div class="clock"><span class="live"><i></i>LIVE</span><b id="clk">--:--</b><small id="dt"></small></div><button class="account-top" data-tab="account" aria-label="Student account">◉ <span id="accountLabel">Sign in</span></button></header>
 
@@ -195,6 +195,16 @@ h1,h2,h3,.brand b{font-family:"Plus Jakarta Sans",Inter,sans-serif}
  </div>
  <div class="grid3"><div class="stat"><b id="sMin">0</b><small>focus min today</small></div><div class="stat"><b id="sStr">0</b><small>day streak</small></div><div class="stat"><b id="sSav">0</b><small>saved deadlines</small></div></div>
  <div class="home-grid"><div><h2>Latest verified updates <button class="btn o" data-tab="notify">View all</button></h2><div id="topNews"></div></div><div><h2>Coming up <button class="btn o" data-tab="dead">Deadlines</button></h2><div id="topDead"></div><div class="notice-banner"><b>Source policy</b><br>StudentOne summaries are based on official notices. Always check the notice itself for eligibility, amendments and final instructions.</div></div></div>
+
+ <div class="home-bento">
+  <div class="card focus-home"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Study streak & focus</h2><span class="verified">POMODORO</span></div>
+   <div class="focus-home-main"><div><b id="homeFocusTime">25:00</b><small id="homeFocusMode">FOCUS</small></div><div class="focus-home-actions"><button class="btn" id="homeFocusGo">Start focus</button><button class="btn o" id="homeFocusReset">Reset</button></div></div>
+   <div class="bar"><i id="homeGoalBar"></i></div><div class="row" style="justify-content:space-between"><span class="note" id="homeGoalText">0 / 100 focus minutes today</span><b id="homeStreak">0-day streak</b></div>
+  </div>
+  <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">StudentOne AI quick launch</h2><span class="tag">AI STUDY MENTOR</span></div><p class="note">Generate targeted study material in one step.</p>
+   <div class="ai-quick-grid"><button class="btn" data-ai-preset="Generate 10 exam-standard MCQs with four options, correct answers and explanations. Ask me for the topic if it is not specified.">Generate 10 MCQs</button><button class="btn o" data-ai-preset="Prepare concise, structured revision notes for my chosen topic. Ask me for the topic if it is not specified.">Revision notes</button><button class="btn o" data-ai-preset="Create a practical 7-day study plan with daily targets, revision and practice tests. Ask me for my exam and available study hours.">7-day study plan</button><button class="btn o" data-ai-preset="Teach me a topic step by step, beginning with fundamentals and checking my understanding. Ask me which topic.">Teach a topic</button></div>
+  </div>
+ </div>
 </section>
 
 <section id="v-academics" class="view" hidden>
