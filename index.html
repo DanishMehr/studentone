@@ -273,7 +273,7 @@ input,select,textarea{background:#0a1225;border-color:#344365}
  <div class="card learning-launcher" id="chapterLearning">
   <div class="learning-kicker">STUDENTONE LEARNING STUDIO</div>
   <h2>Learn any chapter, step by step.</h2>
-  <p class="note">Choose your class, board and subject. StudentOne AI will prepare a structured lesson, worked examples and practice questions when the secure AI service is connected.</p>
+  <p class="note">Choose your class, board and subject. StudentOne will prepare a structured lesson prompt and open ChatGPT. No separate API subscription is required.</p>
   <div class="tool-grid">
    <div><label for="learnBoard">Board</label><select id="learnBoard"><option>JKBOSE</option><option>CBSE</option><option>NCERT</option></select></div>
    <div><label for="learnClass">Class</label><select id="learnClass"><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option></select></div>
@@ -281,7 +281,7 @@ input,select,textarea{background:#0a1225;border-color:#344365}
    <div><label for="learnChapter">Chapter name</label><input id="learnChapter" placeholder="Enter the exact chapter title"></div>
   </div>
   <button class="btn learning-submit" id="learnChapterBtn" type="button">Open chapter lesson <span aria-hidden="true">→</span></button>
-  <p class="learning-hint" id="learnChapterStatus" aria-live="polite">Your lesson will open in the AI Tutor.</p>
+  <p class="learning-hint" id="learnChapterStatus" aria-live="polite">Your lesson prompt will be copied and opened in ChatGPT.</p>
  </div>
  <div class="card"><h2>Chapter notes workspace</h2><p class="note">Create and organise your own notes by board, class, subject and chapter. Starter notes are stored locally in this browser.</p><div class="tool-grid"><div><label for="noteBoard">Board / institution</label><select id="noteBoard"><option>JKBOSE</option><option>CBSE</option><option>University of Kashmir</option><option>Cluster University</option><option>CUET UG</option></select></div><div><label for="noteLevel">Class / level</label><select id="noteLevel"><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>Undergraduate</option></select></div><div><label for="noteSubject">Subject</label><input id="noteSubject" placeholder="Subject"></div><div><label for="noteTopic">Chapter / topic</label><input id="noteTopic" placeholder="Chapter title"></div></div><label for="noteContent">Your notes</label><textarea id="noteContent" rows="5" maxlength="12000" placeholder="Write definitions, key concepts, examples and questions…"></textarea><button class="btn" id="saveStudyNote">Save notes</button><div id="savedStudyNotes" class="stack-list"></div></div>
  <div class="card"><h2>Official syllabus and learning portals</h2><div class="tool-grid"><div><b>JKBOSE</b><p class="note">Board notices, syllabus and academic resources.</p><a href="https://jkbose.nic.in/" target="_blank" rel="noopener">Open JKBOSE ↗</a></div><div><b>CBSE Academic</b><p class="note">Curriculum, sample papers and marking schemes.</p><a href="https://cbseacademic.nic.in/" target="_blank" rel="noopener">Open CBSE Academic ↗</a></div><div><b>NCERT</b><p class="note">Official textbooks and learning material.</p><a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener">Open NCERT textbooks ↗</a></div><div><b>University of Kashmir</b><p class="note">University notices and academic information.</p><a href="https://kashmiruniversity.net/" target="_blank" rel="noopener">Open University portal ↗</a></div><div><b>Cluster University Srinagar</b><p class="note">Admissions and academic notices.</p><a href="https://cusrinagar.edu.in/" target="_blank" rel="noopener">Open Cluster University ↗</a></div><div><b>CUET</b><p class="note">National Testing Agency examination resources.</p><a href="https://exams.nta.ac.in/CUET-UG/" target="_blank" rel="noopener">Open CUET UG ↗</a></div></div></div>
@@ -315,7 +315,7 @@ input,select,textarea{background:#0a1225;border-color:#344365}
 
 <section id="v-ai" class="view" hidden>
  <div class="hero"><div class="eyebrow">StudentOne intelligence · AI study mentor</div><h1>Your personal AI learning companion.</h1><p>Ask questions, understand difficult concepts, generate revision notes, practise MCQs and build a structured study plan.</p><div class="hero-actions"><button data-ai-preset="Create 10 exam-standard MCQs with answers and explanations on Indian Polity.">Generate MCQs</button><button data-ai-preset="Create concise revision notes on the topic I provide, with definitions, examples and common mistakes.">Revision notes</button></div></div>
- <div class="ai-shell"><div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Ask StudentOne AI</h2><span class="verified">AI TUTOR</span></div><label for="aiExam">Your examination context</label><select id="aiExam"><option>JKSSB / J&K recruitment</option><option>JKPSC / Civil Services</option><option>UPSC</option><option>SSC</option><option>NEET / JEE</option><option>CUET / University</option><option>General studies</option></select><div id="aiTranscript" class="ai-transcript" aria-live="polite"><div class="ai-bubble assistant">I am StudentOne AI. Ask me to explain a concept, prepare revision material or test your understanding. I will distinguish general knowledge from current facts that require official verification.</div></div><label for="aiPrompt">Your question</label><textarea id="aiPrompt" rows="3" maxlength="4000" placeholder="For example: Explain the difference between fundamental rights and directive principles."></textarea><div class="row" style="margin-top:10px"><button class="btn" id="aiSend">Ask AI mentor</button><button class="btn o" id="aiClear">Clear conversation</button></div><p class="ai-status" id="aiStatus">AI service requires the secure backend deployment described in the setup guide.</p></div>
+ <div class="ai-shell"><div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Prepare a prompt for ChatGPT</h2><span class="verified">AI TUTOR</span></div><label for="aiExam">Your examination context</label><select id="aiExam"><option>JKSSB / J&K recruitment</option><option>JKPSC / Civil Services</option><option>UPSC</option><option>SSC</option><option>NEET / JEE</option><option>CUET / University</option><option>General studies</option></select><div id="aiTranscript" class="ai-transcript" aria-live="polite"><div class="ai-bubble assistant">I am StudentOne AI. Ask me to explain a concept, prepare revision material or test your understanding. I will distinguish general knowledge from current facts that require official verification.</div></div><label for="aiPrompt">Your question</label><textarea id="aiPrompt" rows="3" maxlength="4000" placeholder="For example: Explain the difference between fundamental rights and directive principles."></textarea><div class="row" style="margin-top:10px"><button class="btn" id="aiSend">Open in ChatGPT</button><button class="btn o" id="aiClear">Clear conversation</button></div><p class="ai-status" id="aiStatus">Free mode: StudentOne copies your prompt and opens ChatGPT. Paste the prompt there to receive your lesson.</p></div>
  <div><div class="card"><b>Study shortcuts</b><p>Generate focused material for your examination.</p><div class="row"><button class="btn o" data-ai-preset="Create 10 exam-standard multiple-choice questions with four options, answer key and explanations on: ">10 MCQs</button><button class="btn o" data-ai-preset="Prepare comprehensive but concise revision notes with definitions, examples, key facts and common misconceptions on: ">Revision notes</button><button class="btn o" data-ai-preset="Create a realistic 7-day study timetable with daily targets, revision and mock tests for my selected examination.">7-day study plan</button><button class="btn o" data-ai-preset="Explain this topic from first principles, then provide two worked examples and five practice questions: ">Teach a topic</button></div></div><div class="card"><b>Academic integrity</b><p>AI-generated explanations can contain errors. Verify legal, examination, recruitment and scholarship information against the relevant official source before acting.</p></div></div></div>
 </section>
 <section id="v-account" class="view" hidden>
@@ -397,27 +397,25 @@ const safe=u=>{try{const x=new URL(u);return x.protocol==="https:"?x.href:""}cat
 const lnk=(u,t)=>safe(u)?`<a href="${esc(safe(u))}" target="_blank" rel="noopener noreferrer">${t||"Read source ↗"}</a>`:"";
 function toast(t){const x=$("#toast");x.textContent=t;x.classList.add("show");setTimeout(()=>x.classList.remove("show"),2400)}
 
-/* StudentOne AI — calls a private server-side Worker; never store API keys here. */
-const AI_API_BASE="https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev";
-async function requestStudentOneAI(prompt){
- if(AI_API_BASE.includes("YOUR-WORKER"))throw new Error("backend_not_configured");
- const response=await fetch(AI_API_BASE+"/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:String(prompt).slice(0,8000),exam:$("#aiExam")?.value||$("#exam")?.value||"General studies"})});
- const data=await response.json().catch(()=>({}));
- if(!response.ok)throw new Error(data.error||"request_failed");
- if(!data.reply)throw new Error("empty_reply");
- return data.reply;
-}
-let S=async(prompt,opts={})=>{const reply=await requestStudentOneAI(prompt);if(opts.onText)opts.onText({text:reply});return reply};
-S.json=async(prompt)=>{const reply=await requestStudentOneAI(prompt);return JSON.parse(reply.trim().replace(/^\x60\x60\x60(?:json)?\s*/i,"").replace(/\s*\x60\x60\x60$/,""))};
-$("#aiNotes").hidden=false;$("#aiQuiz").hidden=false;$("#fcAi").hidden=false;
+/* StudentOne AI: free ChatGPT hand-off; no API key or paid backend is used. */
 const aiHistory=[];
 function appendTutor(role,content){const el=document.createElement("div");el.className="ai-bubble "+role;el.textContent=content;$("#aiTranscript").append(el);$("#aiTranscript").scrollTop=$("#aiTranscript").scrollHeight}
+async function copyStudentOnePrompt(value){
+ const text=String(value||"").trim();
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return true}}catch(e){}
+ try{const area=document.createElement("textarea");area.value=text;area.style.position="fixed";area.style.opacity="0";document.body.append(area);area.select();const ok=document.execCommand("copy");area.remove();return ok}catch(e){return false}
+}
 async function sendTutorQuestion(question){
  const prompt=String(question||"").trim();if(!prompt)return;
- const button=$("#aiSend");button.disabled=true;$("#aiStatus").textContent="Generating a response…";appendTutor("user",prompt);aiHistory.push("Student: "+prompt);$("#aiPrompt").value="";
- try{const reply=await requestStudentOneAI("You are StudentOne AI, a rigorous educational tutor for students in India, with particular expertise in Jammu and Kashmir examinations. Explain concepts clearly, provide examples and practice, never invent current official notices, dates, vacancies or eligibility. State uncertainty and direct students to official sources for current facts. Exam context: "+$("#aiExam").value+". Conversation:\n"+aiHistory.slice(-8).join("\n\n"));aiHistory.push("Tutor: "+reply);appendTutor("assistant",reply);$("#aiStatus").textContent="Response generated. Verify current administrative information using official notices."}
- catch(e){const msg=e.message==="backend_not_configured"?"AI backend not connected. Deploy the secure Worker and add its URL to AI_API_BASE.":e.message==="server_not_configured"?"The AI service provider secret is not configured.":"AI service is temporarily unavailable. Check the backend setup and retry.";appendTutor("assistant",msg);$("#aiStatus").textContent=msg}
- finally{button.disabled=false}
+ const context="You are StudentOne AI, a rigorous educational tutor for students in India, with particular expertise in Jammu and Kashmir examinations. Explain concepts clearly, provide examples and practice. Never invent current official notices, dates, vacancies or eligibility. State uncertainty and direct students to official sources for current facts. Examination context: "+($("#aiExam")?.value||"General studies")+".\n\nStudent request:\n"+prompt;
+ const button=$("#aiSend");if(button)button.disabled=true;
+ appendTutor("user",prompt);$("#aiPrompt").value="";
+ const chatWindow=window.open("https://chatgpt.com/","_blank","noopener");
+ const copied=await copyStudentOnePrompt(context);
+ const msg=copied?"Your lesson prompt has been copied. In the ChatGPT tab, paste it into the message box and send.":"ChatGPT has been opened. Copy the prompt shown below and paste it into ChatGPT.";
+ appendTutor("assistant",msg+"\n\n"+context);
+ $("#aiStatus").textContent=msg;
+ if(button)button.disabled=false;
 }
 $("#aiSend").onclick=()=>sendTutorQuestion($("#aiPrompt").value);
 $("#aiPrompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendTutorQuestion($("#aiPrompt").value)}});
