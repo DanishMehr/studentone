@@ -57,7 +57,7 @@ The anon/publishable key is designed for browser use when RLS is correctly confi
 
 1. Run `supabase/forum.sql` in **SQL Editor** to create the moderated student question board and voting tables.
 2. Run `supabase/coaching.sql` to create the coaching directory and institute-suggestion moderation tables.
-3. New forum posts remain pending until an administrator changes their status to `approved` in **Table Editor → forum_posts**.
+3. New forum posts and answers remain pending until an administrator changes their status to `approved` in **Table Editor → forum_posts** or **forum_replies**.
 4. Coaching suggestions remain pending until an administrator verifies the information and publishes a row in **coaching_institutes** with `verified=true`.
 5. Do not publish unverified institute fees, ratings, faculty claims or contact information.
 
@@ -91,7 +91,17 @@ The current StudentOne front end authenticates email/password accounts and store
 6. Check that your administrator account can read all profiles.
 7. Test account deletion and support procedures before public launch.
 
-## C. Install StudentOne on Android (PWA)\n\n1. Confirm that GitHub Pages serves the latest `index.html`, `manifest.webmanifest`, `icon.svg` and `sw.js` over HTTPS.\n2. Open StudentOne in Chrome on Android.\n3. Open Chrome menu → **Install app** or **Add to Home screen** (wording varies by device).\n4. Launch StudentOne from the new home-screen icon.\n5. The service worker caches the application shell for basic offline loading. Dynamic feeds, Supabase, AI and other network-backed functions still require connectivity.\n\nThis PWA route does not require a Play Store developer account.\n\n## D. Privacy and security
+## C. Install StudentOne on Android (PWA)
+
+1. Confirm that GitHub Pages serves the latest `index.html`, `manifest.webmanifest`, `icon.svg` and `sw.js` over HTTPS.
+2. Open StudentOne in Chrome on Android.
+3. Open Chrome menu → **Install app** or **Add to Home screen** (wording varies by device).
+4. Launch StudentOne from the new home-screen icon.
+5. The service worker caches the application shell for basic offline loading. Dynamic feeds, Supabase, AI and other network-backed functions still require connectivity.
+
+This PWA route does not require a Play Store developer account.
+
+## D. Privacy and security
 
 - Publish a clear privacy notice before collecting student data at scale. State what is collected, why, how long it is retained, who can access it, and how students can request correction or deletion.
 - Collect only necessary information. District, education level and interests should be optional unless a feature genuinely requires them.
