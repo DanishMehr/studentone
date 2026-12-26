@@ -53,7 +53,15 @@ StudentOne is a static GitHub Pages website. The AI service and student authenti
 
 The anon/publishable key is designed for browser use when RLS is correctly configured. **Never put the service-role/secret key or database password in `index.html`, GitHub, or a public message.**
 
-### 5. Create your developer administrator account
+### 5. Install the optional community and coaching databases
+
+1. Run `supabase/forum.sql` in **SQL Editor** to create the moderated student question board and voting tables.
+2. Run `supabase/coaching.sql` to create the coaching directory and institute-suggestion moderation tables.
+3. New forum posts remain pending until an administrator changes their status to `approved` in **Table Editor → forum_posts**.
+4. Coaching suggestions remain pending until an administrator verifies the information and publishes a row in **coaching_institutes** with `verified=true`.
+5. Do not publish unverified institute fees, ratings, faculty claims or contact information.
+
+### 6. Create your developer administrator account
 
 1. Open StudentOne → Account and register using your own email address.
 2. Confirm your email if confirmation is enabled, then sign in.
@@ -64,7 +72,7 @@ The anon/publishable key is designed for browser use when RLS is correctly confi
 
 Do not promote ordinary student accounts. Keep your Supabase dashboard login private and enable multi-factor authentication on the Supabase account.
 
-### 6. Where to inspect registrations
+### 7. Where to inspect registrations
 
 - **Authentication → Users:** account email, account ID, creation time and confirmation status.
 - **Table Editor → student_profiles:** profile fields such as name, education level, district and study interests.
@@ -73,7 +81,7 @@ Do not promote ordinary student accounts. Keep your Supabase dashboard login pri
 
 The current StudentOne front end authenticates email/password accounts and stores the registration name in Auth metadata. The SQL file adds the secure profile table and automatic profile creation. Additional profile fields and an in-site administrator interface must be connected in a subsequent frontend update; the Supabase dashboard is the initial developer control centre.
 
-### 7. Test before inviting students
+### 8. Test before inviting students
 
 1. Register a test account using a second email address.
 2. Confirm the account appears in **Authentication → Users**.
@@ -83,7 +91,7 @@ The current StudentOne front end authenticates email/password accounts and store
 6. Check that your administrator account can read all profiles.
 7. Test account deletion and support procedures before public launch.
 
-## C. Privacy and security
+## C. Install StudentOne on Android (PWA)\n\n1. Confirm that GitHub Pages serves the latest `index.html`, `manifest.webmanifest`, `icon.svg` and `sw.js` over HTTPS.\n2. Open StudentOne in Chrome on Android.\n3. Open Chrome menu → **Install app** or **Add to Home screen** (wording varies by device).\n4. Launch StudentOne from the new home-screen icon.\n5. The service worker caches the application shell for basic offline loading. Dynamic feeds, Supabase, AI and other network-backed functions still require connectivity.\n\nThis PWA route does not require a Play Store developer account.\n\n## D. Privacy and security
 
 - Publish a clear privacy notice before collecting student data at scale. State what is collected, why, how long it is retained, who can access it, and how students can request correction or deletion.
 - Collect only necessary information. District, education level and interests should be optional unless a feature genuinely requires them.
@@ -93,7 +101,7 @@ The current StudentOne front end authenticates email/password accounts and store
 - Establish a process for responding to student data access, correction and deletion requests.
 - AI output is educational assistance, not an official notice or eligibility determination.
 
-## D. Publish
+## E. Publish
 
 1. Commit final changes to the `main` branch after testing.
 2. GitHub Pages should publish from the repository's configured Pages source.
