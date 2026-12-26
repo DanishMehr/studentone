@@ -45,6 +45,25 @@ results?.addEventListener("click",e=>{const b=e.target.closest("[data-result]");
 $$("[data-search]").forEach(b=>b.addEventListener("click",()=>{if(search){search.value=b.dataset.search;drawSearch();search.focus()}}));
 $$("[data-util-open]").forEach(b=>b.addEventListener("click",()=>{if(typeof tab==="function")tab("tools");document.querySelector('[data-util="photo"]')?.click()}));
 
+/* Official textbook launcher: class selection is retained as context; sources remain on their issuing portals. */
+const resourceDestinations={
+ jkbose:{url:"https://jkbose.nic.in/",hint:"JKBOSE official website. Locate the e-books / academic resources section and select your class."},
+ ncert:{url:"https://ncert.nic.in/textbook.php",hint:"NCERT official textbook portal. Select your class, subject and textbook from the portal."},
+ diksha:{url:"https://diksha.gov.in/jk/",hint:"DIKSHA Jammu & Kashmir. Browse the available state-curated digital learning resources."},
+ cbse:{url:"https://cbseacademic.nic.in/",hint:"CBSE Academic. Select the curriculum, subject and class-specific academic resources."}
+};
+function updateOfficialResourceLink(){
+ const board=$("#resourceBoard"),level=$("#resourceClass"),link=$("#openOfficialResources"),hint=$("#resourcePortalHint");
+ if(!board||!level||!link)return;
+ const item=resourceDestinations[board.value]||resourceDestinations.jkbose;
+ link.href=item.url;
+ link.textContent="Open "+level+" official learning resources ↗";
+ if(hint)hint.textContent=item.hint+" Selected level: "+level+".";
+}
+$("#resourceBoard")?.addEventListener("change",updateOfficialResourceLink);
+$("#resourceClass")?.addEventListener("change",updateOfficialResourceLink);
+updateOfficialResourceLink();
+
 /* Syllabus tracker. Chapter titles are user-entered to avoid publishing invented syllabi. */
 function renderChapters(){const host=$("#chapterList");if(!host)return;host.innerHTML=data.chapters.length?data.chapters.map((c,i)=>'<label class="chapter-row"><input type="checkbox" data-chapter="'+i+'" '+(c.done?"checked":"")+'><span>'+esc(c.board+" · "+c.level+" · "+c.subject+" — "+c.name)+'</span><button type="button" class="btn o" data-remove-chapter="'+i+'">Remove</button></label>').join(""):'<p class="note">No chapters added. Enter chapters from your current official syllabus.</p>'}
 $("#addChapter")?.addEventListener("click",()=>{const name=$("#chapterName").value.trim();if(!name)return;data.chapters.push({board:$("#syllabusBoard").value,level:$("#syllabusClass").value,subject:$("#syllabusSubject").value.trim()||"General",name,done:false});save();$("#chapterName").value="";renderChapters()});
