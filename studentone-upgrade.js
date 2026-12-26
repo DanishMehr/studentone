@@ -126,6 +126,36 @@ $("#calculateAge")?.addEventListener("click",()=>{const a=$("#birthDate").value,
 /* CBSE formula is an estimate only; institutions may prescribe a different formula. */
 $("#convertCgpa")?.addEventListener("click",()=>{const c=$("#cgpaValue").value,p=$("#percentValue").value,out=$("#cgpaResult");if(c!==""&&p!==""){out.textContent="Enter either CGPA or percentage, not both.";return}if(c!==""){const n=+c;if(n<0||n>10){out.textContent="Enter CGPA from 0 to 10.";return}out.textContent="CBSE indicative percentage: "+(n*9.5).toFixed(2)+"%. Check your institution's conversion rule."}else if(p!==""){const n=+p;if(n<0||n>100){out.textContent="Enter percentage from 0 to 100.";return}out.textContent="CBSE indicative CGPA: "+(n/9.5).toFixed(2)+" (approximate). Check your institution's conversion rule."}else out.textContent="Enter a CGPA or percentage."});
 
+/* Optional image-based PDF compression. It runs entirely in the browser and rasterises pages. */
+$("#compressPdf")?.addEventListener("click",async()=>{
+ const file=$("#pdfFiles")?.files?.[0],status=$("#pdfStatus");if(!file){status.textContent="Select one PDF file first.";return}
+ if(!window.PDFLib||!window.pdfjsLib){status.textContent="PDF libraries could not load. Check your connection and retry.";return}
+ const target=(+$("#pdfTarget")?.value||1024)*1024;status.textContent="Compressing locally. Large documents may take time…";
+ try{
+  pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+  let output=null,chosenScale=1,chosenQuality=.62;
+  for(const scale of [1,.82,.65,.5]){
+   for(const quality of [.68,.52,.38]){
+    const doc=await PDFLib.PDFDocument.create();
+    for(let n=1;n<=pdf.numPages;n++){
+     const page=await pdf.getPage(n),viewport=page.getViewport({scale});
+     const canvas=document.createElement("canvas");canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+     await page.render({canvasContext:canvas.getContext("2d"),viewport}).promise;
+     const encoded=canvas.toDataURL("image/jpeg",quality).split(",")[1],jpg=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+     const image=await doc.embedJpg(jpg),p=doc.addPage([viewport.width,viewport.height]);p.drawImage(image,{x:0,y:0,width:viewport.width,height:viewport.height});
+     canvas.width=canvas.height=1;
+    }
+    output=await doc.save({useObjectStreams:true});chosenScale=scale;chosenQuality=quality;
+    if(output.byteLength<=target)break;
+   }
+   if(output&&output.byteLength<=target)break;
+  }
+  const blob=new Blob([output],{type:"application/pdf"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="studentone-compressed.pdf";a.click();status.textContent="Compressed output: "+(blob.size/1024).toFixed(0)+" KB at "+chosenScale+"× scale, JPEG quality "+chosenQuality+". "+(blob.size<=target?"Selected target reached.":"Target not reached; try a lower target only if legibility remains acceptable.")+" Pages are rasterised; text selection/search and accessibility may be reduced. Keep the original.";
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+ }catch(e){status.textContent="Compression failed. The PDF may be encrypted, damaged or too large for this device."}
+});
+
 /* Local PDF merge. It does not claim to compress the resulting PDF. */
 $("#mergePdf")?.addEventListener("click",async()=>{const files=[...($("#pdfFiles")?.files||[])],status=$("#pdfStatus");if(files.length<2){status.textContent="Select at least two PDF files.";return}if(!window.PDFLib){status.textContent="PDF library could not load. Check your connection and retry.";return}try{const merged=await PDFLib.PDFDocument.create();for(const file of files){const src=await PDFLib.PDFDocument.load(await file.arrayBuffer());const pages=await merged.copyPages(src,src.getPageIndices());pages.forEach(p=>merged.addPage(p))}const bytes=await merged.save({useObjectStreams:true}),blob=new Blob([bytes],{type:"application/pdf"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="studentone-merged.pdf";a.click();status.textContent="Merged "+files.length+" PDFs · "+(blob.size/1024).toFixed(1)+" KB. Check your target portal's size limit.";setTimeout(()=>URL.revokeObjectURL(url),30000)}catch(e){status.textContent="Could not merge these PDFs. Check that each file is a valid, unencrypted PDF."}});
 
