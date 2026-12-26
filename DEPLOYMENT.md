@@ -12,35 +12,90 @@ StudentOne is a static GitHub Pages website. The AI service and student authenti
    - `ALLOWED_ORIGIN` = `https://danishmehr.github.io`
    - `OPENAI_MODEL` = `gpt-4.1-mini` (change only to a model enabled in your API project)
 6. Deploy the Worker. Copy its public URL, which resembles `https://studentone-ai.<your-subdomain>.workers.dev`.
-7. In `index.html`, replace `AI_API_BASE` with the exact Worker URL, without a trailing slash. Commit the change to the active website branch.
+7. In `index.html`, replace `AI_API_BASE` with the exact Worker URL. Commit the change to the active website branch.
 8. Test `https://<your-worker-url>/health`. It should return JSON containing `"ok":true`. Then open StudentOne → AI Tutor and ask a basic educational question.
 
 **Important:** ChatGPT subscriptions and OpenAI API billing are separate. Set an API usage budget and monitor usage. CORS is not authentication; before a public launch, configure Cloudflare rate limiting, abuse controls and usage monitoring.
 
-## B. Activate student accounts (Supabase Auth)
+## B. Activate student accounts (Supabase Auth + database)
 
-1. Create a Supabase project at https://supabase.com/.
-2. In **Authentication → URL Configuration**, set the site URL to `https://danishmehr.github.io/studentone/` and add that URL to the allowed redirect URLs.
-3. In **Authentication → Providers**, enable Email. Decide whether email confirmation is required.
-4. Open **Project Settings → API** and copy the Project URL and the public anon/publishable key.
-5. In `index.html`, replace:
-   - `SUPABASE_URL` with your Project URL.
-   - `SUPABASE_ANON_KEY` with the public anon/publishable key.
-6. Never use the service-role key in the browser. Keep Row Level Security enabled for any future student data tables.
-7. Deploy and test account creation, email confirmation, sign-in and sign-out.
+### 1. Create the project
 
-The account interface currently provides email/password authentication. Personal study data remains in the student's browser; cross-device cloud synchronisation, profiles with database records and password recovery require additional database policies and implementation.
+1. Open [Supabase](https://supabase.com/) in Chrome on your Android device and create an account.
+2. Create a new project named `StudentOne`.
+3. Choose a strong database password and save it privately. Do not put it in GitHub or share it in chat.
+4. Wait until the project is provisioned.
 
-## C. Publish
+### 2. Configure email authentication
 
-1. Commit the final changes to the `main` branch after testing.
-2. GitHub Pages should publish from the repository's configured Pages source.
-3. Open https://danishmehr.github.io/studentone/ in a private/incognito tab to test the public version.
-4. Confirm the official updates feed, navigation, AI service and account sign-in independently.
+1. Open **Authentication → URL Configuration**.
+2. Set the Site URL to `https://danishmehr.github.io/studentone/`.
+3. Add `https://danishmehr.github.io/studentone/**` to the Redirect URLs if the dashboard accepts a wildcard; otherwise add the exact site URL.
+4. Open **Authentication → Sign In / Providers** and enable Email.
+5. Decide whether email confirmation is required. For a public student service, email confirmation is recommended. Configure the email provider and SMTP before a large public launch; default email sending may be rate-limited.
 
-## Privacy and security
+### 3. Create the student database
 
-- Never publish OpenAI API keys, Supabase service-role keys or database passwords.
-- Add a privacy notice before collecting student profile information at scale.
-- Avoid collecting unnecessary personal information, and establish deletion and support procedures.
+1. In this repository, open `supabase/student_profiles.sql`.
+2. Copy the entire SQL file.
+3. In Supabase, open **SQL Editor → New query**, paste the SQL and select **Run**.
+4. This creates a `student_profiles` table, automatically creates a profile after registration, and enables Row Level Security (RLS).
+5. Students can read and update only their own profile. An administrator role stored in protected `app_metadata` can read all profiles.
+
+### 4. Connect the website
+
+1. In Supabase, open **Project Settings → API** (or **Connect**, depending on the dashboard layout).
+2. Copy the Project URL and the public anon/publishable key.
+3. In GitHub, open `DanishMehr/studentone` → `index.html` → Edit.
+4. Find `SUPABASE_URL` and replace `https://YOUR-PROJECT.supabase.co` with your Project URL.
+5. Find `SUPABASE_ANON_KEY` and replace `YOUR_SUPABASE_PUBLIC_ANON_KEY` with the public anon/publishable key.
+6. Commit the change to `main`.
+
+The anon/publishable key is designed for browser use when RLS is correctly configured. **Never put the service-role/secret key or database password in `index.html`, GitHub, or a public message.**
+
+### 5. Create your developer administrator account
+
+1. Open StudentOne → Account and register using your own email address.
+2. Confirm your email if confirmation is enabled, then sign in.
+3. In Supabase, open **SQL Editor → New query**.
+4. Copy the administrator promotion statement at the bottom of `supabase/student_profiles.sql`.
+5. Replace `YOUR-ADMIN-EMAIL@example.com` with the exact email address of your own StudentOne account. Run only that statement.
+6. Sign out of StudentOne and sign in again. The administrator role is stored in protected Auth app metadata, not in editable student profile data.
+
+Do not promote ordinary student accounts. Keep your Supabase dashboard login private and enable multi-factor authentication on the Supabase account.
+
+### 6. Where to inspect registrations
+
+- **Authentication → Users:** account email, account ID, creation time and confirmation status.
+- **Table Editor → student_profiles:** profile fields such as name, education level, district and study interests.
+- **SQL Editor:** run controlled queries for aggregate counts or administration.
+- **Project Settings → Logs:** investigate authentication and database errors.
+
+The current StudentOne front end authenticates email/password accounts and stores the registration name in Auth metadata. The SQL file adds the secure profile table and automatic profile creation. Additional profile fields and an in-site administrator interface must be connected in a subsequent frontend update; the Supabase dashboard is the initial developer control centre.
+
+### 7. Test before inviting students
+
+1. Register a test account using a second email address.
+2. Confirm the account appears in **Authentication → Users**.
+3. Confirm a corresponding row appears in **Table Editor → student_profiles**.
+4. Sign in and sign out.
+5. Check that a normal student cannot read another student's profile.
+6. Check that your administrator account can read all profiles.
+7. Test account deletion and support procedures before public launch.
+
+## C. Privacy and security
+
+- Publish a clear privacy notice before collecting student data at scale. State what is collected, why, how long it is retained, who can access it, and how students can request correction or deletion.
+- Collect only necessary information. District, education level and interests should be optional unless a feature genuinely requires them.
+- Never collect Aadhaar numbers, passwords outside Supabase Auth, or sensitive documents for ordinary registration.
+- Restrict administrator access and use multi-factor authentication.
+- Keep Row Level Security enabled. Do not use a service-role key in browser code.
+- Establish a process for responding to student data access, correction and deletion requests.
 - AI output is educational assistance, not an official notice or eligibility determination.
+
+## D. Publish
+
+1. Commit final changes to the `main` branch after testing.
+2. GitHub Pages should publish from the repository's configured Pages source.
+3. Open [StudentOne](https://danishmehr.github.io/studentone/) in a private/incognito tab to test the public version.
+4. Confirm the official updates feed, navigation, AI service and account sign-in independently.
