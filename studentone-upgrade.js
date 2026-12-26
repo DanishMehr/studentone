@@ -5,7 +5,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeText=v=>String(v||"").trim().slice(0,3000);
 const key="studentone-upgrade-v1";
-let data={chapters:[]};
+let data={chapters:[],notes:[]};
 try{Object.assign(data,JSON.parse(localStorage.getItem(key)||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(data))}catch(e){}};
 const has=id=>!!$("#"+id);
@@ -51,6 +51,12 @@ $("#addChapter")?.addEventListener("click",()=>{const name=$("#chapterName").val
 $("#chapterList")?.addEventListener("change",e=>{const i=e.target.dataset.chapter;if(i!==undefined){data.chapters[+i].done=e.target.checked;save()}});
 $("#chapterList")?.addEventListener("click",e=>{const b=e.target.closest("[data-remove-chapter]");if(b){data.chapters.splice(+b.dataset.removeChapter,1);save();renderChapters()}});
 renderChapters();
+
+/* Personal chapter notes workspace. Notes stay in the current browser until a cloud sync is explicitly configured. */
+function drawSavedNotes(){const host=$("#savedStudyNotes");if(!host)return;host.innerHTML=data.notes.length?data.notes.slice().reverse().map((n,rev)=>{const i=data.notes.length-1-rev;return '<article class="chapter-row"><div style="flex:1"><b>'+esc(n.topic)+'</b><p class="note">'+esc(n.board)+' · '+esc(n.level)+' · '+esc(n.subject)+' · '+esc(new Date(n.created).toLocaleDateString())+'</p><p>'+esc(n.content.slice(0,280))+(n.content.length>280?"…":"")+'</p></div><button class="btn o" data-delete-note="'+i+'">Delete</button></article>'}).join(""):'<p class="note">No saved notes yet.</p>'}
+$("#saveStudyNote")?.addEventListener("click",()=>{const topic=$("#noteTopic").value.trim(),content=$("#noteContent").value.trim();if(!topic||!content){toast?.("Enter a chapter and notes before saving.");return}data.notes.push({board:$("#noteBoard").value,level:$("#noteLevel").value,subject:$("#noteSubject").value.trim()||"General",topic,content,created:new Date().toISOString()});save();$("#noteTopic").value="";$("#noteContent").value="";drawSavedNotes()});
+$("#savedStudyNotes")?.addEventListener("click",e=>{const b=e.target.closest("[data-delete-note]");if(b){data.notes.splice(+b.dataset.deleteNote,1);save();drawSavedNotes()}});
+drawSavedNotes();
 
 /* Official paper links: retain source attribution and do not mirror copyrighted papers. */
 const paperSources=[
