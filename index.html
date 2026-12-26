@@ -230,7 +230,7 @@ input,select,textarea{background:#0a1225;border-color:#344365}
 <div class="stage-wrap" id="stageWrap">
  <div class="stage-pills" role="group" aria-label="Choose student stage">
   <button class="stage-pill active" data-stage="all">All Stages</button>
-  <button class="stage-pill" data-stage="school">School (9–12)</button>
+  <button class="stage-pill" data-stage="school">School (6–12)</button>
   <button class="stage-pill" data-stage="college">College</button>
   <button class="stage-pill" data-stage="exam">Exam Aspirant</button>
  </div>
@@ -263,12 +263,25 @@ input,select,textarea{background:#0a1225;border-color:#344365}
   <h2>Chapter-wise syllabus tracker</h2>
   <div class="tool-grid">
    <div><label for="syllabusBoard">Board / institution</label><select id="syllabusBoard"><option value="jkbose">JKBOSE</option><option value="cbse">CBSE</option><option value="cuet">CUET UG</option><option value="kashmir">University of Kashmir</option><option value="cluster">Cluster University Srinagar</option></select></div>
-   <div><label for="syllabusClass">Class / level</label><select id="syllabusClass"><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>Undergraduate</option></select></div>
+   <div><label for="syllabusClass">Class / level</label><select id="syllabusClass"><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>Undergraduate</option></select></div>
    <div><label for="syllabusSubject">Subject</label><input id="syllabusSubject" placeholder="e.g. Mathematics"></div>
   </div>
   <p class="note">Add chapters from your current official syllabus. Your checklist is saved in this browser; cloud sync can be added after the database is connected.</p>
   <div class="row"><input id="chapterName" placeholder="Chapter / unit name"><button class="btn" id="addChapter">Add chapter</button></div>
   <div id="chapterList" class="stack-list"></div>
+ </div>
+ <div class="card learning-launcher" id="chapterLearning">
+  <div class="learning-kicker">STUDENTONE LEARNING STUDIO</div>
+  <h2>Learn any chapter, step by step.</h2>
+  <p class="note">Choose your class, board and subject. StudentOne AI will prepare a structured lesson, worked examples and practice questions when the secure AI service is connected.</p>
+  <div class="tool-grid">
+   <div><label for="learnBoard">Board</label><select id="learnBoard"><option>JKBOSE</option><option>CBSE</option><option>NCERT</option></select></div>
+   <div><label for="learnClass">Class</label><select id="learnClass"><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option></select></div>
+   <div><label for="learnSubject">Subject</label><input id="learnSubject" placeholder="e.g. Mathematics"></div>
+   <div><label for="learnChapter">Chapter name</label><input id="learnChapter" placeholder="Enter the exact chapter title"></div>
+  </div>
+  <button class="btn learning-submit" id="learnChapterBtn" type="button">Open chapter lesson <span aria-hidden="true">→</span></button>
+  <p class="learning-hint" id="learnChapterStatus" aria-live="polite">Your lesson will open in the AI Tutor.</p>
  </div>
  <div class="card"><h2>Chapter notes workspace</h2><p class="note">Create and organise your own notes by board, class, subject and chapter. Starter notes are stored locally in this browser.</p><div class="tool-grid"><div><label for="noteBoard">Board / institution</label><select id="noteBoard"><option>JKBOSE</option><option>CBSE</option><option>University of Kashmir</option><option>Cluster University</option><option>CUET UG</option></select></div><div><label for="noteLevel">Class / level</label><select id="noteLevel"><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>Undergraduate</option></select></div><div><label for="noteSubject">Subject</label><input id="noteSubject" placeholder="Subject"></div><div><label for="noteTopic">Chapter / topic</label><input id="noteTopic" placeholder="Chapter title"></div></div><label for="noteContent">Your notes</label><textarea id="noteContent" rows="5" maxlength="12000" placeholder="Write definitions, key concepts, examples and questions…"></textarea><button class="btn" id="saveStudyNote">Save notes</button><div id="savedStudyNotes" class="stack-list"></div></div>
  <div class="card"><h2>Official syllabus and learning portals</h2><div class="tool-grid"><div><b>JKBOSE</b><p class="note">Board notices, syllabus and academic resources.</p><a href="https://jkbose.nic.in/" target="_blank" rel="noopener">Open JKBOSE ↗</a></div><div><b>CBSE Academic</b><p class="note">Curriculum, sample papers and marking schemes.</p><a href="https://cbseacademic.nic.in/" target="_blank" rel="noopener">Open CBSE Academic ↗</a></div><div><b>NCERT</b><p class="note">Official textbooks and learning material.</p><a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener">Open NCERT textbooks ↗</a></div><div><b>University of Kashmir</b><p class="note">University notices and academic information.</p><a href="https://kashmiruniversity.net/" target="_blank" rel="noopener">Open University portal ↗</a></div><div><b>Cluster University Srinagar</b><p class="note">Admissions and academic notices.</p><a href="https://cusrinagar.edu.in/" target="_blank" rel="noopener">Open Cluster University ↗</a></div><div><b>CUET</b><p class="note">National Testing Agency examination resources.</p><a href="https://exams.nta.ac.in/CUET-UG/" target="_blank" rel="noopener">Open CUET UG ↗</a></div></div></div>
