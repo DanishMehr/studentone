@@ -512,16 +512,48 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(
 function clock(){const now=new Date();const time=new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hour12:true}).format(now);const date=new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",weekday:"short",day:"numeric",month:"short"}).format(now);const hour=Number(new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",hourCycle:"h23"}).format(now));$("#clk").textContent=time;$("#dt").textContent=date;$("#greet").textContent=hour<12?"Good morning":hour<17?"Good afternoon":"Good evening"}
 clock();setInterval(clock,15000);
 
-/* focus timer */
-let pm={mode:"focus",run:false,end:0,rem:1500};const dur=m=>m==="focus"?1500:300;
-function pmDraw(){const r=pm.run?Math.max(0,Math.round((pm.end-Date.now())/1000)):pm.rem;
- $("#pmTime").textContent=pad(Math.floor(r/60))+":"+pad(r%60);$("#pmMode").textContent=pm.mode==="focus"?"FOCUS":"BREAK";$("#pmGo").textContent=pm.run?"Pause":"Start";
- $("#pmRing").style.setProperty("--p",(1-r/dur(pm.mode))*360+"deg");if(pm.run&&r<=0)pmDone()}
-function pmDone(){pm.run=false;if(pm.mode==="focus"){const k=iso(new Date());st.mins[k]=(st.mins[k]||0)+25;save();stats();toast("Focus session complete. Take a break!")}else toast("Break over. Ready to focus?");pm.mode=pm.mode==="focus"?"break":"focus";pm.rem=dur(pm.mode);pmDraw()}
-$("#pmGo").onclick=()=>{if(pm.run){pm.rem=Math.max(0,Math.round((pm.end-Date.now())/1000));pm.run=false}else{pm.end=Date.now()+pm.rem*1000;pm.run=true}pmDraw()};
-$("#pmReset").onclick=()=>{pm.run=false;pm.rem=dur(pm.mode);pmDraw()};
-$("#pmSkip").onclick=()=>{pm.run=false;pm.mode=pm.mode==="focus"?"break":"focus";pm.rem=dur(pm.mode);pmDraw()};
-$("#pmSkip").textContent="Switch";setInterval(pmDraw,500);
+/* Focus timer: persistent state, accurate countdown and safe resume after reload. */
+const dur=m=>m==="focus"?1500:300;
+let pm={mode:"focus",run:false,end:0,rem:1500};
+if(st.timer&&typeof st.timer==="object"){
+ const t=st.timer;
+ pm.mode=t.mode==="break"?"break":"focus";
+ pm.run=!!t.run&&Number.isFinite(t.end)&&t.end>Date.now();
+ pm.end=pm.run?t.end:0;
+ pm.rem=Number.isFinite(t.rem)?Math.max(0,Math.min(dur(pm.mode),Math.round(t.rem))):dur(pm.mode);
+ if(t.run&&!pm.run&&Number.isFinite(t.end)&&t.end<=Date.now()){
+  if(pm.mode==="focus"){const k=iso(new Date(t.end));st.mins[k]=(st.mins[k]||0)+25;toast("Your focus session finished while StudentOne was closed.");}
+  pm.mode=pm.mode==="focus"?"break":"focus";pm.rem=dur(pm.mode);save();
+ }
+}
+function pmPersist(){st.timer={mode:pm.mode,run:pm.run,end:pm.end,rem:pm.run?Math.max(0,Math.ceil((pm.end-Date.now())/1000)):pm.rem};save()}
+function pmDraw(){
+ const node=$("#pmTime");if(!node)return;
+ const remaining=pm.run?Math.max(0,Math.ceil((pm.end-Date.now())/1000)):pm.rem;
+ node.textContent=pad(Math.floor(remaining/60))+":"+pad(remaining%60);
+ $("#pmMode").textContent=pm.mode==="focus"?"FOCUS":"BREAK";
+ $("#pmGo").textContent=pm.run?"Pause":"Start";
+ $("#pmRing").style.setProperty("--p",Math.max(0,Math.min(360,(1-remaining/dur(pm.mode))*360))+"deg");
+ if(pm.run&&remaining<=0)pmDone();
+}
+function pmDone(){
+ if(!pm.run)return;
+ const completedMode=pm.mode;pm.run=false;pm.end=0;
+ if(completedMode==="focus"){
+  const k=iso(new Date());st.mins[k]=(st.mins[k]||0)+25;stats();
+  toast("Focus session complete. Take a break!");
+ }else toast("Break complete. Ready to focus?");
+ pm.mode=completedMode==="focus"?"break":"focus";pm.rem=dur(pm.mode);pmPersist();pmDraw();
+}
+$("#pmGo").onclick=()=>{
+ if(pm.run){pm.rem=Math.max(0,Math.ceil((pm.end-Date.now())/1000));pm.run=false;pm.end=0;}
+ else{if(pm.rem<=0)pm.rem=dur(pm.mode);pm.end=Date.now()+pm.rem*1000;pm.run=true;}
+ pmPersist();pmDraw();
+};
+$("#pmReset").onclick=()=>{pm.run=false;pm.end=0;pm.rem=dur(pm.mode);pmPersist();pmDraw();toast("Timer reset.")};
+$("#pmSkip").onclick=()=>{pm.run=false;pm.end=0;pm.mode=pm.mode==="focus"?"break":"focus";pm.rem=dur(pm.mode);pmPersist();pmDraw()};
+$("#pmSkip").textContent="Switch";pmDraw();setInterval(pmDraw,250);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)pmDraw()});
 
 /* study mentor */
 let Q=[];
