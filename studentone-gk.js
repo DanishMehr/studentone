@@ -85,7 +85,7 @@ function renderCapsule(){
 }
 function renderQuiz(){const q=questions[idx];answered=false;$("#gkQuiz").innerHTML='<div class="meta">QUESTION '+(idx+1)+' / '+questions.length+'</div><h3>'+esc(q.q)+'</h3>'+q.o.map((o,i)=>'<button class="gk-option" data-gkanswer="'+i+'">'+String.fromCharCode(65+i)+'. '+esc(o)+'</button>').join("")+'<p id="gkExplain" class="note"></p>';$("#gkScore").textContent='Question '+(idx+1)+' of '+questions.length+' · Score '+score}
 $("#gkRegion")?.addEventListener("change",renderNews);$("#gkCategory")?.addEventListener("change",renderNews);$("#gkSearch")?.addEventListener("input",renderNews);
-$("#gkTopicTabs")?.addEventListener("click",e=>{const b=e.target.closest("[data-gktopic]");if(!b)return;topic=b.dataset.gktopic;$$("[data-gktopic]").forEach(x=>x.classList.toggle("on",x===b));renderCapsule()});
+$("#gkTopicTabs")?.addEventListener("click",e=>{const b=e.target.closest("[data-gktopic]");if(!b)return;topic=b.dataset.gktopic;selectedLesson=null;$("[data-gktopic]").forEach(x=>x.classList.toggle("on",x===b));renderCapsule()});
 $("#gkQuiz")?.addEventListener("click",e=>{const b=e.target.closest("[data-gkanswer]");if(!b||answered)return;answered=true;const q=questions[idx],pick=+b.dataset.gkanswer;$$("[data-gkanswer]").forEach((x,i)=>{if(i===q.a)x.classList.add("correct");else if(i===pick)x.classList.add("wrong");x.disabled=true});if(pick===q.a)score++;$("#gkExplain").textContent=(pick===q.a?"Correct. ":"Incorrect. ")+q.e;$("#gkScore").textContent='Question '+(idx+1)+' of '+questions.length+' · Score '+score});
 $("#gkNext")?.addEventListener("click",()=>{idx=(idx+1)%questions.length;if(idx===0)score=0;renderQuiz()});
 $("#gkRestart")?.addEventListener("click",()=>{idx=0;score=0;renderQuiz()});
