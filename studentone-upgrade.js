@@ -277,6 +277,26 @@ $("#forumList")?.addEventListener("click",async e=>{
  if(error)$("#forumStatus").textContent=error.code==="23505"?"You have already voted for this item.":"Action unavailable. Check forum.sql and its database policies.";else loadForum();
 });
 
+/* Class and subject explorer: route users to official portals or the guided lesson workflow. */
+const explorerPortals={
+ jkbose:{url:"https://jkbose.nic.in/",name:"JKBOSE"},
+ ncert:{url:"https://ncert.nic.in/textbook.php",name:"NCERT"},
+ cbse:{url:"https://cbseacademic.nic.in/",name:"CBSE Academic"},
+ diksha:{url:"https://diksha.gov.in/jk/",name:"DIKSHA J&K"}
+};
+$("#explorerOpen")?.addEventListener("click",()=>{
+ const board=$("#explorerBoard")?.value||"jkbose",level=$("#explorerClass")?.value||"Class 9",subject=$("#explorerSubject")?.value||"Mathematics",portal=explorerPortals[board]||explorerPortals.jkbose;
+ const status=$("#explorerStatus");if(status)status.textContent=portal.name+" is opening. Select "+level+" and "+subject+" in the official portal; exact chapter availability is determined by the issuing authority.";
+ window.open(portal.url,"_blank","noopener,noreferrer");
+});
+$("#explorerTeach")?.addEventListener("click",()=>{
+ const board=$("#explorerBoard")?.value||"jkbose",level=$("#explorerClass")?.value||"Class 9",subject=$("#explorerSubject")?.value||"Mathematics",chapter=$("#explorerChapter")?.value.trim();
+ $("#learnBoard").value=board==="ncert"?"NCERT":board==="cbse"?"CBSE":"JKBOSE";
+ $("#learnClass").value=level;$("#learnSubject").value=subject;$("#learnChapter").value=chapter;
+ $("#chapterLearning")?.scrollIntoView({behavior:"smooth",block:"center"});
+ if(chapter){$("#learnChapterBtn")?.click();}else{$("#learnChapterStatus").textContent="Enter a chapter title above, then select Open chapter lesson. Your class and subject have been transferred to the Learning Studio.";}
+});
+
 /* Service worker is registered only on secure origins. */
 if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=20261226-10",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}))}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b&&b.dataset.tab==="forum")setTimeout(loadForum,100)});
