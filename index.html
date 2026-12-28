@@ -221,6 +221,12 @@ input,select,textarea{background:#0a1225;border-color:#344365}
 :root[data-theme="light"] .gk-option{background:#fff;border-color:#d7deed;color:#17213b}
 :root[data-theme="light"] .notice-banner{background:#f0f2ff;color:#293653;border-color:#dce2f3}
 
+
+/* Navigable GK lesson cards */
+.gk-topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:14px 0}
+.gk-topic-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);min-height:150px;width:100%}
+.gk-topic-card b{font-size:15px;line-height:1.35}.gk-topic-card>span:not(.gk-kicker):not(.gk-topic-open){font-size:12px;color:var(--mut);line-height:1.45}.gk-topic-open{margin-top:auto;color:var(--pri);font-weight:750;font-size:12px}
+.gk-fact p{margin:6px 0 0}.gk-fact ol{margin:8px 0;padding-left:22px}.gk-fact details{margin-top:8px;color:var(--pri)}
 </style><link rel="stylesheet" href="./studentone-polish.css?v=20261227-3">
 </head>
 <body>
@@ -651,6 +657,6 @@ $("#notifySearch").addEventListener("input",renderOfficial);$("#paperSearch").ad
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="studentone-upgrade.js?v=20261227-3"></script>
-<script src="studentone-gk.js?v=20261227-1"></script>
+<script src="studentone-gk.js?v=20261228-1"></script>
 <script src="studentone-polish.js?v=20261227-1"></script>
 </body></html>
