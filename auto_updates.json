@@ -1,5 +1,137 @@
 [
   {
+    "id": "jkssb-advt18-2026",
+    "d": "30 December 2026",
+    "sortDate": "2026-12-30",
+    "b": "JKSSB",
+    "type": "Recruitment",
+    "status": "132 posts · opens 22 Feb 2027",
+    "tone": "open",
+    "t": "JKSSB Advertisement Notification No. 18 of 2026: 132 divisional/district cadre posts",
+    "s": "JKSSB has advertised 132 posts across the Home Department (26) and Rural Development and Panchayati Raj Department (106).",
+    "detail": [
+      "Advertisement dated 30 December 2026; total vacancies: 132.",
+      "Online applications: 22 February to 23 March 2027.",
+      "The advertisement sets out domicile, age, qualification, reservation and post-wise conditions. Consult Annexure-A and the complete official notice before applying."
+    ],
+    "u": "https://jkssb.nic.in/Pdf/Advertisement_18OF2026_30122026.pdf",
+    "v": "Official JKSSB Advertisement Notification No. 18 of 2026",
+    "tags": [
+      "JKSSB",
+      "Recruitment"
+    ]
+  },
+  {
+    "id": "jkssb-constable-postponement-29122026",
+    "d": "29 December 2026",
+    "sortDate": "2026-12-29",
+    "b": "JKSSB",
+    "type": "Exams",
+    "status": "OMR examinations postponed",
+    "tone": "schedule",
+    "t": "JKSSB postpones Constable (Photographer) and Constable (Telecommunication) OMR examinations",
+    "s": "JKSSB has postponed both examinations previously scheduled for 30 December 2026 and 31 December 2026, respectively.",
+    "detail": [
+      "The Constable (Photographer) OMR examination scheduled for 30 December 2026 is postponed.",
+      "The Constable (Telecommunication) OMR examination, rescheduled to 31 December 2026, is also postponed.",
+      "Fresh examination dates will be notified separately. Candidates should monitor the official JKSSB website."
+    ],
+    "u": "https://jkssb.nic.in/Pdf/POSTPONEMENT_NOTICE_COSNTABLE_29122026.pdf",
+    "v": "Official JKSSB postponement notice dated 29 December 2026",
+    "tags": [
+      "JKSSB",
+      "Exams"
+    ]
+  },
+  {
+    "id": "jkssb-advt15-2026",
+    "d": "28 December 2026",
+    "sortDate": "2026-12-28",
+    "b": "JKSSB",
+    "type": "Recruitment",
+    "status": "1,346 posts · opens 8 Feb 2027",
+    "tone": "open",
+    "t": "JKSSB Advertisement Notification No. 15 of 2026: 1,346 Constable (Executive) posts",
+    "s": "JKSSB has advertised 1,346 Divisional Cadre Constable (Executive Police) posts in the Home Department.",
+    "detail": [
+      "Advertisement dated 28 December 2026; total vacancies: 1,346.",
+      "Online applications: 8 February to 9 March 2027.",
+      "The notice contains the post-wise category breakup, eligibility and physical standards in its annexures. Candidates should read the full advertisement."
+    ],
+    "u": "https://jkssb.nic.in/Pdf/Advertisement_15OF2026_28122026.pdf",
+    "v": "Official JKSSB Advertisement Notification No. 15 of 2026",
+    "tags": [
+      "JKSSB",
+      "Recruitment"
+    ]
+  },
+  {
+    "id": "jkssb-advt16-2026",
+    "d": "28 December 2026",
+    "sortDate": "2026-12-28",
+    "b": "JKSSB",
+    "type": "Recruitment",
+    "status": "1,111 posts · opens 15 Feb 2027",
+    "tone": "open",
+    "t": "JKSSB Advertisement Notification No. 16 of 2026: 1,111 Constable (Armed and SDRF) posts",
+    "s": "JKSSB has advertised 1,111 UT Cadre Constable (Armed and SDRF) posts in the Home Department.",
+    "detail": [
+      "Advertisement dated 28 December 2026; total vacancies: 1,111.",
+      "Online applications: 15 February to 16 March 2027.",
+      "Consult the official advertisement and annexures for category-wise vacancies, educational qualifications, physical standards and selection criteria."
+    ],
+    "u": "https://jkssb.nic.in/Pdf/Advertisement_16OF2026_28122026.pdf",
+    "v": "Official JKSSB Advertisement Notification No. 16 of 2026",
+    "tags": [
+      "JKSSB",
+      "Recruitment"
+    ]
+  },
+  {
+    "id": "jkssb-advt17-2026",
+    "d": "28 December 2026",
+    "sortDate": "2026-12-28",
+    "b": "JKSSB",
+    "type": "Recruitment",
+    "status": "187 posts · opens 30 Jan 2027",
+    "tone": "open",
+    "t": "JKSSB Advertisement Notification No. 17 of 2026: 187 Constable (Telecommunication and Photographer) posts",
+    "s": "JKSSB has advertised 187 UT Cadre Constable (Telecommunication and Photographer) posts in the Home Department.",
+    "detail": [
+      "Advertisement dated 28 December 2026; total vacancies: 187.",
+      "Online applications: 30 January to 28 February 2027.",
+      "The official notice contains post-wise qualifications, physical standards and selection criteria. Review its annexures before applying."
+    ],
+    "u": "https://jkssb.nic.in/Pdf/Advertisement_17OF2026_28122026.pdf",
+    "v": "Official JKSSB Advertisement Notification No. 17 of 2026",
+    "tags": [
+      "JKSSB",
+      "Recruitment"
+    ]
+  },
+  {
+    "id": "jkssb-extension-advt11-28122026",
+    "d": "28 December 2026",
+    "sortDate": "2026-12-28",
+    "b": "JKSSB",
+    "type": "Recruitment",
+    "status": "Deadline extended to 8 Jan 2027",
+    "tone": "open",
+    "t": "JKSSB extends application deadline for PWD (R&B) and Jal Shakti posts under Notification No. 11 of 2026",
+    "s": "The last date for online applications for the relevant UT Cadre posts has been extended from 29 December 2026 to 8 January 2027.",
+    "detail": [
+      "The extension applies to posts advertised under JKSSB Advertisement Notification No. 11 of 2026 dated 27 October 2026.",
+      "Revised closing date: 8 January 2027, replacing 29 December 2026.",
+      "Candidates should use the official notice and application portal for submission instructions."
+    ],
+    "u": "https://jkssb.nic.in/Pdf/Extension_Notice_11OF2026_28122026.pdf",
+    "v": "Official JKSSB extension notice dated 28 December 2026",
+    "tags": [
+      "JKSSB",
+      "Recruitment"
+    ]
+  },
+  {
     "id": "jkssb-dv-mphw-feed",
     "d": "Latest JKSSB notice listing",
     "sortDate": "2026-12-26",
