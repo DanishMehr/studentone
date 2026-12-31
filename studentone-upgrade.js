@@ -21,9 +21,9 @@ themeBtn.addEventListener("click",()=>{const next=document.documentElement.datas
 
 /* Stage switcher: explicit tags are used so unrelated content is not silently hidden. */
 let activeStage="all";
-function tagStageCards(){ $(".card").forEach(el=>{const t=(el.textContent||"").toLowerCase();const tags=[];if(/jkbose|cbse|class 9|class 10|class 11|class 12|school|ncert/.test(t))tags.push("school");if(/cuet|university|college|undergraduate|degree|cluster university|kashmir university/.test(t))tags.push("college");if(/jkssb|jkpsc|upsc|ssc|recruitment|competitive|nta/.test(t))tags.push("exam");if(tags.length)el.dataset.stageTags=tags.join(" ");});}
+function tagStageCards(){ $$(".card").forEach(el=>{const t=(el.textContent||"").toLowerCase();const tags=[];if(/jkbose|cbse|class 9|class 10|class 11|class 12|school|ncert/.test(t))tags.push("school");if(/cuet|university|college|undergraduate|degree|cluster university|kashmir university/.test(t))tags.push("college");if(/jkssb|jkpsc|upsc|ssc|recruitment|competitive|nta/.test(t))tags.push("exam");if(tags.length)el.dataset.stageTags=tags.join(" ");});}
 tagStageCards();
-$(".stage-pill").forEach(b=>b.addEventListener("click",()=>{activeStage=b.dataset.stage;$(".stage-pill").forEach(x=>x.classList.toggle("active",x===b));document.documentElement.dataset.stage=activeStage;$(".card[data-stage-tags]").forEach(x=>x.hidden=activeStage!=="all"&&!x.dataset.stageTags.split(" ").includes(activeStage));}));
+$$(".stage-pill").forEach(b=>b.addEventListener("click",()=>{activeStage=b.dataset.stage;$$(".stage-pill").forEach(x=>x.classList.toggle("active",x===b));document.documentElement.dataset.stage=activeStage;$$(".card[data-stage-tags]").forEach(x=>x.hidden=activeStage!=="all"&&!x.dataset.stageTags.split(" ").includes(activeStage));}));
 
 /* Global search across existing and new sections. */
 const search=$("#globalSearch"),results=$("#globalResults");
