@@ -1,0 +1,385 @@
+[
+  {
+    "id": "aakash-jammu-rehari",
+    "name": "Aakash Institute – Rehari Colony",
+    "district": "Jammu",
+    "locality": "No. 33, Khasra No. 33, Ward 25, Building Colony, near Rehari Gurudwara, Rehari Colony, Jammu 180005",
+    "category": "NEET / JEE",
+    "mode": "Offline",
+    "courses": [
+      "NEET (UG)",
+      "JEE Main",
+      "JEE Advanced",
+      "Foundation 8–12",
+      "Olympiads"
+    ],
+    "phone": "8800879084",
+    "hours": "10:00 AM–7:30 PM; confirm",
+    "feeInfo": "Not published; contact branch.",
+    "website": "https://centers.aakash.ac.in/location/jammu-and-kashmir"
+  },
+  {
+    "id": "aakash-jammu-gandhi",
+    "name": "Aakash Institute – Gandhi Nagar",
+    "district": "Jammu",
+    "locality": "Site No. 2, Surya Tower, Rail Head Complex, Bahu Plaza, behind RBI, Gandhi Nagar, Jammu 180012",
+    "category": "NEET / JEE",
+    "mode": "Offline",
+    "courses": [
+      "NEET (UG)",
+      "JEE Main",
+      "JEE Advanced",
+      "Foundation 8–12",
+      "Olympiads"
+    ],
+    "phone": "8800896574",
+    "hours": "10:00 AM–7:30 PM; confirm",
+    "feeInfo": "Not published; contact branch.",
+    "website": "https://centers.aakash.ac.in/aakash-institute-gandhi-nagar-coaching-center-gandhi-nagar-jammu-99458/Home"
+  },
+  {
+    "id": "aakash-jammu-paloura",
+    "name": "Aakash Institute – Paloura",
+    "district": "Jammu",
+    "locality": "Ground & 2nd Floor, Galaxy Tower, Akhnoor Road, opposite BSF Campus, Paloura, Jammu 181121",
+    "category": "NEET / JEE",
+    "mode": "Offline",
+    "courses": [
+      "NEET (UG)",
+      "JEE Main",
+      "JEE Advanced",
+      "Foundation 8–12",
+      "Olympiads"
+    ],
+    "phone": "8800963784",
+    "hours": "10:00 AM–7:30 PM; confirm",
+    "feeInfo": "Not published; contact branch.",
+    "website": "https://centers.aakash.ac.in/location/jammu-and-kashmir"
+  },
+  {
+    "id": "aakash-udhampur-indranagar",
+    "name": "Aakash Institute – Indra Nagar",
+    "district": "Udhampur",
+    "locality": "1st & 2nd Floor, Express Avenue, NH 1, opposite New Bus Stand, Indra Nagar, Udhampur 182101",
+    "category": "NEET / JEE",
+    "mode": "Offline",
+    "courses": [
+      "NEET (UG)",
+      "JEE Main",
+      "JEE Advanced",
+      "Foundation 8–12",
+      "Olympiads"
+    ],
+    "phone": "8800878422",
+    "hours": "10:00 AM–7:30 PM; confirm",
+    "feeInfo": "Not published; contact branch.",
+    "website": "https://centers.aakash.ac.in/aakash-institute-udhampur-coaching-center-jammu-srinagar-highway-udhampur-99464/Home"
+  },
+  {
+    "id": "aakash-srinagar-hazratbal",
+    "name": "Aakash Institute – Hazratbal",
+    "district": "Srinagar",
+    "locality": "NIT Road, Nigeen, next to Hotel AI Habib, Hazratbal, Srinagar 190006",
+    "category": "NEET / JEE",
+    "mode": "Offline",
+    "courses": [
+      "NEET (UG)",
+      "JEE Main",
+      "JEE Advanced",
+      "Foundation 8–12",
+      "Olympiads"
+    ],
+    "phone": "9107926847",
+    "hours": "10:00 AM–7:30 PM; confirm",
+    "feeInfo": "Not published; contact branch.",
+    "website": "https://centers.aakash.ac.in/aakash-institute-best-neet-iit-jee-coaching-in-srinagar-hazratbal-coaching-center-hazratbal-ind-jk-srinagar-99266/Home"
+  },
+  {
+    "id": "aakash-anantnag-batengoo",
+    "name": "Aakash Institute – Batengoo",
+    "district": "Anantnag",
+    "locality": "Old National Highway, near Grill Inn Cafe, Batengoo, Anantnag 192124",
+    "category": "NEET / JEE",
+    "mode": "Offline",
+    "courses": [
+      "NEET (UG)",
+      "JEE Main",
+      "JEE Advanced",
+      "Foundation 8–12",
+      "Olympiads"
+    ],
+    "phone": "8899003370",
+    "feeInfo": "Not published; contact branch.",
+    "website": "https://centers.aakash.ac.in/location/jammu-and-kashmir?page=2"
+  },
+  {
+    "id": "aakash-pulwama-circular",
+    "name": "Aakash Prime Class Center – Pulwama",
+    "district": "Pulwama",
+    "locality": "Building No. 668, Circular Road, near Lyceum School, Pulwama 192301",
+    "category": "NEET / JEE",
+    "mode": "Offline",
+    "courses": [
+      "NEET (UG)",
+      "JEE Main",
+      "JEE Advanced",
+      "Foundation courses"
+    ],
+    "phone": "9149779059",
+    "feeInfo": "Not published; contact branch.",
+    "website": "https://centers.aakash.ac.in/location/jammu-and-kashmir?page=2"
+  },
+  {
+    "id": "allen-jammu-trikuta",
+    "name": "ALLEN Career Institute – Trikuta Nagar Campus",
+    "district": "Jammu",
+    "locality": "Sadhav, Plot No. 317, near NIA Office, Railway Station–Channi Road, Trikuta Nagar, Jammu 180004",
+    "category": "NEET / JEE",
+    "mode": "Offline",
+    "courses": [
+      "JEE Main & Advanced",
+      "NEET-UG",
+      "Olympiads",
+      "Foundation 6–10"
+    ],
+    "phone": "9513784141",
+    "additionalContact": "+91 8306813666 / +91 8306813777",
+    "email": "jammu@allen.in",
+    "feeInfo": "Varies by course and batch; request current quotation.",
+    "website": "https://www.allen.ac.in/jammu/contactus.asp"
+  },
+  {
+    "id": "allen-jammu-akhnoor",
+    "name": "ALLEN Career Institute – Akhnoor Road Campus",
+    "district": "Jammu",
+    "locality": "Swastik, Khasra No. 277, Toph Sherkhania, opposite Best Price Shopping Center, Akhnoor Road, Jammu 180001",
+    "category": "NEET / JEE",
+    "mode": "Offline",
+    "courses": [
+      "JEE Main & Advanced",
+      "NEET-UG",
+      "Olympiads",
+      "Foundation 6–10"
+    ],
+    "phone": "9513784141",
+    "additionalContact": "+91 8306813666 / +91 8306813777",
+    "email": "jammu@allen.in",
+    "feeInfo": "Varies by course and batch; request current quotation.",
+    "website": "https://www.allen.ac.in/jammu/contactus.asp"
+  },
+  {
+    "id": "pw-jammu-pacific",
+    "name": "PW Vidyapeeth – Pacific Tower",
+    "district": "Jammu",
+    "locality": "2nd Floor, Pacific Tower, Narwal Bypass Road, above Shoppers Stop, near NH 44, Channi Rama, Jammu 180015",
+    "category": "NEET / JEE",
+    "mode": "Offline",
+    "courses": [
+      "IIT-JEE",
+      "NEET",
+      "Foundation 8–10"
+    ],
+    "phone": "9513350005",
+    "hours": "Mon–Sat, 7:00 AM–8:00 PM",
+    "feeInfo": "Varies by course and duration; contact centre.",
+    "website": "https://www.pw.live/offline-centres/batches/vidyapeeth/jammu-jk/jammu-vidyapeeth-914819"
+  },
+  {
+    "id": "pw-jammu-akhnoor",
+    "name": "PW Vidyapeeth – Akhnoor Road",
+    "district": "Jammu",
+    "locality": "2nd & 3rd Floor, 8-A, Canal Road, Akhnoor Road, Jammu 180001",
+    "category": "NEET / JEE",
+    "mode": "Offline",
+    "courses": [
+      "IIT-JEE",
+      "NEET",
+      "Foundation 8–10"
+    ],
+    "phone": "9513350005",
+    "hours": "Mon–Sat, 7:00 AM–8:00 PM",
+    "feeInfo": "Varies by course and duration; contact centre.",
+    "website": "https://www.pw.live/offline-centres/batches/vidyapeeth/jammu-jk/jammu---paloura-702991"
+  },
+  {
+    "id": "unacademy-srinagar-zakura",
+    "name": "Unacademy – Srinagar Zakura Centre",
+    "district": "Srinagar",
+    "locality": "Near IDPS School, Zakura, Srinagar 190024",
+    "category": "NEET / JEE",
+    "mode": "Offline",
+    "courses": [
+      "IIT-JEE",
+      "NEET-UG",
+      "Foundation"
+    ],
+    "phone": "8585858585",
+    "feeInfo": "Centre-specific fees and schedules provided during counselling.",
+    "website": "https://unacademy.com/goal/jee-neet-coaching/JVITK/centre/Srinagar-Centre/SEJ27E948G"
+  },
+  {
+    "id": "unacademy-srinagar-parraypora",
+    "name": "Unacademy – Srinagar Parraypora Centre",
+    "district": "Srinagar",
+    "locality": "IG Road, Parraypora, Srinagar 190005",
+    "category": "NEET / JEE",
+    "mode": "Offline",
+    "courses": [
+      "IIT-JEE",
+      "NEET-UG",
+      "Foundation"
+    ],
+    "phone": "8585858585",
+    "feeInfo": "Centre-specific fees and schedules provided during counselling.",
+    "website": "https://unacademy.com/goal/jee-neet-coaching/JVITK/centre/Srinagar-Centre/4M1MTCA3EB"
+  },
+  {
+    "id": "max-classes-jammu",
+    "name": "Max Classes – Kacchi Chawni",
+    "district": "Jammu",
+    "locality": "209 Ustad Mohalla, First Floor, opposite Fire Brigade Station, Kacchi Chawni, Jammu 180001",
+    "category": "NEET / JEE",
+    "mode": "Offline",
+    "courses": [
+      "NEET",
+      "JEE Main",
+      "JEE Advanced",
+      "Class 11–12",
+      "Dropper batches",
+      "Test series"
+    ],
+    "phone": "9622043332",
+    "email": "maxneetjee@gmail.com",
+    "feeInfo": "Not published; contact institute.",
+    "website": "https://www.maxclasses.com/"
+  },
+  {
+    "id": "online-pw-upsc",
+    "name": "Physics Wallah OnlyIAS – Online",
+    "district": "Online / J&K-wide",
+    "locality": "Online courses accessible across Jammu & Kashmir; no local branch implied",
+    "category": "UPSC / SSC",
+    "mode": "Online",
+    "courses": [
+      "UPSC CSE",
+      "State PSC",
+      "GS Foundation",
+      "CSAT",
+      "Optional subjects",
+      "Prelims & Mains test series"
+    ],
+    "feeInfo": "Batch-wise fees, validity and language vary; see live catalogue.",
+    "website": "https://www.pw.live/upsc/online-course/batches"
+  },
+  {
+    "id": "online-pw-ssc",
+    "name": "Physics Wallah – SSC Online",
+    "district": "Online / J&K-wide",
+    "locality": "Online courses accessible across Jammu & Kashmir; no local branch implied",
+    "category": "UPSC / SSC",
+    "mode": "Online",
+    "courses": [
+      "SSC CGL",
+      "SSC CHSL",
+      "SSC MTS",
+      "SSC GD",
+      "Live and recorded classes",
+      "Mock tests"
+    ],
+    "feeInfo": "Batch-wise fees and validity vary; see live catalogue.",
+    "website": "https://www.pw.live/ssc/batches"
+  },
+  {
+    "id": "online-pw-jee",
+    "name": "Physics Wallah – JEE Online",
+    "district": "Online / J&K-wide",
+    "locality": "Online courses accessible across Jammu & Kashmir; no local branch implied",
+    "category": "NEET / JEE",
+    "mode": "Online",
+    "courses": [
+      "JEE Main",
+      "JEE Advanced",
+      "Class 11",
+      "Class 12",
+      "Dropper batches",
+      "DPPs and mock tests"
+    ],
+    "feeInfo": "Batch-wise fees and validity vary; see live catalogue.",
+    "website": "https://www.pw.live/iit-jee/batches"
+  },
+  {
+    "id": "online-allen-jee",
+    "name": "ALLEN Online – JEE",
+    "district": "Online / J&K-wide",
+    "locality": "Live and recorded online learning accessible across Jammu & Kashmir",
+    "category": "NEET / JEE",
+    "mode": "Online",
+    "courses": [
+      "JEE Main",
+      "JEE Advanced",
+      "Live classes",
+      "Video lessons",
+      "Doubt clearing",
+      "Study material"
+    ],
+    "feeInfo": "Course-specific prices and validity shown in current catalogue.",
+    "website": "https://allen.in/jee"
+  },
+  {
+    "id": "online-allen-neet",
+    "name": "ALLEN Online – NEET",
+    "district": "Online / J&K-wide",
+    "locality": "Online NEET preparation accessible across Jammu & Kashmir",
+    "category": "NEET / JEE",
+    "mode": "Online",
+    "courses": [
+      "NEET-UG",
+      "Live courses",
+      "Recorded courses",
+      "Test series",
+      "Doubt solving"
+    ],
+    "feeInfo": "Course-specific prices and validity shown in current catalogue.",
+    "website": "https://allen.in/"
+  },
+  {
+    "id": "online-adda247",
+    "name": "Adda247 – Online Government Exam Coaching",
+    "district": "Online / J&K-wide",
+    "locality": "Online live and recorded courses accessible across Jammu & Kashmir",
+    "category": "UPSC / SSC",
+    "mode": "Online",
+    "courses": [
+      "Banking",
+      "SSC CGL",
+      "SSC CHSL",
+      "Railways",
+      "Live classes",
+      "Recorded lectures",
+      "Mock tests",
+      "E-books"
+    ],
+    "feeInfo": "Prices depend on pack, validity and current offers; see live course page.",
+    "website": "https://www.adda247.com/live-classes"
+  },
+  {
+    "id": "online-unacademy",
+    "name": "Unacademy – Online Learning Platform",
+    "district": "Online / J&K-wide",
+    "locality": "Online courses accessible throughout Jammu & Kashmir",
+    "category": "UPSC / SSC",
+    "mode": "Online",
+    "courses": [
+      "UPSC CSE",
+      "IIT-JEE",
+      "NEET-UG",
+      "Bank exams",
+      "SSC",
+      "Live classes",
+      "Practice tests",
+      "Doubt solving"
+    ],
+    "feeInfo": "Free and paid plans vary by goal and educator; confirm current terms.",
+    "website": "https://unacademy.com/"
+  }
+]
