@@ -299,6 +299,6 @@ $("#explorerTeach")?.addEventListener("click",()=>{
 });
 
 /* Service worker is registered only on secure origins. */
-if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=20261231-5",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}))}
+if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=20261231-6",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}))}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b&&b.dataset.tab==="forum")setTimeout(loadForum,100)});
 })();
