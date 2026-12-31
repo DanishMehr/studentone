@@ -1,5 +1,5 @@
-/* StudentOne resilient service worker. v12: refresh timer reliability update and do not fail installation if an optional asset is unavailable. */
-const CACHE="studentone-shell-v15";
+/* StudentOne resilient service worker. v16: coaching directory cache refresh and do not fail installation if an optional asset is unavailable. */
+const CACHE="studentone-shell-v16";
 const CORE=["./","./index.html","./manifest.webmanifest","./icon.svg","./studentone-upgrade.js","./studentone-gk.js","./studentone-polish.css","./studentone-polish.js","./coaching-centres.json"];
 self.addEventListener("install",event=>{
  event.waitUntil((async()=>{
