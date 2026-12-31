@@ -1,5 +1,5 @@
-/* StudentOne resilient service worker. v18: corrected enhancement script runtime and do not fail installation if an optional asset is unavailable. */
-const CACHE="studentone-shell-v18";
+/* StudentOne resilient service worker. v19: refresh coaching directory markup and cached shell. */
+const CACHE="studentone-shell-v19";
 const CORE=["./","./index.html","./manifest.webmanifest","./icon.svg","./studentone-upgrade.js","./studentone-gk.js","./studentone-polish.css","./studentone-polish.js","./coaching-centres.json"];
 self.addEventListener("install",event=>{
  event.waitUntil((async()=>{
