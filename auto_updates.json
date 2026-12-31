@@ -1,5 +1,27 @@
 [
   {
+    "id": "jkssb-photographer-medical-postponed-26122026",
+    "d": "26 December 2026",
+    "sortDate": "2026-12-26",
+    "b": "JKSSB",
+    "type": "Exams",
+    "status": "Medical examination rescheduled to 4 Jan 2027",
+    "tone": "schedule",
+    "t": "JKSSB postpones Constable (Photographer) medical examination to 4 January 2027",
+    "s": "The medical examination scheduled for 28 December 2026 has been postponed due to inclement weather and will now be held on 4 January 2027 at the previously notified venue and time.",
+    "detail": [
+      "Notice dated 26 December 2026.",
+      "The medical examination for Constable (Photographer), Home Department, scheduled for 28 December 2026 has been postponed.",
+      "Revised date: 4 January 2027. The venue and time remain as previously notified."
+    ],
+    "u": "https://jkssb.nic.in/Pdf/Postpone_Notice_26122026.pdf",
+    "v": "Official JKSSB notification dated 26 December 2026",
+    "tags": [
+      "JKSSB",
+      "Exams"
+    ]
+  },
+  {
     "id": "jkssb-advt18-2026",
     "d": "30 December 2026",
     "sortDate": "2026-12-30",
