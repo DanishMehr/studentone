@@ -1,5 +1,5 @@
-/* StudentOne resilient service worker. v22: refresh official updates feed and cached shell. */
-const CACHE="studentone-shell-v22";
+/* StudentOne resilient service worker. v23: refresh official updates feed and cached shell. */
+const CACHE="studentone-shell-v23";
 const CORE=["./","./index.html","./manifest.webmanifest","./icon.svg","./studentone-upgrade.js","./studentone-gk.js","./studentone-polish.css","./studentone-polish.js","./coaching-centres.json"];
 self.addEventListener("install",event=>{
  event.waitUntil((async()=>{
