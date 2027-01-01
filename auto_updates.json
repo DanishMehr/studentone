@@ -1,97 +1,5 @@
 [
   {
-    "id": "jkssb-fmpmh-male-mphw-document-verification-24122026",
-    "d": "24 December 2026",
-    "sortDate": "2026-12-24",
-    "b": "JKSSB",
-    "type": "Recruitment",
-    "status": "Document verification scheduled · 1, 4 and 5 January 2027",
-    "tone": "schedule",
-    "t": "JKSSB schedules document verification for Female MPHW / Male Multi-Purpose Health Worker",
-    "s": "JKSSB called candidates in the consideration zone for Female MPHW/Male Multi-Purpose Health Worker in the Health and Medical Education Department for physical document verification on 1, 4 and 5 January 2027. The notice is dated 24 December 2026.",
-    "detail": [
-      "The notice relates to Advertisement Notification No. 07 of 2025, Item Nos. 35–59.",
-      "Candidates are required to appear before the designated Document Verification Committee on the date and at the venue assigned in Annexure A.",
-      "The notice lists original certificates and one set of self-attested copies to be produced. Check the official notice and annexure for the candidate-specific schedule and complete document list."
-    ],
-    "u": "https://jkssb.nic.in/Pdf/Dv_Notice_24122026.pdf",
-    "v": "Official JKSSB notification dated 24 December 2026",
-    "tags": [
-      "JKSSB",
-      "Recruitment",
-      "Document Verification"
-    ]
-  },
-  {
-    "id": "jkssb-si-telecommunication-provisional-answer-key-23122026",
-    "d": "23 December 2026",
-    "sortDate": "2026-12-23",
-    "b": "JKSSB",
-    "type": "Examination",
-    "status": "Provisional answer key issued · objection window has elapsed",
-    "tone": "new",
-    "t": "JKSSB releases provisional answer key for Sub-Inspector (Telecommunication) examination",
-    "s": "JKSSB issued the provisional answer key for the OMR written examination for Sub-Inspector (Telecommunication), Home Department, held on 23 December 2026.",
-    "detail": [
-      "The examination relates to Advertisement Notification No. 11 of 2025, Item No. 272.",
-      "The notice provides answer keys for question-paper Series A, B, C and D.",
-      "Objections were accepted offline for three working days starting 24 December 2026. That objection period has elapsed; consult the official PDF for the original procedure and any subsequent answer-key update."
-    ],
-    "u": "https://jkssb.nic.in/Pdf/Provisional_Answer_key_23122026.pdf",
-    "v": "Official JKSSB notice dated 23 December 2026",
-    "tags": [
-      "JKSSB",
-      "Answer Key",
-      "Examination"
-    ]
-  },
-  {
-    "id": "jkssb-constable-armed-sdrf-provisional-answer-key-20122026",
-    "d": "20 December 2026",
-    "sortDate": "2026-12-20",
-    "b": "JKSSB",
-    "type": "Examination",
-    "status": "Provisional answer key issued · objection window has elapsed",
-    "tone": "new",
-    "t": "JKSSB releases provisional answer key for Constable (Armed/IRP/SDRF) examination",
-    "s": "JKSSB issued the provisional answer key for the OMR written examination for Constable (Armed/IRP/SDRF), Home Department, held on 20 December 2026.",
-    "detail": [
-      "The examination relates to Advertisement Notification No. 14 of 2025, Item Nos. 323 and 324.",
-      "The notice provides answer keys for question-paper Series A, B, C and D.",
-      "Objections were accepted offline for three working days starting 21 December 2026. That objection period has elapsed; consult the official PDF for the original procedure and any subsequent answer-key update."
-    ],
-    "u": "https://www.jkssb.nic.in/Pdf/PROV_ANSKEY_20122026.pdf",
-    "v": "Official JKSSB notice dated 20 December 2026",
-    "tags": [
-      "JKSSB",
-      "Answer Key",
-      "Examination"
-    ]
-  },
-  {
-    "id": "jkssb-driver-fsl-reserved-obc-final-selection-25112026",
-    "d": "25 November 2026",
-    "sortDate": "2026-11-25",
-    "b": "JKSSB",
-    "type": "Recruitment",
-    "status": "Reserved OBC post filled · final selection list",
-    "tone": "new",
-    "t": "JKSSB issues final selection list for reserved Driver post in Forensic Science Laboratory",
-    "s": "JKSSB notified that the previously reserved OBC-category post for Driver (Item No. 01, UT Cadre) in the J&K Forensic Science Laboratory has been filled. The notification is dated 25 November 2026.",
-    "detail": [
-      "The notification concerns Advertisement Notification No. 01 of 2025 dated 27 January 2025.",
-      "JKSSB states that the reserved OBC-category post is filled by considering the candidate named in Annexure A.",
-      "The Board states that formal recommendations to the indenting department will be made separately. The selection remains subject to the conditions stated in the official notification."
-    ],
-    "u": "https://jkssb.nic.in/Pdf/Finallist25112026.pdf",
-    "v": "Official JKSSB notification dated 25 November 2026",
-    "tags": [
-      "JKSSB",
-      "Recruitment",
-      "Selection"
-    ]
-  },
-  {
     "id": "jkssb-wildlife-guard-affidavit-preferences-31122026",
     "d": "31 December 2026",
     "sortDate": "2026-12-31",
@@ -376,6 +284,29 @@
     ]
   },
   {
+    "id": "jkssb-fmpmh-male-mphw-document-verification-24122026",
+    "d": "24 December 2026",
+    "sortDate": "2026-12-24",
+    "b": "JKSSB",
+    "type": "Recruitment",
+    "status": "Document verification scheduled · 1, 4 and 5 January 2027",
+    "tone": "schedule",
+    "t": "JKSSB schedules document verification for Female MPHW / Male Multi-Purpose Health Worker",
+    "s": "JKSSB called candidates in the consideration zone for Female MPHW/Male Multi-Purpose Health Worker in the Health and Medical Education Department for physical document verification on 1, 4 and 5 January 2027. The notice is dated 24 December 2026.",
+    "detail": [
+      "The notice relates to Advertisement Notification No. 07 of 2025, Item Nos. 35–59.",
+      "Candidates are required to appear before the designated Document Verification Committee on the date and at the venue assigned in Annexure A.",
+      "The notice lists original certificates and one set of self-attested copies to be produced. Check the official notice and annexure for the candidate-specific schedule and complete document list."
+    ],
+    "u": "https://jkssb.nic.in/Pdf/Dv_Notice_24122026.pdf",
+    "v": "Official JKSSB notification dated 24 December 2026",
+    "tags": [
+      "JKSSB",
+      "Recruitment",
+      "Document Verification"
+    ]
+  },
+  {
     "id": "jkssb-calendar-2027-feed",
     "d": "24 December 2026",
     "sortDate": "2026-12-24",
@@ -441,6 +372,29 @@
       "JKSSB",
       "Results",
       "Panchayat Secretary"
+    ]
+  },
+  {
+    "id": "jkssb-si-telecommunication-provisional-answer-key-23122026",
+    "d": "23 December 2026",
+    "sortDate": "2026-12-23",
+    "b": "JKSSB",
+    "type": "Examination",
+    "status": "Provisional answer key issued · objection window has elapsed",
+    "tone": "new",
+    "t": "JKSSB releases provisional answer key for Sub-Inspector (Telecommunication) examination",
+    "s": "JKSSB issued the provisional answer key for the OMR written examination for Sub-Inspector (Telecommunication), Home Department, held on 23 December 2026.",
+    "detail": [
+      "The examination relates to Advertisement Notification No. 11 of 2025, Item No. 272.",
+      "The notice provides answer keys for question-paper Series A, B, C and D.",
+      "Objections were accepted offline for three working days starting 24 December 2026. That objection period has elapsed; consult the official PDF for the original procedure and any subsequent answer-key update."
+    ],
+    "u": "https://jkssb.nic.in/Pdf/Provisional_Answer_key_23122026.pdf",
+    "v": "Official JKSSB notice dated 23 December 2026",
+    "tags": [
+      "JKSSB",
+      "Answer Key",
+      "Examination"
     ]
   },
   {
@@ -556,6 +510,29 @@
     ]
   },
   {
+    "id": "jkssb-constable-armed-sdrf-provisional-answer-key-20122026",
+    "d": "20 December 2026",
+    "sortDate": "2026-12-20",
+    "b": "JKSSB",
+    "type": "Examination",
+    "status": "Provisional answer key issued · objection window has elapsed",
+    "tone": "new",
+    "t": "JKSSB releases provisional answer key for Constable (Armed/IRP/SDRF) examination",
+    "s": "JKSSB issued the provisional answer key for the OMR written examination for Constable (Armed/IRP/SDRF), Home Department, held on 20 December 2026.",
+    "detail": [
+      "The examination relates to Advertisement Notification No. 14 of 2025, Item Nos. 323 and 324.",
+      "The notice provides answer keys for question-paper Series A, B, C and D.",
+      "Objections were accepted offline for three working days starting 21 December 2026. That objection period has elapsed; consult the official PDF for the original procedure and any subsequent answer-key update."
+    ],
+    "u": "https://www.jkssb.nic.in/Pdf/PROV_ANSKEY_20122026.pdf",
+    "v": "Official JKSSB notice dated 20 December 2026",
+    "tags": [
+      "JKSSB",
+      "Answer Key",
+      "Examination"
+    ]
+  },
+  {
     "id": "nta-shreshta-city-2027",
     "d": "20 December 2026",
     "sortDate": "2026-12-20",
@@ -658,6 +635,29 @@
     "tags": [
       "SSC",
       "Exams"
+    ]
+  },
+  {
+    "id": "jkssb-driver-fsl-reserved-obc-final-selection-25112026",
+    "d": "25 November 2026",
+    "sortDate": "2026-11-25",
+    "b": "JKSSB",
+    "type": "Recruitment",
+    "status": "Reserved OBC post filled · final selection list",
+    "tone": "new",
+    "t": "JKSSB issues final selection list for reserved Driver post in Forensic Science Laboratory",
+    "s": "JKSSB notified that the previously reserved OBC-category post for Driver (Item No. 01, UT Cadre) in the J&K Forensic Science Laboratory has been filled. The notification is dated 25 November 2026.",
+    "detail": [
+      "The notification concerns Advertisement Notification No. 01 of 2025 dated 27 January 2025.",
+      "JKSSB states that the reserved OBC-category post is filled by considering the candidate named in Annexure A.",
+      "The Board states that formal recommendations to the indenting department will be made separately. The selection remains subject to the conditions stated in the official notification."
+    ],
+    "u": "https://jkssb.nic.in/Pdf/Finallist25112026.pdf",
+    "v": "Official JKSSB notification dated 25 November 2026",
+    "tags": [
+      "JKSSB",
+      "Recruitment",
+      "Selection"
     ]
   },
   {
