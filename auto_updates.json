@@ -1,5 +1,71 @@
 [
   {
+    "id": "jkssb-advt13-2026",
+    "d": "24 December 2026",
+    "sortDate": "2026-12-24",
+    "b": "JKSSB",
+    "type": "Recruitment",
+    "status": "409 posts · applications 5 Jan–3 Feb 2027",
+    "tone": "open",
+    "t": "JKSSB Advertisement Notification No. 13 of 2026: 409 UT/divisional/district cadre posts",
+    "s": "JKSSB has advertised 409 posts across 11 departments under Advertisement Notification No. 13 of 2026 dated 24 December 2026.",
+    "detail": [
+      "Total advertised vacancies: 409 across Agriculture Production, Food Civil Supplies & Consumer Affairs, Finance, General Administration, Health & Medical Education, Higher Education, Home, Jal Shakti, Public Works (R&B), Tourism and Transport departments.",
+      "Online applications are scheduled from 5 January 2027 to 3 February 2027.",
+      "Post-wise qualifications, cadre, pay level, category breakup and selection criteria are in Annexure-A of the official advertisement. Check the complete notification before applying."
+    ],
+    "u": "https://jkssb.nic.in/Pdf/ADVT_13OF2026_24122026.pdf",
+    "v": "Official JKSSB Advertisement Notification No. 13 of 2026, dated 24 December 2026",
+    "tags": [
+      "JKSSB",
+      "Recruitment"
+    ]
+  },
+  {
+    "id": "jkssb-calendar-2027",
+    "d": "24 December 2026",
+    "sortDate": "2026-12-24",
+    "b": "JKSSB",
+    "type": "Exams",
+    "status": "Tentative annual examination calendar issued",
+    "tone": "schedule",
+    "t": "JKSSB issues Annual Examination Calendar 2027",
+    "s": "JKSSB issued its Annual Examination Calendar 2027 on 24 December 2026, outlining a tentative schedule for OMR written examinations, skill tests, PET and PST for various advertised posts.",
+    "detail": [
+      "The calendar is tentative and covers various non-gazetted recruitment posts advertised by JKSSB.",
+      "The Board states that exact date-wise examination schedules will be issued separately.",
+      "Candidates should consult the attached Annexure-A and monitor JKSSB for subsequent date-wise notices."
+    ],
+    "u": "https://jkssb.nic.in/Pdf/Annual_Calendar_2027_24122026.pdf",
+    "v": "Official JKSSB notice dated 24 December 2026: Issuance of Annual Examination Calendar 2027",
+    "tags": [
+      "JKSSB",
+      "Exams"
+    ]
+  },
+  {
+    "id": "jkssb-mphw-dv-jan2027",
+    "d": "24 December 2026",
+    "sortDate": "2026-12-24",
+    "b": "JKSSB",
+    "type": "Recruitment",
+    "status": "Document verification dates: 1, 4 and 5 January 2027",
+    "tone": "schedule",
+    "t": "JKSSB schedules document verification for Female MPHW/Male MPHW candidates",
+    "s": "JKSSB notified document verification for candidates falling within the consideration zone for Female Multi-Purpose Health Worker and Male Multi-Purpose Health Worker posts on 1, 4 and 5 January 2027.",
+    "detail": [
+      "The notice concerns candidates falling within the consideration zone for the Female MPHW/Male MPHW posts.",
+      "Document verification dates specified by JKSSB are 1 January, 4 January and 5 January 2027.",
+      "Candidates must consult the official notice for the candidate-wise schedule, documents and venue instructions."
+    ],
+    "u": "https://jkssb.nic.in/WhatsNew.html",
+    "v": "JKSSB What's New listing; document-verification notice dated 24 December 2026",
+    "tags": [
+      "JKSSB",
+      "Recruitment"
+    ]
+  },
+  {
     "id": "jkssb-wildlife-guard-affidavit-preferences-31122026",
     "d": "31 December 2026",
     "sortDate": "2026-12-31",
