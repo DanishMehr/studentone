@@ -1,5 +1,5 @@
-/* StudentOne resilient service worker. v25: refresh 1 January JKSSB updates and cached shell. */
-const CACHE="studentone-shell-v25";
+/* StudentOne resilient service worker. v26: refresh JKSSB Advertisement No. 04 application window and cached shell. */
+const CACHE="studentone-shell-v26";
 const CORE=["./","./index.html","./manifest.webmanifest","./icon.svg","./studentone-upgrade.js","./studentone-gk.js","./studentone-polish.css","./studentone-polish.js","./coaching-centres.json"];
 self.addEventListener("install",event=>{
  event.waitUntil((async()=>{
