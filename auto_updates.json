@@ -1,5 +1,50 @@
 [
   {
+    "id": "jkssb-advance-omr-schedule-01012027",
+    "d": "1 January 2027",
+    "sortDate": "2027-01-01",
+    "b": "JKSSB",
+    "type": "Exams",
+    "status": "Tentative OMR written-examination schedule issued",
+    "tone": "schedule",
+    "t": "JKSSB issues advance OMR examination schedule for various recruitment posts",
+    "s": "JKSSB issued an advance notice dated 1 January 2027 with a tentative date-wise OMR written-examination schedule for various recruitment posts.",
+    "detail": [
+      "The notice is an advance schedule and should be treated as tentative.",
+      "Candidates with examination-date clashes were asked to represent to the Board within three working days of issuance.",
+      "JKSSB states that admit cards will be issued three days before the respective examination. Check the official annexure for post-wise dates and shifts."
+    ],
+    "u": "https://jkssb.nic.in/Pdf/ADVANCE_NOTICE_FEB_2027_01012027.pdf",
+    "v": "Official JKSSB advance notice dated 1 January 2027, No. JKSSB-COE0EXAM(UT)/47/2023-03(7202120)",
+    "tags": [
+      "JKSSB",
+      "Exams"
+    ]
+  },
+  {
+    "id": "jkssb-syllabus-notification08-01012027",
+    "d": "1 January 2027",
+    "sortDate": "2027-01-01",
+    "b": "JKSSB",
+    "type": "Exams",
+    "status": "Syllabus issued for various posts under Notification No. 08 of 2026",
+    "tone": "new",
+    "t": "JKSSB publishes syllabus for Health & Medical Education and Higher Education posts",
+    "s": "JKSSB issued a syllabus notice dated 1 January 2027 for various posts advertised under Advertisement Notification No. 08 of 2026 dated 4 August 2026.",
+    "detail": [
+      "The notice covers the listed posts in the Health & Medical Education Department and Higher Education Department.",
+      "It states that the OMR-based written examinations will comprise 120 multiple-choice questions carrying 120 marks, with a duration of two hours.",
+      "Candidates should consult the official PDF and its annexures for the post-wise syllabus."
+    ],
+    "u": "https://jkssb.nic.in/Pdf/SYLLABUS_08OF2026_01012027.pdf",
+    "v": "Official JKSSB syllabus notice dated 1 January 2027",
+    "tags": [
+      "JKSSB",
+      "Exams",
+      "Education"
+    ]
+  },
+  {
     "id": "jkssb-advt13-2026",
     "d": "24 December 2026",
     "sortDate": "2026-12-24",
